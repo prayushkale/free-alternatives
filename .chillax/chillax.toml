@@ -1,0 +1,89 @@
+[project]
+name = "free_alternatives"
+
+[server]
+bind = "127.0.0.1"       # localhost only by default
+port = 4747
+theme = "default"
+
+[tracker]
+kind = "local"           # built-in tracker, or "plane" to mirror it to Plane:
+# kind = "plane"
+# url = "http://localhost:8080"
+# workspace = "acme"
+# project = "SHOP"
+# bot_user = "chillax-bot"   # API key: `chillax secrets set plane` or CHILLAX_PLANE_API_KEY
+# [tracker.states]           # workflow state → Plane state name (defaults shown)
+# ready = "Todo"
+
+[agents]
+permissions = "auto"     # approve every agent permission request; "policy" asks per role rules
+
+[agents.claude]
+command = "npx"
+args = ["-y", "@agentclientprotocol/claude-agent-acp"]
+
+# [agents.codex]
+# command = "codex-acp"
+
+# [agents.gemini]
+# command = "gemini"
+# args = ["--acp"]
+
+[budget]
+max_concurrent_agents = 3
+
+# Where branches live. "github" pushes each ticket's branch, opens a pull request into
+# `dev`, merges it through `gh`, and releases through a pull request into `main`.
+# Needs a GitHub remote and `gh auth login`; `chillax doctor` checks both.
+[vcs]
+kind = "local"
+# kind = "github"
+# remote = "origin"
+
+# Where finished work is merged, and how Chillax checks it before a review.
+[env.dev]
+base_branch = "dev"
+# test = "cargo test"       # run in the ticket's worktree; without it tests are skipped
+# Chillax can run the app for you from the `dev` checkout and restart it after each merge.
+# `run` is a shell command (same trust as `test`; Chillax does not sandbox it). {port} and
+# $PORT hold `port`. Output goes to .chillax/state/env/dev.log.
+# run = "npm run dev -- --port {port}"
+# port = 3000
+# url = "http://localhost:3000"   # optional; shown and clickable in the Environments view
+# run_cwd = "web"                 # optional; a folder inside the repository
+
+# The shared QA environment: `dev` is promoted to this branch, then QA agents test it.
+[env.qa]
+branch = "qa"
+# up = "docker compose -f compose.qa.yml up -d"
+# test = "make e2e"
+# down = "docker compose -f compose.qa.yml down"
+# run = "npm start -- --port {port}"   # restarted on every promotion
+# port = 3001
+
+# Releases merge `qa` here and are tagged. Without `deploy`, a release is just a tag.
+[env.prod]
+branch = "main"
+# deploy = "./scripts/deploy.sh"
+# run = "npm start -- --port {port}"   # runs the latest release tag from a detached worktree
+# port = 3002
+
+# Persona catalog for hiring (refreshed on start; reviewed before use).
+[catalog]
+enabled = true
+name = "agency-agents"
+url = "https://github.com/msitarzewski/agency-agents.git"
+ref = "main"
+refresh_on_start = true
+
+# Base role a persona gets by default (you can still change it while reviewing).
+# Name patterns win over divisions; "*" is the fallback. Merged over the defaults.
+# [catalog.base_roles]
+# "*architect*" = "tech-lead"
+# engineering = "fullstack-developer"
+# "*" = "fullstack-developer"
+
+[agents.command-code]
+command = "command-code"
+args = ["acp"]
