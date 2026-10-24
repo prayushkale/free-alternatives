@@ -114,8 +114,8 @@ Each item:
 | `slug`      | string            | Lowercase kebab-case derived from `name`; stable forever, because it becomes the detail-page URL |
 | `name`      | string            | 1–60 characters, the free tool's name                                                            |
 | `tagline`   | string            | 20–140 characters; what it does, not how free it is                                              |
-| `url`       | string            | Absolute URL to the project's official site                                                      |
-| `repo`      | string, optional  | Absolute URL to the source repository; used by the M4 refresh                                    |
+| `url`       | string            | Absolute https URL to the project's official site                                                |
+| `repo`      | string, optional  | Absolute https URL to the source repository; used by the M4 refresh                              |
 | `category`  | enum              | One of the closed list below                                                                     |
 | `license`   | string            | SPDX identifier when one exists, otherwise a short plain label such as `Free tier`               |
 | `platforms` | enum[]            | At least one value from the closed list below                                                    |

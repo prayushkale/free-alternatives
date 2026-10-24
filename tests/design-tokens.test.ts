@@ -25,12 +25,13 @@ describe('design tokens', () => {
     const offenders = sourceFiles(srcDir)
       .filter((file) => file !== tokensFile)
       .flatMap((file) => {
-        const matches = readFileSync(file, 'utf8').match(/#[0-9a-fA-F]{3,8}\b/g) ?? [];
+        const matches =
+          readFileSync(file, 'utf8').match(/#[0-9a-fA-F]{3,8}\b|\brgba?\(|\bhsla?\(/g) ?? [];
 
         return matches.map((match) => `${relative(srcDir, file)}: ${match}`);
       });
 
-    expect(offenders, 'Use a var(--color-*) token instead of a literal hex value').toEqual([]);
+    expect(offenders, 'Use a var(--color-*) token instead of a literal colour value').toEqual([]);
   });
 
   it('defines the documented tokens and keeps DESIGN.md in sync', () => {

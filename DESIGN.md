@@ -98,7 +98,7 @@ The scale is fluid at display sizes and fixed at reading sizes. It is a set of r
 | `--text-lg`      | clamp(1.25rem, 1.15rem + 0.4vw, 1.5rem) | Wordmark, catalog names, ledger title       |
 | `--text-xl`      | clamp(1.5rem, 1.3rem + 0.8vw, 1.95rem)  | Rule headings, footer wordmark              |
 | `--text-2xl`     | clamp(1.9rem, 1.55rem + 1.4vw, 2.75rem) | Section headings                            |
-| `--text-3xl`     | clamp(2.4rem, 1.85rem + 2.2vw, 3.75rem) | Error-page headline                         |
+| `--text-3xl`     | clamp(2.4rem, 1.85rem + 2.2vw, 3.75rem) | Error-page headline, home H1 below 46rem    |
 | `--text-display` | clamp(3.1rem, 2.15rem + 4.3vw, 6.4rem)  | Home-page H1 only                           |
 
 ### Leading, weight, tracking
