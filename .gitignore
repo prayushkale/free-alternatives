@@ -1,4 +1,18 @@
-
 # Chillax runtime state
 .chillax/state/
 .chillax/worktrees/
+
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+.astro/
+
+# Test output
+coverage/
+.vitest/
+
+# Editor and OS files
+.DS_Store
+*.log

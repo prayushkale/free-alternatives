@@ -1,0 +1,85 @@
+---
+const links = [
+  { href: '/#catalog', label: 'Catalog' },
+  { href: '/#free', label: 'Why free' },
+];
+---
+
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="wordmark" href="/">
+      <span>free</span>
+      <span class="wordmark__mark" aria-hidden="true">
+        /
+      </span>
+      <span>alternatives</span>
+    </a>
+    <nav aria-label="Primary">
+      <ul class="site-nav" role="list">
+        {links.map((link) => (
+          <li>
+            <a href={link.href}>{link.label}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    border-bottom: var(--border-hairline);
+  }
+
+  .site-header__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-6);
+    min-height: var(--header-height);
+  }
+
+  .wordmark {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    gap: 0.08em;
+    font-family: var(--font-display);
+    font-size: var(--text-lg);
+    letter-spacing: var(--tracking-tight);
+    text-decoration: none;
+  }
+
+  .wordmark:hover {
+    color: var(--color-ink);
+  }
+
+  .wordmark__mark {
+    color: var(--color-accent);
+    font-weight: var(--weight-medium);
+  }
+
+  .site-nav {
+    display: flex;
+    gap: var(--space-6);
+    list-style: none;
+    font-size: var(--text-sm);
+  }
+
+  .site-nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    text-decoration: none;
+  }
+
+  .site-nav a:hover {
+    text-decoration: underline;
+  }
+
+  @media (max-width: 40rem) {
+    .site-nav {
+      gap: var(--space-4);
+    }
+  }
+</style>
