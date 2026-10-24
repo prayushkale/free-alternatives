@@ -1,0 +1,532 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { catalog, featuredAlternatives, formatUpdatedAt, sortedAlternatives } from '../lib/catalog';
+
+const featured = featuredAlternatives(4);
+const tools = sortedAlternatives();
+const categories = new Set(catalog.items.map((item) => item.category)).size;
+const updated = formatUpdatedAt(catalog.updatedAt);
+---
+
+<BaseLayout
+  title="Free Alternatives"
+  description="A cross-referenced index of free and open-source software that replaces paid tools. No trials, no seats, no card."
+>
+  <section class="hero">
+    <div class="container hero__grid">
+      <div class="hero__copy">
+        <p class="kicker">A public index of software you can stop renting</p>
+        <h1 class="hero__title">The free version already exists.</h1>
+        <p class="hero__lede">
+          A cross-referenced index of free and open-source tools that replace paid software. No
+          trials, no seats, no card required.
+        </p>
+        <div class="hero__actions">
+          <a class="button button--primary" href="#catalog">
+            Browse the index
+          </a>
+          <a class="button button--ghost" href="#free">
+            How this stays free
+          </a>
+        </div>
+        <p class="hero__note">
+          {catalog.items.length} tools, reviewed by hand. No accounts, no tracking, no affiliate
+          links.
+        </p>
+      </div>
+
+      <section class="ledger-panel" aria-labelledby="ledger-title">
+        <div class="ledger-panel__head">
+          <h2 class="ledger-panel__title" id="ledger-title">
+            Cross-reference
+          </h2>
+          <span class="ledger-panel__stamp">USD list price</span>
+        </div>
+        <table class="ledger">
+          <caption class="visually-hidden">
+            Paid products and the free tools that replace them
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">Renting</th>
+              <th scope="col">Free replacement</th>
+            </tr>
+          </thead>
+          <tbody>
+            {featured.map((item) => {
+              const paid = item.replaces[0];
+              if (!paid) return null;
+
+              return (
+                <tr>
+                  <td class="ledger__paid">
+                    <span class="strike">{paid.name}</span>
+                    <span class="price">{paid.price}</span>
+                  </td>
+                  <td class="ledger__free">
+                    <a href={item.url}>{item.name}</a>
+                    <span class="ledger__license">{item.license}</span>
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+        <p class="ledger__foot">
+          List prices for one seat, checked {updated}. The index keeps the paid name visible so you
+          know what is being replaced.
+        </p>
+      </section>
+    </div>
+  </section>
+
+  <section class="section" id="catalog">
+    <div class="container">
+      <header class="section-head">
+        <div>
+          <p class="kicker">The index</p>
+          <h2 class="section-head__title">Replacements, not trials.</h2>
+        </div>
+        <p class="section-head__meta">
+          {catalog.items.length} tools / {categories} categories
+        </p>
+      </header>
+
+      <p class="catalog-intro">
+        Each row names the paid product, its list price, and the free tool that does the job. Every
+        entry is committed to the repository as JSON and validated before the site is built.
+      </p>
+
+      <ul class="catalog" role="list">
+        {tools.map((item) => (
+          <li class="catalog-row">
+            <div class="catalog-row__identity">
+              <h3 class="catalog-row__name">
+                <a href={item.url}>{item.name}</a>
+              </h3>
+              <p class="catalog-row__tagline">{item.tagline}</p>
+            </div>
+            <div class="catalog-row__meta">
+              <span class="tag">{item.category}</span>
+              <span class={item.license === 'Free tier' ? 'tag tag--free' : 'tag'}>
+                {item.license}
+              </span>
+            </div>
+            <div class="catalog-row__replaces">
+              <p class="catalog-row__label">Replaces</p>
+              {item.replaces.map((replacement) => (
+                <p class="catalog-row__replacement">
+                  <span class="strike">{replacement.name}</span>
+                  <span class="price">{replacement.price}</span>
+                </p>
+              ))}
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--ruled" id="free">
+    <div class="container">
+      <header class="section-head">
+        <div>
+          <p class="kicker">Constraints</p>
+          <h2 class="section-head__title">Free to host. Free to run.</h2>
+        </div>
+        <p class="section-head__meta">Documented in the repository</p>
+      </header>
+
+      <div class="rules">
+        <article class="rule">
+          <h3>No server to pay for</h3>
+          <p>
+            Every page is written as static HTML at build time. Hosting is a CDN upload, so there is
+            no database or server bill.
+          </p>
+        </article>
+        <article class="rule">
+          <h3>The data is public</h3>
+          <p>
+            The catalog is one JSON file in the repository. Every entry, price, and licence can be
+            read without an account.
+          </p>
+        </article>
+        <article class="rule">
+          <h3>Refreshed on a schedule</h3>
+          <p>
+            A scheduled job updates public repository metadata and commits it back. No paid API runs
+            when you browse.
+          </p>
+        </article>
+      </div>
+
+      <p class="rules__note">If a feature needs a paid service at runtime, it does not ship.</p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero {
+    padding-block: clamp(3rem, 6vw, 5.5rem) clamp(4rem, 7vw, 6.5rem);
+  }
+
+  .hero__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(19rem, 0.7fr);
+    gap: clamp(2rem, 5vw, 5rem);
+    align-items: start;
+  }
+
+  .hero__title {
+    max-width: 12ch;
+    margin-top: var(--space-4);
+    font-size: var(--text-display);
+    line-height: var(--leading-tight);
+  }
+
+  .hero__lede {
+    max-width: 48ch;
+    margin-top: var(--space-6);
+    font-size: var(--text-md);
+  }
+
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-top: var(--space-8);
+  }
+
+  .hero__note {
+    margin-top: var(--space-4);
+    color: var(--color-ink-muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-2xs);
+  }
+
+  .ledger-panel {
+    margin-top: var(--space-10);
+    border: var(--border-strong);
+    border-top: var(--space-2) solid var(--color-accent);
+    border-radius: var(--radius-sm);
+    background: var(--color-surface);
+    padding: var(--space-5);
+  }
+
+  .ledger-panel__head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-4);
+    padding-bottom: var(--space-3);
+    border-bottom: var(--border-hairline);
+  }
+
+  .ledger-panel__title {
+    font-size: var(--text-lg);
+  }
+
+  .ledger-panel__stamp {
+    color: var(--color-ink-muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-2xs);
+  }
+
+  .ledger {
+    width: 100%;
+    margin-top: var(--space-2);
+    border-collapse: collapse;
+    text-align: left;
+  }
+
+  .ledger th {
+    padding-block: var(--space-2);
+    border-bottom: var(--border-hairline);
+    color: var(--color-ink-muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-2xs);
+    font-weight: var(--weight-medium);
+  }
+
+  .ledger th + th,
+  .ledger td + td {
+    padding-left: var(--space-4);
+    border-left: var(--border-hairline);
+  }
+
+  .ledger td {
+    padding-block: var(--space-4);
+    border-bottom: var(--border-hairline);
+    vertical-align: top;
+  }
+
+  .ledger tbody tr:last-child td {
+    border-bottom: 0;
+  }
+
+  .ledger__paid .strike,
+  .ledger__paid .price {
+    display: block;
+  }
+
+  .ledger__paid .price {
+    margin-top: var(--space-1);
+  }
+
+  .ledger__free a {
+    display: block;
+    font-family: var(--font-display);
+    font-size: var(--text-md);
+    text-decoration: none;
+  }
+
+  .ledger__free a:hover {
+    text-decoration: underline;
+  }
+
+  .ledger__license {
+    display: block;
+    margin-top: var(--space-1);
+    color: var(--color-ink-muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-2xs);
+  }
+
+  .ledger__foot {
+    margin-top: var(--space-4);
+    color: var(--color-ink-muted);
+    font-size: var(--text-2xs);
+    line-height: var(--leading-normal);
+  }
+
+  .section {
+    padding-block: var(--section-gap);
+  }
+
+  .section--ruled {
+    border-top: var(--border-hairline);
+  }
+
+  .section-head {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    align-items: end;
+    gap: var(--space-6);
+    padding-bottom: var(--space-6);
+    border-bottom: var(--border-strong);
+  }
+
+  .section-head__title {
+    margin-top: var(--space-3);
+    font-size: var(--text-2xl);
+  }
+
+  .section-head__meta {
+    justify-self: end;
+    color: var(--color-ink-muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-2xs);
+    text-align: right;
+  }
+
+  .catalog-intro {
+    max-width: 62ch;
+    margin-top: var(--space-6);
+    color: var(--color-ink-muted);
+  }
+
+  .catalog {
+    margin-top: var(--space-2);
+    border-bottom: var(--border-hairline);
+    list-style: none;
+  }
+
+  .catalog-row {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 2.1fr) minmax(7rem, 0.65fr) minmax(0, 1.05fr);
+    gap: var(--space-6);
+    padding-block: var(--space-6);
+    border-bottom: var(--border-hairline);
+    transition: background-color var(--duration-fast) var(--ease-out);
+  }
+
+  .catalog-row:last-child {
+    border-bottom: 0;
+  }
+
+  .catalog-row:hover,
+  .catalog-row:focus-within {
+    background: var(--color-surface);
+  }
+
+  .catalog-row__name {
+    font-size: var(--text-lg);
+  }
+
+  .catalog-row__name a {
+    text-decoration: none;
+  }
+
+  .catalog-row__name a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  .catalog-row__name a:hover {
+    text-decoration: underline;
+  }
+
+  .catalog-row__tagline {
+    max-width: 42ch;
+    margin-top: var(--space-2);
+    color: var(--color-ink-muted);
+    font-size: var(--text-sm);
+    line-height: var(--leading-normal);
+  }
+
+  .catalog-row__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    gap: var(--space-2);
+  }
+
+  .catalog-row__label {
+    margin-bottom: var(--space-2);
+    color: var(--color-ink-muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-2xs);
+  }
+
+  .catalog-row__replacement {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-2);
+    font-size: var(--text-sm);
+  }
+
+  .catalog-row__replacement + .catalog-row__replacement {
+    margin-top: var(--space-1);
+  }
+
+  .rules {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-bottom: var(--border-hairline);
+  }
+
+  .rule {
+    padding: var(--space-6) var(--space-6) var(--space-8) 0;
+    border-top: var(--border-strong);
+  }
+
+  .rule + .rule {
+    padding-left: var(--space-6);
+    border-left: var(--border-hairline);
+  }
+
+  .rule h3 {
+    font-size: var(--text-xl);
+  }
+
+  .rule p {
+    max-width: 34ch;
+    margin-top: var(--space-3);
+    color: var(--color-ink-muted);
+    font-size: var(--text-sm);
+  }
+
+  .rules__note {
+    margin-top: var(--space-6);
+    color: var(--color-ink-muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-2xs);
+  }
+
+  @media (max-width: 62rem) {
+    .hero__grid {
+      grid-template-columns: 1fr;
+      align-items: start;
+    }
+
+    .ledger-panel {
+      max-width: 34rem;
+      margin-top: 0;
+    }
+
+    .catalog-row {
+      grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
+    }
+
+    .catalog-row__replaces {
+      grid-column: 1 / -1;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: var(--space-2) var(--space-6);
+    }
+
+    .catalog-row__label {
+      margin-bottom: 0;
+    }
+  }
+
+  @media (max-width: 46rem) {
+    .hero {
+      padding-block: var(--space-8) var(--space-12);
+    }
+
+    .hero__title {
+      font-size: clamp(2.6rem, 11vw, 3.1rem);
+    }
+
+    .hero__lede {
+      margin-top: var(--space-4);
+      font-size: var(--text-base);
+    }
+
+    .hero__actions {
+      margin-top: var(--space-6);
+    }
+
+    .hero__note {
+      margin-top: var(--space-3);
+    }
+
+    .section-head {
+      grid-template-columns: 1fr;
+      align-items: start;
+    }
+
+    .section-head__meta {
+      justify-self: start;
+      text-align: left;
+    }
+
+    .catalog-row {
+      grid-template-columns: 1fr;
+      gap: var(--space-3);
+    }
+
+    .catalog-row__replaces {
+      display: block;
+    }
+
+    .catalog-row__label {
+      margin-bottom: var(--space-2);
+    }
+
+    .rules {
+      grid-template-columns: 1fr;
+    }
+
+    .rule + .rule {
+      padding-left: 0;
+      border-left: 0;
+    }
+  }
+</style>
