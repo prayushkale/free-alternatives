@@ -6,8 +6,10 @@
 node_modules/
 
 # Build output
-dist/
-.astro/
+.next/
+out/
+*.tsbuildinfo
+next-env.d.ts
 
 # Test output
 coverage/

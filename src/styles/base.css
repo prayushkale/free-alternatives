@@ -1,72 +1,14 @@
-@layer reset, base, components;
-
-@layer reset {
-  *,
-  *::before,
-  *::after {
-    box-sizing: border-box;
-  }
-
-  html {
-    -webkit-text-size-adjust: 100%;
-  }
-
-  body,
-  h1,
-  h2,
-  h3,
-  h4,
-  p,
-  figure,
-  blockquote,
-  dl,
-  dd {
-    margin: 0;
-  }
-
-  ul,
-  ol {
-    margin: 0;
-    padding: 0;
-  }
-
-  img,
-  picture,
-  svg {
-    display: block;
-    max-width: 100%;
-  }
-
-  button,
-  input,
-  select,
-  textarea {
-    font: inherit;
-    color: inherit;
-  }
-}
-
 @layer base {
   html {
     scroll-behavior: smooth;
   }
 
   body {
-    display: flex;
-    flex-direction: column;
-    min-height: 100vh;
-    background: var(--color-paper);
-    color: var(--color-ink);
-    font-family: var(--font-body);
     font-size: var(--text-base);
     font-weight: var(--weight-regular);
     line-height: var(--leading-normal);
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
-  }
-
-  main {
-    flex: 1;
   }
 
   h1,
@@ -105,7 +47,7 @@
 }
 
 @layer components {
-  .container {
+  .shell {
     width: min(100% - (var(--gutter) * 2), var(--container));
     margin-inline: auto;
   }

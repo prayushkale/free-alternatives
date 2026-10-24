@@ -1,0 +1,55 @@
+.siteHeader {
+  border-bottom: var(--border-hairline);
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-6);
+  min-height: var(--header-height);
+}
+
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  gap: 0.08em;
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  letter-spacing: var(--tracking-tight);
+  text-decoration: none;
+}
+
+.wordmark:hover {
+  color: var(--color-ink);
+}
+
+.mark {
+  color: var(--color-accent);
+  font-weight: var(--weight-medium);
+}
+
+.siteNav {
+  display: flex;
+  gap: var(--space-6);
+  list-style: none;
+  font-size: var(--text-sm);
+}
+
+.siteNav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: none;
+}
+
+.siteNav a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 40rem) {
+  .siteNav {
+    gap: var(--space-4);
+  }
+}

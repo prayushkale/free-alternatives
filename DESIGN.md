@@ -31,7 +31,9 @@ rounded-everything surfaces. Structure comes from rules and type, not decoration
 
 ## Colour
 
-Literal values live only in `src/styles/tokens.css`. Components reference the custom properties.
+Literal values live only in `src/styles/tokens.css`. Components reference the custom properties. The
+same file exposes the palette, type, spacing, and radius tokens to Tailwind through an `@theme`
+block, so `bg-paper`, `text-ink`, `font-display`, and `text-lg` are token utilities, not new values.
 
 ### Base palette
 
@@ -286,7 +288,8 @@ The whole row is the link target. The name link stretches over the row with an a
 
 ## Changing the system
 
-1. Add or change the value in `src/styles/tokens.css`.
+1. Add or change the value in `src/styles/tokens.css`, inside `@theme` when it should become a
+   Tailwind utility, otherwise inside `:root`.
 2. Document the token and its role in this file.
 3. If it is required by the shell, add it to the required list in `tests/design-tokens.test.ts`.
 4. Use the token; do not write a literal colour anywhere else.

@@ -1,7 +1,8 @@
-dist/
-.astro/
+out/
+.next/
 node_modules/
 coverage/
 .vitest/
 .chillax/
 package-lock.json
+next-env.d.ts
