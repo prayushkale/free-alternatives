@@ -40,8 +40,10 @@ script. It receives no cookies, analytics, or third-party requests.
 - Pages are rendered at build time. Every route is a server component; the shell has no client
   components.
 - `src/app/layout.tsx` owns the document, metadata, font imports, and the global stylesheet import.
-- `src/styles/tokens.css` declares the design tokens in a Tailwind `@theme` block, so colour, type,
-  spacing, and radius are both custom properties and Tailwind utilities (`bg-paper`, `text-ink`).
+- `src/styles/tokens.css` declares the design tokens. Non-colour tokens live in a Tailwind `@theme`
+  block; semantic colour tokens resolve per theme on `:root` and `[data-theme='dark']` and are
+  exposed to Tailwind through `@theme`, so colour, type, spacing, and radius are both custom
+  properties and Tailwind utilities (`bg-surface`, `text-text`).
 - Next.js ships a React runtime with every page, so the shell is not zero-JS. It adds no client
   components of its own. The search milestone may add a plain ES module on top; it must leave the
   static catalog readable without JavaScript.

@@ -17,13 +17,13 @@
 .heroLede {
   max-width: 54ch;
   margin: var(--space-5) auto 0;
-  color: var(--color-ink-muted);
+  color: var(--color-text-muted);
   font-size: var(--text-md);
 }
 
 .heroNote {
   margin-top: var(--space-5);
-  color: var(--color-ink-muted);
+  color: var(--color-text-muted);
   font-family: var(--font-mono);
   font-size: var(--text-2xs);
 }
@@ -40,7 +40,7 @@
   border: var(--border-strong);
   border-top: var(--space-2) solid var(--color-accent);
   border-radius: var(--radius-sm);
-  background: var(--color-surface);
+  background: var(--color-surface-subtle);
   padding: var(--space-5);
 }
 
@@ -58,7 +58,7 @@
 }
 
 .ledgerPanelStamp {
-  color: var(--color-ink-muted);
+  color: var(--color-text-muted);
   font-family: var(--font-mono);
   font-size: var(--text-2xs);
 }
@@ -73,7 +73,7 @@
 .ledger th {
   padding-block: var(--space-2);
   border-bottom: var(--border-hairline);
-  color: var(--color-ink-muted);
+  color: var(--color-text-muted);
   font-family: var(--font-mono);
   font-size: var(--text-2xs);
   font-weight: var(--weight-medium);
@@ -118,14 +118,14 @@
 .ledgerLicense {
   display: block;
   margin-top: var(--space-1);
-  color: var(--color-ink-muted);
+  color: var(--color-text-muted);
   font-family: var(--font-mono);
   font-size: var(--text-2xs);
 }
 
 .ledgerFoot {
   margin-top: var(--space-4);
-  color: var(--color-ink-muted);
+  color: var(--color-text-muted);
   font-size: var(--text-2xs);
   line-height: var(--leading-normal);
 }
@@ -154,7 +154,7 @@
 
 .sectionHeadMeta {
   justify-self: end;
-  color: var(--color-ink-muted);
+  color: var(--color-text-muted);
   font-family: var(--font-mono);
   font-size: var(--text-2xs);
   text-align: right;
@@ -163,7 +163,7 @@
 .catalogIntro {
   max-width: 62ch;
   margin-top: var(--space-6);
-  color: var(--color-ink-muted);
+  color: var(--color-text-muted);
 }
 
 .catalog {
@@ -188,7 +188,7 @@
 
 .catalogRow:hover,
 .catalogRow:focus-within {
-  background: var(--color-surface);
+  background: var(--color-surface-subtle);
 }
 
 .catalogRowName {
@@ -212,7 +212,7 @@
 .catalogRowTagline {
   max-width: 42ch;
   margin-top: var(--space-2);
-  color: var(--color-ink-muted);
+  color: var(--color-text-muted);
   font-size: var(--text-sm);
   line-height: var(--leading-normal);
 }
@@ -226,7 +226,7 @@
 
 .catalogRowLabel {
   margin-bottom: var(--space-2);
-  color: var(--color-ink-muted);
+  color: var(--color-text-muted);
   font-family: var(--font-mono);
   font-size: var(--text-2xs);
 }
@@ -266,13 +266,13 @@
 .rule p {
   max-width: 34ch;
   margin-top: var(--space-3);
-  color: var(--color-ink-muted);
+  color: var(--color-text-muted);
   font-size: var(--text-sm);
 }
 
 .rulesNote {
   margin-top: var(--space-6);
-  color: var(--color-ink-muted);
+  color: var(--color-text-muted);
   font-family: var(--font-mono);
   font-size: var(--text-2xs);
 }

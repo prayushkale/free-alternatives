@@ -35,8 +35,10 @@ links. The home page renders the index and a cross-reference ledger.
 2. **Data is committed JSON.** `data/alternatives.json` is the canonical catalog. It is reviewed in
    pull requests and validated before every build.
 3. **No accounts, tracking, or affiliate links.** No analytics SDKs, pixels, or third-party scripts.
-4. **Design tokens only.** Literal colours live only in `src/styles/tokens.css`. Components reference
-   custom properties. `tests/design-tokens.test.ts` enforces this.
+4. **Design tokens only.** Literal colours live only in `src/styles/tokens.css`. Components use
+   semantic tokens (`--color-surface`, `--color-text`, `--color-accent`, …), never a raw palette
+   value. Light values live on `:root`; dark values live on `[data-theme='dark']`. Theming is pure
+   CSS with no runtime service. `tests/design-tokens.test.ts` enforces this.
 5. **Tests before review.** Never request review with a failing `npm run verify`.
 
 If a proposed feature needs a paid service or runtime secret, it is out of scope for this project.
@@ -114,7 +116,7 @@ src/lib/schema.ts          Zod schema and closed category/platform lists
 src/lib/catalog.ts         Parsed catalog, sorting, formatting, category summaries
 src/lib/routes.ts          Static route params and slug lookup
 src/lib/search.ts          Query normalization, matching, and suggestion ranking
-src/styles/tokens.css      The only file with literal colour values; Tailwind @theme
+src/styles/tokens.css      The only file with literal colour values; light/dark semantic tokens
 src/styles/base.css        Base typography and shared utilities
 tests/                     Vitest suites and design/data guardrails
 e2e/                       Playwright browser smoke tests over the built site
@@ -243,13 +245,16 @@ npm run data:validate
 ## Changing the app shell
 
 - Read `DESIGN.md` before touching layout, type, or colour.
-- Use existing tokens. Add a token only when a real component needs it, then document it in
-  `DESIGN.md` and add it to the required list in `tests/design-tokens.test.ts`.
-- Never write a hex, `rgb()`, or `hsl()` value outside `src/styles/tokens.css`. Never use inline
-  `style` attributes for colour.
-- The tokens in `src/styles/tokens.css` are declared in a Tailwind `@theme` block, so
-  `bg-paper`, `text-ink`, `font-display`, `text-lg`, and the other token names are utilities. Use
-  them, or `var(--token)`, but never a literal value.
+- Use existing tokens. Add a token only when a real component needs it, then document both theme
+  values in `DESIGN.md` and add it to the required list in `tests/design-tokens.test.ts`.
+- Never write a hex, `rgb()`, or `hsl()` value outside `src/styles/tokens.css`, and never reference a
+  raw palette value from a component. Never use inline `style` attributes for colour.
+- The semantic colour tokens resolve through `data-theme` on `<html>`: `:root` holds the light
+  values and `[data-theme='dark']` holds the dark values. Do not add a runtime theming service or
+  store a theme preference.
+- The tokens in `src/styles/tokens.css` are exposed to Tailwind through `@theme`, so `bg-surface`,
+  `text-text`, `font-display`, `text-lg`, and the other token names are utilities. Use them, or
+  `var(--token)`, but never a literal value.
 - Keep component CSS in the component's CSS module (`SiteHeader.module.css`). Global CSS is only for
   reset, base typography, tokens, and genuinely shared utilities (`.shell`, `.button`, `.tag`,
   `.kicker`). Do not name a global class after a Tailwind utility: Tailwind's utility layer wins.

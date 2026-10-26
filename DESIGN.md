@@ -1,8 +1,8 @@
 # Design system
 
 This document is normative. Every page, component, and later feature uses the tokens in
-`src/styles/tokens.css`; no other file may contain a literal colour value. The rule is enforced by
-`tests/design-tokens.test.ts`.
+`src/styles/tokens.css`; no other file may contain a literal colour value (`#hex`, `rgb()`, or
+`hsl()`). The rule is enforced by `tests/design-tokens.test.ts`.
 
 ## Concept: the cross-reference ledger
 
@@ -32,47 +32,92 @@ rounded-everything surfaces. Structure comes from rules and type, not decoration
 
 ## Colour
 
-Literal values live only in `src/styles/tokens.css`. Components reference the custom properties. The
-same file exposes the palette, type, spacing, and radius tokens to Tailwind through an `@theme`
-block, so `bg-paper`, `text-ink`, `font-display`, and `text-lg` are token utilities, not new values.
+Literal colour values live only in `src/styles/tokens.css`. That file defines one light palette on
+`:root` and one dark palette on `[data-theme='dark']`, then exposes the semantic names to Tailwind
+through a `@theme` block. Components use either the utility (`bg-surface`, `text-text-muted`)
+or the custom property (`var(--color-surface)`); they never use a raw palette value.
 
-### Base palette
+### Theme contract
 
-| Token                    | Value     | Role                                                  | Contrast                |
-| ------------------------ | --------- | ----------------------------------------------------- | ----------------------- |
-| `--color-paper`          | `#f4f5f1` | Page background; the printed page                     | 15.80:1 with ink        |
-| `--color-surface`        | `#fbfbf8` | Raised quiet surfaces, hover rows, tags, ledger panel | 16.68:1 with ink        |
-| `--color-surface-raised` | `#ffffff` | Search input and suggestion panel layer               | —                       |
-| `--color-ink`            | `#171b20` | Body text, headings, strong borders                   | 15.80:1 on paper        |
-| `--color-ink-muted`      | `#5a6269` | Secondary copy, labels, metadata                      | 5.66:1 on paper         |
-| `--color-rule`           | `#d4d7d1` | Hairline dividers and tag borders                     | 1.33:1, structural only |
-| `--color-rule-strong`    | `#a9aea7` | Emphasised dividers where a hairline is too faint     | 2.06:1, structural only |
+- Light is the default. The document root carries `data-theme="light"` and `:root` defines the light
+  values.
+- Dark is selected by setting `data-theme="dark"` on the same `<html>` element. The dark block
+  overrides only the semantic colour values.
+- The switch is pure CSS. There is no runtime theming service, no stored preference, and no
+  JavaScript requirement; changing the attribute changes the computed colours without a rebuild.
+- The same semantic name resolves in both modes, so components never branch on the theme.
+- `color-scheme` follows the theme so native controls and scrollbars match.
+
+### Surfaces, text, and borders
+
+| Token                    | Light     | Dark      | Role                                        | Tailwind utility    |
+| ------------------------ | --------- | --------- | ------------------------------------------- | ------------------- |
+| `--color-surface`        | `#f4f5f1` | `#101317` | Page background; the printed page           | `bg-surface`        |
+| `--color-surface-subtle` | `#fbfbf8` | `#161a1f` | Quiet raised rows, ledger panel, hover      | `bg-surface-subtle` |
+| `--color-surface-raised` | `#ffffff` | `#1c2228` | Search input and suggestion panel layer     | `bg-surface-raised` |
+| `--color-text`           | `#171b20` | `#e8eae6` | Body text, headings, strong borders         | `text-text`         |
+| `--color-text-muted`     | `#5a6269` | `#a7aea8` | Secondary copy, labels, metadata            | `text-text-muted`   |
+| `--color-border`         | `#7d837b` | `#6b747a` | Hairline dividers, tag borders, input rules | `border-border`     |
+
+`--color-border` is a real boundary, not decoration: it clears 3:1 against every surface. There is
+no lighter decorative-only divider token; if a rule is drawn, it must be visible.
 
 ### Action
 
-| Token                 | Value     | Role                                                               |
-| --------------------- | --------- | ------------------------------------------------------------------ |
-| `--color-accent`      | `#1f45c7` | Links on hover, primary focus, the wordmark slash, ledger top rule |
-| `--color-accent-ink`  | `#ffffff` | Text on an accent background                                       |
-| `--color-accent-wash` | `#e8ecfa` | Selected search option, active navigation item                     |
-| `--color-focus`       | `#1f45c7` | Focus ring, 2px with 3px offset                                    |
+| Token                     | Light     | Dark      | Role                                                           | Tailwind utility       |
+| ------------------------- | --------- | --------- | -------------------------------------------------------------- | ---------------------- |
+| `--color-accent`          | `#1f45c7` | `#8fb0ff` | Links on hover, primary focus, wordmark slash, ledger top rule | `text-accent`          |
+| `--color-accent-contrast` | `#ffffff` | `#0d1424` | Text on an accent background                                   | `text-accent-contrast` |
+| `--color-accent-wash`     | `#e8ecfa` | `#1b2947` | Selected search option, active navigation item                 | `bg-accent-wash`       |
+| `--color-focus-ring`      | `#1f45c7` | `#a9c2ff` | Focus ring colour; `--focus-outline` is `2px solid` this token | `outline-focus-ring`   |
 
 Accent is for action and focus only. It never becomes a decorative wash across a section.
 
 ### Semantic status
 
-| Token               | Value     | Role                                           |
-| ------------------- | --------- | ---------------------------------------------- |
-| `--color-free`      | `#0b6b4f` | Free/open-source metadata, free tag text       |
-| `--color-free-wash` | `#e4efe9` | Free tag background                            |
-| `--color-paid`      | `#9b3b2c` | Strikethrough line through a paid product name |
-| `--color-paid-wash` | `#f4e7e3` | Reserved for a future "paid" comparison block  |
+| Token                  | Light     | Dark      | Role                                     | Tailwind utility  |
+| ---------------------- | --------- | --------- | ---------------------------------------- | ----------------- |
+| `--color-success`      | `#0b6b4f` | `#5fd3a3` | Free/open-source metadata, free tag text | `text-success`    |
+| `--color-success-wash` | `#e4efe9` | `#123029` | Free tag background                      | `bg-success-wash` |
+| `--color-warning`      | `#7a5200` | `#f0c06a` | Reserved for caution status              | `text-warning`    |
+| `--color-warning-wash` | `#f7ecd2` | `#3a2c12` | Reserved for caution blocks              | `bg-warning-wash` |
+| `--color-danger`       | `#9b3b2c` | `#ff9a8a` | Paid product strikethrough, error status | `text-danger`     |
+| `--color-danger-wash`  | `#f4e7e3` | `#3a1d19` | Reserved for error blocks                | `bg-danger-wash`  |
 
 Status is never communicated by colour alone: paid names are also struck through, and free/licence
 values are written as text.
 
-Contrast checks: accent on paper 7.01:1, free on free-wash 5.52:1, paid on paper 6.28:1. All text
-pairs meet WCAG AA for normal text.
+### Contrast evidence
+
+Ratios use the WCAG relative-luminance formula. `tests/design-tokens.test.ts` recomputes every pair
+from the token file, so this table cannot drift silently.
+
+| Pair                         | Light   | Dark    | Requirement |
+| ---------------------------- | ------- | ------- | ----------- |
+| Text on surface              | 15.80:1 | 15.38:1 | 4.5:1       |
+| Text on subtle surface       | 16.68:1 | 14.43:1 | 4.5:1       |
+| Text on raised surface       | 17.30:1 | 13.25:1 | 4.5:1       |
+| Text on accent wash          | 14.67:1 | 11.92:1 | 4.5:1       |
+| Muted text on surface        | 5.66:1  | 8.22:1  | 4.5:1       |
+| Muted text on subtle surface | 5.98:1  | 7.71:1  | 4.5:1       |
+| Muted text on raised surface | 6.20:1  | 7.08:1  | 4.5:1       |
+| Muted text on accent wash    | 5.26:1  | 6.37:1  | 4.5:1       |
+| Border on surface            | 3.55:1  | 3.91:1  | 3:1         |
+| Border on subtle surface     | 3.75:1  | 3.67:1  | 3:1         |
+| Border on raised surface     | 3.89:1  | 3.37:1  | 3:1         |
+| Accent on surface            | 7.01:1  | 8.71:1  | 4.5:1       |
+| Accent on raised surface     | 7.68:1  | 7.50:1  | 4.5:1       |
+| Accent contrast on accent    | 7.68:1  | 8.60:1  | 4.5:1       |
+| Focus ring on surface        | 7.01:1  | 10.51:1 | 3:1         |
+| Success on surface           | 5.94:1  | 10.05:1 | 4.5:1       |
+| Success on success wash      | 5.52:1  | 7.65:1  | 4.5:1       |
+| Warning on surface           | 6.32:1  | 11.04:1 | 4.5:1       |
+| Warning on warning wash      | 5.89:1  | 8.04:1  | 4.5:1       |
+| Danger on surface            | 6.28:1  | 9.08:1  | 4.5:1       |
+| Danger on danger wash        | 5.69:1  | 7.48:1  | 4.5:1       |
+
+The lowest body pair is muted text on surface at 5.66:1 in light; the lowest UI boundary is the
+border on surface at 3.55:1 in light. Both clear AA.
 
 ## Type
 
@@ -146,17 +191,17 @@ Layout tokens:
 
 ## Shape, border, elevation
 
-| Token               | Value                    | Use                                                         |
-| ------------------- | ------------------------ | ----------------------------------------------------------- |
-| `--radius-none`     | 0                        | Ledger inner rules, table cells                             |
-| `--radius-sm`       | 2px                      | Buttons, tags, ledger panel                                 |
-| `--radius-md`       | 4px                      | Reserved for future form controls                           |
-| `--radius-pill`     | 999px                    | Reserved; not used in the current shell                     |
-| `--border-hairline` | 1px solid `--color-rule` | Row dividers, tag borders, column rules                     |
-| `--border-strong`   | 2px solid `--color-ink`  | Header underline, section heads, button outline, footer top |
+| Token               | Value                      | Use                                                         |
+| ------------------- | -------------------------- | ----------------------------------------------------------- |
+| `--radius-none`     | 0                          | Ledger inner rules, table cells                             |
+| `--radius-sm`       | 2px                        | Buttons, tags, ledger panel                                 |
+| `--radius-md`       | 4px                        | Reserved for future form controls                           |
+| `--radius-pill`     | 999px                      | Reserved; not used in the current shell                     |
+| `--border-hairline` | 1px solid `--color-border` | Row dividers, tag borders, column rules                     |
+| `--border-strong`   | 2px solid `--color-text`   | Header underline, section heads, button outline, footer top |
 
-No box shadows. Depth is expressed by the paper/surface difference and by border weight. Pills are
-not a default; a tag is a small rectangle with a 2px radius.
+No box shadows. Depth is expressed by the surface layers and by border weight. Pills are not a
+default; a tag is a small rectangle with a 2px radius.
 
 ## Motion
 
@@ -174,53 +219,53 @@ collapses transition durations to 0.01ms.
 
 ### Focus
 
-- `--focus-ring` is `2px solid var(--color-focus)`; `--focus-offset` is 3px.
+- `--focus-outline` is `2px solid var(--color-focus-ring)`; `--focus-offset` is 3px.
 - `:focus-visible` applies globally. Never remove an outline without replacing it.
 
 ### Skip link
 
-- Default: off-screen above the header, ink background, paper text.
+- Default: off-screen above the header, text-colour background, surface-colour text.
 - Focus: slides into the top-left with `transform: translateY(0)`.
 - It is the first focusable element on every page.
 
 ### Primary button (`.button--primary`)
 
-| State    | Treatment                                                                                                                            |
-| -------- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| Default  | Ink background, paper text, 2px ink border, 2px radius, 46px minimum height                                                          |
-| Hover    | Accent background and border, accent-ink text                                                                                        |
-| Active   | 1px downward translate                                                                                                               |
-| Focus    | Global 2px focus ring with 3px offset                                                                                                |
-| Disabled | Not implemented. When needed: paper background, muted text, hairline border, no hover, `cursor: not-allowed`, `aria-disabled="true"` |
+| State    | Treatment                                                                                                                              |
+| -------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| Default  | Text-colour background, surface-colour text, 2px text-colour border, 2px radius, 46px minimum height                                   |
+| Hover    | Accent background and border, accent-contrast text                                                                                     |
+| Active   | 1px downward translate                                                                                                                 |
+| Focus    | Global 2px focus ring with 3px offset                                                                                                  |
+| Disabled | Not implemented. When needed: surface background, muted text, hairline border, no hover, `cursor: not-allowed`, `aria-disabled="true"` |
 
 ### Ghost button (`.button--ghost`)
 
-| State   | Treatment                                        |
-| ------- | ------------------------------------------------ |
-| Default | Transparent background, ink text, 2px ink border |
-| Hover   | Surface background, ink text                     |
-| Active  | 1px downward translate                           |
-| Focus   | Global focus ring                                |
+| State   | Treatment                                                        |
+| ------- | ---------------------------------------------------------------- |
+| Default | Transparent background, text-colour text, 2px text-colour border |
+| Hover   | Surface-subtle background, text-colour text                      |
+| Active  | 1px downward translate                                           |
+| Focus   | Global focus ring                                                |
 
 ### Text link
 
-- Default: inherited ink, 1px underline, 0.2em offset.
+- Default: inherited text colour, 1px underline, 0.2em offset.
 - Hover: accent colour, underline retained.
 - Focus: global focus ring.
 - External links currently open in the same tab; there is no icon-only affordance.
 
 ### Tag (`.tag`)
 
-- Default: surface background, hairline rule border, muted mono text at 11px, 2px radius.
-- Free variant (`.tag--free`): free-wash background, free text, free border. Used for the
+- Default: surface-subtle background, hairline border, muted mono text at 11px, 2px radius.
+- Free variant (`.tag--free`): success-wash background, success text, success border. Used for the
   `Free tier` licence label on a proprietary tool; it is not a generic "everything is free" badge.
 - Tags are not interactive; they have no hover or focus state.
 
 ### Price
 
-- Prices are ink at 14px in IBM Plex Mono, never muted and never 11px.
+- Prices are text colour at 14px in IBM Plex Mono, never muted and never 11px.
 - The price is the payload of the swap, so it must be scannable at arm's length on a phone.
-- Keep the 2px paid-colour strike on the product name, not on the price.
+- Keep the 2px danger-colour strike on the product name, not on the price.
 
 ### Catalog row
 
@@ -229,9 +274,9 @@ The whole row is the link target. The name link stretches over the row with an a
 
 | State        | Treatment                                                                                                    |
 | ------------ | ------------------------------------------------------------------------------------------------------------ |
-| Default      | Paper background, hairline bottom divider                                                                    |
-| Hover        | Surface background, no lift or shadow                                                                        |
-| Focus within | Surface background; the focused link draws the global ring                                                   |
+| Default      | Surface background, hairline bottom divider                                                                  |
+| Hover        | Surface-subtle background, no lift or shadow                                                                 |
+| Focus within | Surface-subtle background; the focused link draws the global ring                                            |
 | Empty        | Not applicable yet. A future empty search result must state what was searched and offer a clear reset action |
 
 ### Search combobox
@@ -239,10 +284,11 @@ The whole row is the link target. The name link stretches over the row with an a
 - The home hero centres a `<form role="search">`: a visually hidden `<label>`, an
   `<input role="combobox" aria-autocomplete="list">`, and a `<div role="listbox">` holding at most
   eight suggestions.
-- Input: surface-raised background, 2px ink border, 2px radius, at least 60px tall, with the
+- Input: surface-raised background, 2px text-colour border, 2px radius, at least 60px tall, with the
   placeholder "Search a tool or the paid app it replaces".
 - Panel: absolutely positioned below the input, so opening suggestions never shifts the page. 2px
-  ink border, surface-raised background, no shadow, maximum height `min(24rem, 55vh)` with scrolling.
+  text-colour border, surface-raised background, no shadow, maximum height `min(24rem, 55vh)` with
+  scrolling.
 - Option: tool name in the display face, tagline in body copy, and category, licence, and replaced
   product in mono metadata. Hover and `aria-selected` use accent-wash. Focus stays in the input,
   which points at the active option with `aria-activedescendant`.
@@ -257,11 +303,11 @@ The whole row is the link target. The name link stretches over the row with an a
 
 - A `<section aria-labelledby>` with a visible h2 and a visually hidden `<caption>` for the table; it
   is a landmark region, not a decorative aside.
-- Surface background, 2px ink border, 8px accent top rule, 2px radius.
+- Surface-subtle background, 2px text-colour border, 8px accent top rule, 2px radius.
 - Table headers are mono, 11px, muted, and use `<th scope="col">`. Cells are separated by hairline
   vertical and horizontal rules.
-- Paid names are muted with a 2px paid-colour strikethrough. Prices are ink at 14px. Free replacement
-  names use the display face.
+- Paid names are muted with a 2px danger-colour strikethrough. Prices are text colour at 14px. Free
+  replacement names use the display face.
 - No hover state on rows: the ledger is a reference, not a control.
 
 ### Section head
@@ -286,8 +332,8 @@ The whole row is the link target. The name link stretches over the row with an a
 
 ## Accessibility floor
 
-- All body and metadata text meets WCAG AA (4.5:1). The lowest text pair is muted ink on paper at
-  5.66:1.
+- All body and metadata text meets WCAG AA (4.5:1). The lowest text pair is muted text on surface at
+  5.66:1 in light mode.
 - Colour is never the only signal: paid names are struck through, and licence/category values are
   written out.
 - Table headers use `<th scope="col">`; the catalog is a list, not a fake table.
@@ -308,9 +354,10 @@ The whole row is the link target. The name link stretches over the row with an a
 
 ## Changing the system
 
-1. Add or change the value in `src/styles/tokens.css`, inside `@theme` when it should become a
-   Tailwind utility, otherwise inside `:root`.
-2. Document the token and its role in this file.
+1. Add or change the value in `src/styles/tokens.css`: light values on `:root`, dark values on
+   `[data-theme='dark']`, and the semantic mapping in `@theme` when it should become a
+   Tailwind utility.
+2. Document both values, the role, and the Tailwind utility in this file.
 3. If it is required by the shell, add it to the required list in `tests/design-tokens.test.ts`.
-4. Use the token; do not write a literal colour anywhere else.
+4. Use the semantic token; do not write a literal colour anywhere else.
 5. Run `npm run verify`.
