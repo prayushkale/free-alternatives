@@ -5,6 +5,7 @@ import {
   renderMarkdownReport,
   renderTextReport,
 } from '../src/lib/catalog-check.ts';
+import type { LinkReport } from '../src/lib/link-check.ts';
 
 type RawCatalog = {
   schemaVersion: number;
@@ -318,5 +319,76 @@ describe('report rendering', () => {
     const text = renderTextReport(buildStaticReport(catalog, { today: TODAY }));
 
     expect(text).toContain('Result: PASS');
+  });
+
+  it('reports staleness as a count plus the oldest entries', () => {
+    const catalog = baseCatalog();
+
+    for (let index = 0; index < 12; index += 1) {
+      const day = String(index + 1).padStart(2, '0');
+      catalog.alternatives.push({
+        ...alternative(catalog, 0),
+        slug: `stale-${index}`,
+        name: `Stale ${index}`,
+        website: `https://stale-${index}.example`,
+        sourceUrl: `https://stale-${index}.example`,
+        verifiedAt: `2025-01-${day}`,
+      });
+    }
+
+    const report = buildStaticReport(catalog, { today: TODAY });
+    const text = renderTextReport(report);
+
+    expect(report.stale).toHaveLength(12);
+    expect(text).toContain('Staleness (verified more than 180 days ago): 12');
+    expect(text).toContain('alternatives[1] (stale-0) · verifiedAt');
+    expect(text).toContain('… and 2 more');
+  });
+
+  it('lists skipped links with their entry and field', () => {
+    const links: LinkReport = {
+      total: 2,
+      checked: 2,
+      ok: 0,
+      dead: 1,
+      blocked: 0,
+      skipped: 1,
+      allowed: 0,
+      maxDead: 0,
+      pass: false,
+      failures: [
+        {
+          url: 'https://dead.example',
+          status: 404,
+          detail: 'HTTP 404',
+          occurrences: [
+            { url: 'https://dead.example', entry: 'alternatives[0] (penpot)', field: 'website' },
+          ],
+        },
+      ],
+      skippedLinks: [
+        {
+          url: 'https://slow.example',
+          status: null,
+          detail: 'timeout',
+          occurrences: [
+            { url: 'https://slow.example', entry: 'alternatives[0] (penpot)', field: 'repo' },
+          ],
+        },
+      ],
+      blockedHosts: [],
+      allowedHosts: [],
+    };
+
+    const markdown = renderMarkdownReport(
+      buildStaticReport(baseCatalog(), { today: TODAY }),
+      links,
+    );
+    const text = renderTextReport(buildStaticReport(baseCatalog(), { today: TODAY }), links);
+
+    expect(markdown).toContain('### Skipped links');
+    expect(markdown).toContain('| alternatives[0] (penpot) | repo |');
+    expect(markdown).toContain('timeout');
+    expect(text).toContain('SKIP  alternatives[0] (penpot) · repo');
   });
 });

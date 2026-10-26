@@ -1,10 +1,11 @@
 import { catalogSchema } from './schema.ts';
-import type { LinkReport } from './link-check.ts';
+import type { LinkFailure, LinkReport } from './link-check.ts';
 
 export type ReportIssue = {
   entry: string;
   field: string;
   message: string;
+  daysOld?: number;
 };
 
 export type OutboundLink = {
@@ -47,6 +48,7 @@ type CatalogIssue = Extract<
 const DEFAULT_CATALOG_PATH = 'data/alternatives.json';
 const DEFAULT_STALE_DAYS = 180;
 const DEFAULT_MIN_ALTERNATIVES = 2;
+const STALE_PREVIEW_LIMIT = 10;
 const DAY_MS = 86_400_000;
 const OUTBOUND_FIELDS = ['website', 'repo', 'sourceUrl'] as const;
 const PROVENANCE_FIELDS = ['sourceUrl', 'verifiedAt'] as const;
@@ -299,6 +301,7 @@ function findStale(raw: unknown, today: string, staleDays: number): ReportIssue[
       entry: entryLabel('alternatives', index, item),
       field: 'verifiedAt',
       message: `Verified ${days} days ago; re-check the source and update verifiedAt (limit ${staleDays} days)`,
+      daysOld: days,
     });
   });
 
@@ -462,6 +465,14 @@ function appendIssues(
   }
 }
 
+function sortOldestFirst(issues: readonly ReportIssue[]): ReportIssue[] {
+  return [...issues].sort((a, b) => (b.daysOld ?? 0) - (a.daysOld ?? 0));
+}
+
+function stalePreview(report: StaticReport): ReportIssue[] {
+  return sortOldestFirst(report.stale).slice(0, STALE_PREVIEW_LIMIT);
+}
+
 export function renderTextReport(report: StaticReport, links?: LinkReport): string {
   const lines: string[] = [
     `Catalog report — ${report.generatedAt}`,
@@ -476,11 +487,18 @@ export function renderTextReport(report: StaticReport, links?: LinkReport): stri
   appendIssues(lines, report.duplicates, 'FAIL');
   lines.push('', `Missing provenance: ${report.provenance.length}`);
   appendIssues(lines, report.provenance, 'FAIL');
+
+  const older = stalePreview(report);
   lines.push(
     '',
     `Staleness (verified more than ${report.staleDays} days ago): ${report.stale.length}`,
   );
-  appendIssues(lines, report.stale, 'WARN');
+  appendIssues(lines, older, 'WARN');
+
+  if (report.stale.length > older.length) {
+    lines.push(`  … and ${report.stale.length - older.length} more`);
+  }
+
   lines.push(
     '',
     `Coverage (paid tools with fewer than ${report.minAlternatives} alternatives): ${report.coverage.length}`,
@@ -492,13 +510,21 @@ export function renderTextReport(report: StaticReport, links?: LinkReport): stri
     lines.push('  not checked (run npm run data:links)');
   } else {
     lines.push(
-      `  checked: ${links.checked}, ok: ${links.ok}, dead: ${links.dead}, blocked: ${links.blocked}, allowlisted: ${links.allowed}`,
+      `  checked: ${links.checked}, ok: ${links.ok}, dead: ${links.dead}, blocked: ${links.blocked}, skipped: ${links.skipped}, allowlisted: ${links.allowed}`,
     );
 
     for (const failure of links.failures) {
       for (const occurrence of failure.occurrences) {
         lines.push(
           `  FAIL  ${occurrence.entry} · ${occurrence.field}: ${failure.url} — ${failure.detail}`,
+        );
+      }
+    }
+
+    for (const skipped of links.skippedLinks) {
+      for (const occurrence of skipped.occurrences) {
+        lines.push(
+          `  SKIP  ${occurrence.entry} · ${occurrence.field}: ${skipped.url} — ${skipped.detail}`,
         );
       }
     }
@@ -542,6 +568,27 @@ function markdownSection(lines: string[], title: string, issues: readonly Report
   lines.push('');
 }
 
+function markdownLinks(lines: string[], rows: readonly LinkFailure[]): void {
+  if (rows.length === 0) {
+    lines.push('None.', '');
+    return;
+  }
+
+  lines.push('| Entry | Field | URL | Result |', '| --- | --- | --- | --- |');
+
+  for (const row of rows) {
+    for (const occurrence of row.occurrences) {
+      lines.push(
+        `| ${escapeCell(occurrence.entry)} | ${escapeCell(occurrence.field)} | ${escapeCell(
+          row.url,
+        )} | ${escapeCell(row.detail)} |`,
+      );
+    }
+  }
+
+  lines.push('');
+}
+
 export function renderMarkdownReport(report: StaticReport, links?: LinkReport): string {
   const lines: string[] = [
     '# Catalog report',
@@ -558,7 +605,18 @@ export function renderMarkdownReport(report: StaticReport, links?: LinkReport): 
   markdownSection(lines, 'Schema violations', report.schema);
   markdownSection(lines, 'Duplicate values', report.duplicates);
   markdownSection(lines, 'Missing provenance', report.provenance);
-  markdownSection(lines, `Staleness (more than ${report.staleDays} days)`, report.stale);
+
+  const older = stalePreview(report);
+  markdownSection(
+    lines,
+    `Staleness (verified more than ${report.staleDays} days ago): ${report.stale.length}`,
+    older,
+  );
+
+  if (report.stale.length > older.length) {
+    lines.push(`… and ${report.stale.length - older.length} more.`, '');
+  }
+
   markdownSection(
     lines,
     `Coverage (fewer than ${report.minAlternatives} alternatives)`,
@@ -575,28 +633,18 @@ export function renderMarkdownReport(report: StaticReport, links?: LinkReport): 
       `- Ok: ${links.ok}`,
       `- Dead: ${links.dead}`,
       `- Blocked: ${links.blocked}`,
+      `- Skipped: ${links.skipped}`,
       `- Allowlisted: ${links.allowed}`,
       `- Threshold: more than ${links.maxDead} dead fails`,
       '',
+      '### Dead links',
+      '',
     );
 
-    if (links.failures.length === 0) {
-      lines.push('No dead links.', '');
-    } else {
-      lines.push('| Entry | Field | URL | Result |', '| --- | --- | --- | --- |');
+    markdownLinks(lines, links.failures);
 
-      for (const failure of links.failures) {
-        for (const occurrence of failure.occurrences) {
-          lines.push(
-            `| ${escapeCell(occurrence.entry)} | ${escapeCell(occurrence.field)} | ${escapeCell(
-              failure.url,
-            )} | ${escapeCell(failure.detail)} |`,
-          );
-        }
-      }
-
-      lines.push('');
-    }
+    lines.push('### Skipped links', '');
+    markdownLinks(lines, links.skippedLinks);
   }
 
   return lines.join('\n');
