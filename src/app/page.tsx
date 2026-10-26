@@ -1,37 +1,64 @@
-import { catalog, featuredAlternatives, formatUpdatedAt, sortedAlternatives } from '@/lib/catalog';
+import SearchCombobox from '@/components/SearchCombobox';
+import {
+  alternativeEntries,
+  catalog,
+  categorySummary,
+  featuredAlternatives,
+  formatUpdatedAt,
+  sortedAlternatives,
+} from '@/lib/catalog';
+import { buildSearchIndex } from '@/lib/search';
 import styles from './page.module.css';
+
+const searchIndex = buildSearchIndex(alternativeEntries);
 
 export default function HomePage() {
   const featured = featuredAlternatives(4);
   const tools = sortedAlternatives();
-  const categories = new Set(catalog.items.map((item) => item.category)).size;
+  const categories = categorySummary();
   const updated = formatUpdatedAt(catalog.updatedAt);
+  const popularTools = featured.map((item) => ({
+    slug: item.slug,
+    name: item.name,
+    replaces: item.replacedTools[0]?.name ?? '',
+  }));
+  const popularSearches = [
+    ...new Set(
+      featured
+        .map((item) => item.replacedTools[0]?.name)
+        .filter((name): name is string => Boolean(name)),
+    ),
+  ];
 
   return (
     <>
       <section className={styles.hero}>
-        <div className={`shell ${styles.heroGrid}`}>
-          <div>
-            <p className="kicker">A public index of software you can stop renting</p>
-            <h1 className={styles.heroTitle}>The free version already exists.</h1>
-            <p className={styles.heroLede}>
-              A cross-referenced index of free and open-source tools that replace paid software. No
-              trials, no seats, no card required.
-            </p>
-            <div className={styles.heroActions}>
-              <a className="button button--primary" href="#catalog">
-                Browse the index
-              </a>
-              <a className="button button--ghost" href="#free">
-                How this stays free
-              </a>
-            </div>
-            <p className={styles.heroNote}>
-              {catalog.items.length} tools, reviewed by hand. No accounts, no tracking, no affiliate
-              links.
-            </p>
-          </div>
+        <div className={`shell ${styles.heroInner}`}>
+          <p className="kicker">A public index of software you can stop renting</p>
+          <h1 className={styles.heroTitle}>
+            Find free, open-source alternatives to paid software.
+          </h1>
+          <p className={styles.heroLede}>
+            Search by the tool you want or the paid product you are leaving behind. Every entry is
+            reviewed by hand, with no trials, seats, or card required.
+          </p>
 
+          <SearchCombobox
+            items={searchIndex}
+            popularSearches={popularSearches}
+            popularTools={popularTools}
+            categories={categories}
+          />
+
+          <p className={styles.heroNote}>
+            {alternativeEntries.length} tools, reviewed by hand. No accounts, no tracking, no
+            affiliate links.
+          </p>
+        </div>
+      </section>
+
+      <div className={styles.ledgerSection}>
+        <div className={`shell ${styles.ledgerWrap}`}>
           <section className={styles.ledgerPanel} aria-labelledby="ledger-title">
             <div className={styles.ledgerPanelHead}>
               <h2 className={styles.ledgerPanelTitle} id="ledger-title">
@@ -51,17 +78,17 @@ export default function HomePage() {
               </thead>
               <tbody>
                 {featured.map((item) => {
-                  const paid = item.replaces[0];
+                  const paid = item.replacedTools[0];
                   if (!paid) return null;
 
                   return (
                     <tr key={item.slug}>
                       <td className={styles.ledgerPaid}>
                         <span className="strike">{paid.name}</span>
-                        <span className="price">{paid.price}</span>
+                        <span className="price">{paid.pricing.amount}</span>
                       </td>
                       <td className={styles.ledgerFree}>
-                        <a href={item.url}>{item.name}</a>
+                        <a href={item.website}>{item.name}</a>
                         <span className={styles.ledgerLicense}>{item.license}</span>
                       </td>
                     </tr>
@@ -75,7 +102,7 @@ export default function HomePage() {
             </p>
           </section>
         </div>
-      </section>
+      </div>
 
       <section className={styles.section} id="catalog">
         <div className="shell">
@@ -85,7 +112,7 @@ export default function HomePage() {
               <h2 className={styles.sectionHeadTitle}>Replacements, not trials.</h2>
             </div>
             <p className={styles.sectionHeadMeta}>
-              {catalog.items.length} tools / {categories} categories
+              {alternativeEntries.length} tools / {categories.length} categories
             </p>
           </header>
 
@@ -100,9 +127,9 @@ export default function HomePage() {
               <li className={styles.catalogRow} key={item.slug}>
                 <div>
                   <h3 className={styles.catalogRowName}>
-                    <a href={item.url}>{item.name}</a>
+                    <a href={item.website}>{item.name}</a>
                   </h3>
-                  <p className={styles.catalogRowTagline}>{item.tagline}</p>
+                  <p className={styles.catalogRowTagline}>{item.description}</p>
                 </div>
                 <div className={styles.catalogRowMeta}>
                   <span className="tag">{item.category}</span>
@@ -112,10 +139,10 @@ export default function HomePage() {
                 </div>
                 <div className={styles.catalogRowReplaces}>
                   <p className={styles.catalogRowLabel}>Replaces</p>
-                  {item.replaces.map((replacement) => (
-                    <p className={styles.catalogRowReplacement} key={replacement.name}>
-                      <span className="strike">{replacement.name}</span>
-                      <span className="price">{replacement.price}</span>
+                  {item.replacedTools.map((paidTool) => (
+                    <p className={styles.catalogRowReplacement} key={paidTool.slug}>
+                      <span className="strike">{paidTool.name}</span>
+                      <span className="price">{paidTool.pricing.amount}</span>
                     </p>
                   ))}
                 </div>

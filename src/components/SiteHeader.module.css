@@ -22,12 +22,18 @@
 }
 
 .wordmark:hover {
-  color: var(--color-ink);
+  color: var(--color-text);
 }
 
 .mark {
   color: var(--color-accent);
   font-weight: var(--weight-medium);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
 }
 
 .siteNav {
@@ -49,7 +55,15 @@
 }
 
 @media (max-width: 40rem) {
+  .inner {
+    gap: var(--space-3);
+  }
+
+  .actions {
+    gap: var(--space-3);
+  }
+
   .siteNav {
-    gap: var(--space-4);
+    gap: var(--space-3);
   }
 }

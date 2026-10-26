@@ -6,8 +6,8 @@
 - Keep one reviewed source of truth for catalog data.
 - Make the build reproducible: the same commit produces the same static files, with no network
   dependency.
-- Keep the client small. The shell adds no client components; later features must justify every
-  kilobyte they add on top of the Next.js runtime.
+- Keep the client small. The shell adds one small client component, the theme toggle; later features
+  must justify every kilobyte they add on top of the Next.js runtime.
 - Make every architectural exception visible in this document and in `PLAN.md`.
 
 ## Runtime model
@@ -37,26 +37,51 @@ script. It receives no cookies, analytics, or third-party requests.
 
 - Next.js 16 App Router with `output: 'export'`. There is no server adapter and there must not be
   one; `next build` writes static HTML to `out/`.
-- Pages are rendered at build time. Every route is a server component; the shell has no client
-  components.
-- `src/app/layout.tsx` owns the document, metadata, font imports, and the global stylesheet import.
-- `src/styles/tokens.css` declares the design tokens in a Tailwind `@theme` block, so colour, type,
-  spacing, and radius are both custom properties and Tailwind utilities (`bg-paper`, `text-ink`).
-- Next.js ships a React runtime with every page, so the shell is not zero-JS. It adds no client
-  components of its own. The search milestone may add a plain ES module on top; it must leave the
-  static catalog readable without JavaScript.
+- Pages are rendered at build time. Every route is a server component except the header's theme
+  toggle, which is the shell's only client component.
+- `src/app/layout.tsx` owns the document, metadata, font imports, the global stylesheet import, and
+  the blocking theme initialisation script.
+- `src/styles/tokens.css` declares the design tokens. Non-colour tokens live in a Tailwind `@theme`
+  block; semantic colour tokens resolve per theme on `:root` and `[data-theme='dark']` and are
+  exposed to Tailwind through `@theme`, so colour, type, spacing, and radius are both custom
+  properties and Tailwind utilities (`bg-surface`, `text-text`).
+- Next.js ships a React runtime with every page, so the shell is not zero-JS. The theme toggle is
+  its only client component. The search combobox is page-level. Search must leave the static catalog
+  readable without JavaScript.
 - Fonts are bundled from `@fontsource*` packages at build time. No font CDN is contacted at runtime.
+
+## Theming
+
+The site follows the OS colour scheme by default and remembers an explicit choice.
+
+1. `src/lib/theme.ts` owns the three-state preference (`system`, `light`, `dark`), the
+   `free-alternatives.theme` storage key, the resolution rules, and the first-paint script. It has
+   no network or framework dependency.
+2. `ThemeScript` renders a blocking inline script in the document head. The script reads the stored
+   preference and `prefers-color-scheme`, resolves the theme, and sets `data-theme` on `<html>`
+   before the body is painted. A stored dark choice therefore paints dark on the first frame.
+3. `ThemeToggle` is a client component in the header on every route. It cycles the preference,
+   writes it to `localStorage`, applies the resolved theme immediately, and while the preference is
+   `system` listens for `prefers-color-scheme` changes. It exposes the current state through its
+   accessible name and announces changes in a polite live region.
+4. `<html>` renders `data-theme="light"` so a browser without JavaScript keeps the light theme and
+   every page remains readable. `suppressHydrationWarning` covers the pre-hydration attribute change.
+5. The stored value is the visitor's own preference. It is never sent anywhere, and the site uses no
+   other browser storage.
 
 ## Data flow
 
 ### Curated catalog
 
-`data/alternatives.json` is the canonical, human-edited data source. Its shape is defined once in
-`src/lib/schema.ts` with Zod and reused by tests and the build.
+`data/alternatives.json` is the canonical, human-edited data source. It holds two linked
+collections, `paidTools` and `alternatives`, and its shape is defined once in `src/lib/schema.ts`
+with Zod and reused by tests and the build. The schema also enforces the cross-references and the
+required `sourceUrl` and `verifiedAt` provenance fields on every alternative.
 
 `src/lib/catalog.ts` imports the JSON, parses it at module initialisation, and exports typed
-helpers. Because the parse happens during the build, invalid data fails the build instead of
-producing a page with missing fields. That failure is intentional.
+helpers plus a resolved view in which each alternative carries its derived category and full
+paid-tool records. Because the parse happens during the build, invalid data fails the build instead
+of producing a page with missing fields. That failure is intentional.
 
 Future detail pages derive their routes from the same parsed catalog, so a catalog entry cannot
 silently lack a page.
@@ -73,9 +98,9 @@ hand-edited. It contains only machine-checkable repository metadata keyed by slu
 - a top-level `fetchedAt` timestamp
 - per-slug errors for repositories that could not be read
 
-Editorial fields — name, tagline, price, licence label, category — are never written by the refresh.
-Prices and licences are reviewed by hand because a machine cannot decide whether a price is still
-the vendor's public list price.
+Editorial fields — name, description, vendor, price, licence label, category — are never written by
+the refresh. Prices and licences are reviewed by hand because a machine cannot decide whether a
+price is still the vendor's public list price.
 
 ### Merge at build time
 
@@ -122,18 +147,27 @@ Deployment (M6) runs only after the gate passes: `.github/workflows/deploy.yml` 
 The project does not provision a paid service. If a free tier changes, the output remains portable
 static files that can move to another free host without a code change.
 
-## Search design (M2)
+## Search (M2)
 
-Search is a build-time index plus a browser-side filter:
+Search is a build-time index plus a browser-side matcher. It calls no search service.
 
-1. The build normalises each catalog entry into a token list: name, tagline, category, platforms,
-   licence, and every replacement name.
-2. The index is emitted as a small static asset or inlined into the page.
-3. A plain ES module filters the rendered rows and synchronises `?q=`, `?category=`, and
-   `?platform=`.
-4. The complete catalog is present in the HTML. Without JavaScript, the page is still a usable index.
-5. The script has a 15KB gzip budget. If it grows past that, the feature is redesigned rather than
-   paired with a hosted search service.
+1. `buildSearchIndex` in `src/lib/search.ts` runs during the static build from
+   `data/alternatives.json`. It produces one compact document per alternative: name, tagline,
+   category, licence, platforms, replacement product names, and each replacement's documented
+   aliases.
+2. The page inlines that index into the static output. No search asset, endpoint, or query is
+   fetched at runtime.
+3. `searchAlternatives` normalises case, diacritics, and punctuation, then scores name, alias,
+   replacement, category, and description fields, plus a space-stripped form of each so
+   `davinciresolve` still finds DaVinci Resolve. Tokens shorter than three characters must match
+   exactly; three-character tokens tolerate one edit and longer tokens two. Adjacent transpositions
+   count as a single edit, so `gmip` still finds GIMP.
+4. When no tool matches, `suggestAlternatives` offers the nearest relaxed matches and the panel
+   lists category links. The state is never an empty screen.
+5. The matcher is implemented in the repository rather than as a Fuse.js dependency so it stays
+   inside the 15KB gzip search budget.
+6. Category and platform filters and `?q=` URL state arrive later in M2. The complete catalog is
+   present in the HTML, so the page is still a usable index without JavaScript.
 
 No search query leaves the browser. There is no analytics event, no server request, and no profile.
 
@@ -208,10 +242,11 @@ Cloudflare Pages free tier hosts the static export at
 - React escapes interpolated content. Do not introduce `dangerouslySetInnerHTML` with catalog or
   stats values.
 - `GITHUB_TOKEN` exists only inside the refresh workflow. It is never exposed to the client.
-- No analytics, cookies, pixels, session replay, or third-party scripts.
+- No analytics, cookies, pixels, session replay, or third-party scripts. The only browser storage is
+  the theme preference in `localStorage`, read and written locally.
 - Outbound links are ordinary links; there is no affiliate redirect layer.
 - Dependencies are installed from the lockfile and audited. The production surface is static HTML,
-  CSS, fonts, and one small search module.
+  CSS, fonts, the theme toggle, and one small search module.
 - A future Content Security Policy can be added at the host. It must allow the self-hosted assets
   and nothing external.
 
@@ -219,7 +254,7 @@ Cloudflare Pages free tier hosts the static export at
 
 | Surface                       | Budget                                                              |
 | ----------------------------- | ------------------------------------------------------------------- |
-| Shell client JavaScript       | No client components; only the Next.js framework runtime            |
+| Shell client JavaScript       | One theme toggle; otherwise only the Next.js framework runtime      |
 | Search client JavaScript (M2) | 15KB gzip maximum                                                   |
 | App-owned client JavaScript   | 20KB gzip maximum, excluding the Next.js framework runtime (M6)     |
 | Home HTML + CSS               | Keep under 50KB gzip                                                |

@@ -10,7 +10,7 @@
 .copy {
   max-width: var(--measure);
   margin-top: var(--space-4);
-  color: var(--color-ink-muted);
+  color: var(--color-text-muted);
 }
 
 .copy + a {

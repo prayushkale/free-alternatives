@@ -7,6 +7,12 @@ type PackageJson = {
 };
 
 const config = readFileSync(new URL('../next.config.ts', import.meta.url), 'utf8');
+const homePage = readFileSync(new URL('../src/app/page.tsx', import.meta.url), 'utf8');
+const searchSource = readFileSync(new URL('../src/lib/search.ts', import.meta.url), 'utf8');
+const comboboxSource = readFileSync(
+  new URL('../src/components/SearchCombobox.tsx', import.meta.url),
+  'utf8',
+);
 const pkg = JSON.parse(
   readFileSync(new URL('../package.json', import.meta.url), 'utf8'),
 ) as PackageJson;
@@ -26,5 +32,19 @@ describe('static export', () => {
     expect(pkg.scripts.lint).toBe('eslint .');
     expect(pkg.scripts.verify).toContain('npm run typecheck');
     expect(pkg.scripts.verify).toContain('npm run lint');
+  });
+});
+
+describe('search index', () => {
+  it('is built from the local catalog during the static build', () => {
+    expect(homePage).toMatch(/buildSearchIndex\(alternativeEntries\)/);
+  });
+
+  it('does not call a search service or the network at runtime', () => {
+    for (const source of [searchSource, comboboxSource]) {
+      expect(source).not.toMatch(/\bfetch\s*\(/);
+      expect(source).not.toMatch(/XMLHttpRequest|algolia|typesense|elasticsearch/i);
+      expect(source).not.toMatch(/https?:\/\//);
+    }
   });
 });

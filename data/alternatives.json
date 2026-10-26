@@ -1,369 +1,2707 @@
 {
-  "schemaVersion": 1,
-  "updatedAt": "2026-10-24",
-  "items": [
+  "schemaVersion": 2,
+  "updatedAt": "2026-10-26",
+  "paidTools": [
     {
-      "slug": "appflowy",
-      "name": "AppFlowy",
-      "tagline": "Local-first workspace for notes, docs, and project boards.",
-      "url": "https://appflowy.io",
-      "repo": "https://github.com/AppFlowy-IO/AppFlowy",
-      "category": "productivity",
-      "license": "AGPL-3.0",
-      "platforms": ["macos", "windows", "linux", "ios", "android", "self-hosted"],
-      "replaces": [
-        {
-          "name": "Notion",
-          "price": "$10/user/mo"
-        },
-        {
-          "name": "Trello",
-          "price": "$5/user/mo"
-        }
-      ]
+      "slug": "adobe-photoshop",
+      "name": "Adobe Photoshop",
+      "aliases": ["Photoshop", "PS"],
+      "category": "design",
+      "vendor": "Adobe",
+      "pricing": {
+        "amount": "$22.99/mo",
+        "currency": "USD"
+      },
+      "description": "Raster image editor for photo retouching and digital compositing."
     },
     {
-      "slug": "audacity",
-      "name": "Audacity",
-      "tagline": "Multi-track audio recorder and editor for podcasts and music.",
-      "url": "https://www.audacityteam.org",
-      "repo": "https://github.com/audacity/audacity",
+      "slug": "adobe-illustrator",
+      "name": "Adobe Illustrator",
+      "aliases": ["Illustrator"],
+      "category": "design",
+      "vendor": "Adobe",
+      "pricing": {
+        "amount": "$22.99/mo",
+        "currency": "USD"
+      },
+      "description": "Vector graphics editor for logos, icons, and illustration work."
+    },
+    {
+      "slug": "figma-professional",
+      "name": "Figma Professional",
+      "aliases": ["Figma"],
+      "category": "design",
+      "vendor": "Figma",
+      "pricing": {
+        "amount": "$16/mo",
+        "currency": "USD"
+      },
+      "description": "Collaborative interface design and prototyping for product teams."
+    },
+    {
+      "slug": "sketch",
+      "name": "Sketch",
+      "aliases": [],
+      "category": "design",
+      "vendor": "Sketch B.V.",
+      "pricing": {
+        "amount": "$10/mo",
+        "currency": "USD"
+      },
+      "description": "Mac design app for interfaces, icons, and interactive prototypes."
+    },
+    {
+      "slug": "coreldraw-graphics-suite",
+      "name": "CorelDRAW Graphics Suite",
+      "aliases": ["CorelDRAW"],
+      "category": "design",
+      "vendor": "Corel",
+      "pricing": {
+        "amount": "$55/mo",
+        "currency": "USD"
+      },
+      "description": "Vector illustration and layout suite for graphics professionals."
+    },
+    {
+      "slug": "adobe-lightroom",
+      "name": "Adobe Lightroom",
+      "aliases": ["Lightroom"],
+      "category": "design",
+      "vendor": "Adobe",
+      "pricing": {
+        "amount": "$11.99/mo",
+        "currency": "USD"
+      },
+      "description": "Photo workflow app for organising, editing, and syncing raw images."
+    },
+    {
+      "slug": "adobe-audition",
+      "name": "Adobe Audition",
+      "aliases": ["Audition"],
       "category": "media",
-      "license": "GPL-3.0",
-      "platforms": ["macos", "windows", "linux"],
-      "replaces": [
-        {
-          "name": "Adobe Audition",
-          "price": "$22.99/mo"
-        }
-      ]
+      "vendor": "Adobe",
+      "pricing": {
+        "amount": "$22.99/mo",
+        "currency": "USD"
+      },
+      "description": "Audio workstation for recording, mixing, and restoring podcasts."
     },
     {
-      "slug": "bitwarden",
-      "name": "Bitwarden",
-      "tagline": "Password manager with sync, sharing, and a self-hosted option.",
-      "url": "https://bitwarden.com",
-      "repo": "https://github.com/bitwarden/server",
+      "slug": "cinema-4d",
+      "name": "Cinema 4D",
+      "aliases": ["C4D"],
+      "category": "media",
+      "vendor": "Maxon",
+      "pricing": {
+        "amount": "from $109/mo",
+        "currency": "USD"
+      },
+      "description": "3D modelling, animation, and motion graphics application."
+    },
+    {
+      "slug": "autodesk-maya",
+      "name": "Autodesk Maya",
+      "aliases": ["Maya"],
+      "category": "media",
+      "vendor": "Autodesk",
+      "pricing": {
+        "amount": "from $235/mo",
+        "currency": "USD"
+      },
+      "description": "3D animation, modelling, simulation, and rendering software."
+    },
+    {
+      "slug": "adobe-premiere-pro",
+      "name": "Adobe Premiere Pro",
+      "aliases": ["Premiere Pro", "Premiere"],
+      "category": "media",
+      "vendor": "Adobe",
+      "pricing": {
+        "amount": "$22.99/mo",
+        "currency": "USD"
+      },
+      "description": "Non-linear video editor for film, broadcast, and online video."
+    },
+    {
+      "slug": "adobe-after-effects",
+      "name": "Adobe After Effects",
+      "aliases": ["After Effects", "AE"],
+      "category": "media",
+      "vendor": "Adobe",
+      "pricing": {
+        "amount": "$22.99/mo",
+        "currency": "USD"
+      },
+      "description": "Motion graphics and visual effects compositing for video."
+    },
+    {
+      "slug": "camtasia",
+      "name": "Camtasia",
+      "aliases": [],
+      "category": "media",
+      "vendor": "TechSmith",
+      "pricing": {
+        "amount": "from $299.99",
+        "currency": "USD"
+      },
+      "description": "Screen recorder and video editor for tutorials and presentations."
+    },
+    {
+      "slug": "microsoft-365",
+      "name": "Microsoft 365",
+      "aliases": ["Office 365"],
+      "category": "office",
+      "vendor": "Microsoft",
+      "pricing": {
+        "amount": "$12.50/user/mo",
+        "currency": "USD"
+      },
+      "description": "Suite of office apps, cloud storage, and email for teams and families."
+    },
+    {
+      "slug": "google-workspace",
+      "name": "Google Workspace",
+      "aliases": ["G Suite"],
+      "category": "office",
+      "vendor": "Google",
+      "pricing": {
+        "amount": "$7.20/user/mo",
+        "currency": "USD"
+      },
+      "description": "Business suite of email, documents, meetings, and cloud storage."
+    },
+    {
+      "slug": "adobe-acrobat-pro",
+      "name": "Adobe Acrobat Pro",
+      "aliases": ["Acrobat"],
+      "category": "office",
+      "vendor": "Adobe",
+      "pricing": {
+        "amount": "$19.99/mo",
+        "currency": "USD"
+      },
+      "description": "PDF editor for forms, signatures, and document conversion."
+    },
+    {
+      "slug": "microsoft-visio",
+      "name": "Microsoft Visio",
+      "aliases": ["Visio"],
+      "category": "office",
+      "vendor": "Microsoft",
+      "pricing": {
+        "amount": "$5/user/mo",
+        "currency": "USD"
+      },
+      "description": "Diagramming tool for flowcharts, org charts, and process maps."
+    },
+    {
+      "slug": "grammarly-premium",
+      "name": "Grammarly Premium",
+      "aliases": ["Grammarly"],
+      "category": "office",
+      "vendor": "Grammarly",
+      "pricing": {
+        "amount": "$12/mo",
+        "currency": "USD"
+      },
+      "description": "Writing assistant for grammar, clarity, and tone suggestions."
+    },
+    {
+      "slug": "notion",
+      "name": "Notion",
+      "aliases": [],
+      "category": "productivity",
+      "vendor": "Notion Labs",
+      "pricing": {
+        "amount": "$10/user/mo",
+        "currency": "USD"
+      },
+      "description": "All-in-one workspace for notes, docs, databases, and project planning."
+    },
+    {
+      "slug": "trello",
+      "name": "Trello",
+      "aliases": [],
+      "category": "productivity",
+      "vendor": "Atlassian",
+      "pricing": {
+        "amount": "$5/user/mo",
+        "currency": "USD"
+      },
+      "description": "Kanban-style boards for organising tasks and team projects."
+    },
+    {
+      "slug": "calendly-standard",
+      "name": "Calendly Standard",
+      "aliases": ["Calendly"],
+      "category": "productivity",
+      "vendor": "Calendly",
+      "pricing": {
+        "amount": "$10/seat/mo",
+        "currency": "USD"
+      },
+      "description": "Scheduling automation for meetings and team booking links."
+    },
+    {
+      "slug": "evernote-personal",
+      "name": "Evernote Personal",
+      "aliases": ["Evernote"],
+      "category": "productivity",
+      "vendor": "Evernote",
+      "pricing": {
+        "amount": "$10.83/mo",
+        "currency": "USD"
+      },
+      "description": "Note-taking app for capturing, organising, and syncing notes."
+    },
+    {
+      "slug": "asana-premium",
+      "name": "Asana Premium",
+      "aliases": ["Asana"],
+      "category": "productivity",
+      "vendor": "Asana",
+      "pricing": {
+        "amount": "$10.99/user/mo",
+        "currency": "USD"
+      },
+      "description": "Project and task management for teams with timelines and goals."
+    },
+    {
+      "slug": "salesforce-sales-cloud",
+      "name": "Salesforce Sales Cloud",
+      "aliases": ["Salesforce"],
+      "category": "productivity",
+      "vendor": "Salesforce",
+      "pricing": {
+        "amount": "$25/user/mo",
+        "currency": "USD"
+      },
+      "description": "Customer relationship management for sales pipelines and accounts."
+    },
+    {
+      "slug": "1password-families",
+      "name": "1Password Families",
+      "aliases": ["1Password"],
       "category": "security",
-      "license": "AGPL-3.0",
-      "platforms": ["web", "macos", "windows", "linux", "ios", "android", "self-hosted"],
-      "replaces": [
-        {
-          "name": "1Password Families",
-          "price": "$4.99/mo"
-        },
-        {
-          "name": "LastPass Premium",
-          "price": "$3/mo"
-        }
-      ]
+      "vendor": "AgileBits",
+      "pricing": {
+        "amount": "$4.99/mo",
+        "currency": "USD"
+      },
+      "description": "Password manager for up to five family members with shared vaults."
     },
     {
-      "slug": "blender",
-      "name": "Blender",
-      "tagline": "3D modelling, animation, rendering, and video editing in one suite.",
-      "url": "https://www.blender.org",
-      "repo": "https://projects.blender.org/blender/blender",
-      "category": "media",
-      "license": "GPL-3.0",
-      "platforms": ["macos", "windows", "linux"],
-      "replaces": [
-        {
-          "name": "Cinema 4D",
-          "price": "from $109/mo"
-        },
-        {
-          "name": "Autodesk Maya",
-          "price": "from $235/mo"
-        }
-      ],
-      "featured": true
+      "slug": "lastpass-premium",
+      "name": "LastPass Premium",
+      "aliases": ["LastPass"],
+      "category": "security",
+      "vendor": "LastPass",
+      "pricing": {
+        "amount": "$3/mo",
+        "currency": "USD"
+      },
+      "description": "Cloud password manager with cross-device sync and sharing."
     },
     {
-      "slug": "cal-com",
-      "name": "Cal.com",
-      "tagline": "Scheduling links and team booking without per-seat fees.",
-      "url": "https://cal.com",
-      "repo": "https://github.com/calcom/cal.com",
-      "category": "productivity",
-      "license": "AGPL-3.0",
-      "platforms": ["web", "self-hosted"],
-      "replaces": [
-        {
-          "name": "Calendly Standard",
-          "price": "$10/seat/mo"
-        }
-      ]
+      "slug": "dashlane-premium",
+      "name": "Dashlane Premium",
+      "aliases": ["Dashlane"],
+      "category": "security",
+      "vendor": "Dashlane",
+      "pricing": {
+        "amount": "$4.99/mo",
+        "currency": "USD"
+      },
+      "description": "Password manager with autofill, breach alerts, and VPN features."
     },
     {
-      "slug": "davinci-resolve",
-      "name": "DaVinci Resolve",
-      "tagline": "Colour grading, editing, visual effects, and audio in one app.",
-      "url": "https://www.blackmagicdesign.com/products/davinciresolve",
-      "category": "media",
-      "license": "Free tier",
-      "platforms": ["macos", "windows", "linux"],
-      "replaces": [
-        {
-          "name": "Adobe Premiere Pro",
-          "price": "$22.99/mo"
-        }
-      ]
+      "slug": "nordvpn",
+      "name": "NordVPN",
+      "aliases": [],
+      "category": "security",
+      "vendor": "Nord Security",
+      "pricing": {
+        "amount": "$12.99/mo",
+        "currency": "USD"
+      },
+      "description": "Virtual private network for encrypted browsing and geo-unblocking."
     },
     {
-      "slug": "freecad",
-      "name": "FreeCAD",
-      "tagline": "Parametric 3D CAD for product design and mechanical parts.",
-      "url": "https://www.freecad.org",
-      "repo": "https://github.com/FreeCAD/FreeCAD",
+      "slug": "malwarebytes-premium",
+      "name": "Malwarebytes Premium",
+      "aliases": ["Malwarebytes"],
+      "category": "security",
+      "vendor": "Malwarebytes",
+      "pricing": {
+        "amount": "$4.99/mo",
+        "currency": "USD"
+      },
+      "description": "Anti-malware protection for devices with real-time scanning."
+    },
+    {
+      "slug": "google-photos",
+      "name": "Google Photos",
+      "aliases": [],
+      "category": "storage",
+      "vendor": "Google",
+      "pricing": {
+        "amount": "$9.99/mo",
+        "currency": "USD"
+      },
+      "description": "Cloud photo library with backup, search, and sharing features."
+    },
+    {
+      "slug": "icloud-plus-2-tb",
+      "name": "iCloud+ 2 TB",
+      "aliases": ["iCloud+"],
+      "category": "storage",
+      "vendor": "Apple",
+      "pricing": {
+        "amount": "$9.99/mo",
+        "currency": "USD"
+      },
+      "description": "Cloud storage and backup for Apple devices, photos, and files."
+    },
+    {
+      "slug": "dropbox-plus",
+      "name": "Dropbox Plus",
+      "aliases": ["Dropbox"],
+      "category": "storage",
+      "vendor": "Dropbox",
+      "pricing": {
+        "amount": "$11.99/mo",
+        "currency": "USD"
+      },
+      "description": "Cloud file storage, sync, and sharing for individuals and teams."
+    },
+    {
+      "slug": "google-one-2-tb",
+      "name": "Google One 2 TB",
+      "aliases": ["Google One"],
+      "category": "storage",
+      "vendor": "Google",
+      "pricing": {
+        "amount": "$9.99/mo",
+        "currency": "USD"
+      },
+      "description": "Cloud storage plan shared across Google services and devices."
+    },
+    {
+      "slug": "microsoft-onedrive",
+      "name": "Microsoft OneDrive",
+      "aliases": ["OneDrive"],
+      "category": "storage",
+      "vendor": "Microsoft",
+      "pricing": {
+        "amount": "$6.99/mo",
+        "currency": "USD"
+      },
+      "description": "Cloud file storage and sync built into Microsoft accounts."
+    },
+    {
+      "slug": "fathom-analytics",
+      "name": "Fathom Analytics",
+      "aliases": ["Fathom"],
+      "category": "analytics",
+      "vendor": "Conva Ventures",
+      "pricing": {
+        "amount": "$15/mo",
+        "currency": "USD"
+      },
+      "description": "Privacy-focused website analytics with simple, readable reports."
+    },
+    {
+      "slug": "plausible-business",
+      "name": "Plausible Business",
+      "aliases": ["Plausible"],
+      "category": "analytics",
+      "vendor": "Plausible Analytics",
+      "pricing": {
+        "amount": "$9/mo",
+        "currency": "USD"
+      },
+      "description": "Lightweight, privacy-friendly website analytics without cookies."
+    },
+    {
+      "slug": "google-analytics-360",
+      "name": "Google Analytics 360",
+      "aliases": ["GA360"],
+      "category": "analytics",
+      "vendor": "Google",
+      "pricing": {
+        "amount": "from $50,000",
+        "currency": "USD"
+      },
+      "description": "Enterprise web analytics with advanced attribution and reporting."
+    },
+    {
+      "slug": "mixpanel",
+      "name": "Mixpanel",
+      "aliases": [],
+      "category": "analytics",
+      "vendor": "Mixpanel",
+      "pricing": {
+        "amount": "$28/mo",
+        "currency": "USD"
+      },
+      "description": "Product analytics for tracking user events, funnels, and retention."
+    },
+    {
+      "slug": "hotjar",
+      "name": "Hotjar",
+      "aliases": [],
+      "category": "analytics",
+      "vendor": "Contentsquare",
+      "pricing": {
+        "amount": "$39/mo",
+        "currency": "USD"
+      },
+      "description": "Heatmaps, session recordings, and surveys for website behaviour."
+    },
+    {
+      "slug": "zapier-professional",
+      "name": "Zapier Professional",
+      "aliases": ["Zapier"],
+      "category": "automation",
+      "vendor": "Zapier",
+      "pricing": {
+        "amount": "$29.99/mo",
+        "currency": "USD"
+      },
+      "description": "Workflow automation connecting apps without writing code."
+    },
+    {
+      "slug": "make-core",
+      "name": "Make Core",
+      "aliases": ["Make"],
+      "category": "automation",
+      "vendor": "Make",
+      "pricing": {
+        "amount": "$10.59/mo",
+        "currency": "USD"
+      },
+      "description": "Visual automation platform for multi-step app workflows."
+    },
+    {
+      "slug": "ifttt-pro",
+      "name": "IFTTT Pro",
+      "aliases": ["IFTTT"],
+      "category": "automation",
+      "vendor": "IFTTT",
+      "pricing": {
+        "amount": "$3.99/mo",
+        "currency": "USD"
+      },
+      "description": "Consumer automation that links apps, devices, and web services."
+    },
+    {
+      "slug": "microsoft-power-automate",
+      "name": "Microsoft Power Automate",
+      "aliases": ["Power Automate"],
+      "category": "automation",
+      "vendor": "Microsoft",
+      "pricing": {
+        "amount": "$15/user/mo",
+        "currency": "USD"
+      },
+      "description": "Workflow automation across Microsoft and third-party services."
+    },
+    {
+      "slug": "pipedream",
+      "name": "Pipedream",
+      "aliases": [],
+      "category": "automation",
+      "vendor": "Pipedream",
+      "pricing": {
+        "amount": "$29/mo",
+        "currency": "USD"
+      },
+      "description": "Developer automation platform for event-driven workflows and APIs."
+    },
+    {
+      "slug": "unity-pro",
+      "name": "Unity Pro",
+      "aliases": ["Unity"],
+      "category": "development",
+      "vendor": "Unity Technologies",
+      "pricing": {
+        "amount": "$183/mo",
+        "currency": "USD"
+      },
+      "description": "Game engine and editor for 2D, 3D, and interactive experiences."
+    },
+    {
+      "slug": "github-copilot",
+      "name": "GitHub Copilot",
+      "aliases": ["Copilot"],
+      "category": "development",
+      "vendor": "GitHub",
+      "pricing": {
+        "amount": "$10/mo",
+        "currency": "USD"
+      },
+      "description": "AI code completion and chat assistance inside the editor."
+    },
+    {
+      "slug": "intellij-idea-ultimate",
+      "name": "IntelliJ IDEA Ultimate",
+      "aliases": ["IntelliJ IDEA", "IntelliJ"],
+      "category": "development",
+      "vendor": "JetBrains",
+      "pricing": {
+        "amount": "$16.90/mo",
+        "currency": "USD"
+      },
+      "description": "Full-featured IDE for Java, Kotlin, and enterprise development."
+    },
+    {
+      "slug": "postman-pro",
+      "name": "Postman Pro",
+      "aliases": ["Postman"],
+      "category": "development",
+      "vendor": "Postman",
+      "pricing": {
+        "amount": "$14/user/mo",
+        "currency": "USD"
+      },
+      "description": "API client and collaboration platform for requests and testing."
+    },
+    {
+      "slug": "sentry-team",
+      "name": "Sentry Team",
+      "aliases": ["Sentry"],
+      "category": "development",
+      "vendor": "Functional Software",
+      "pricing": {
+        "amount": "$26/mo",
+        "currency": "USD"
+      },
+      "description": "Error monitoring and performance tracing for production applications."
+    },
+    {
+      "slug": "autocad-lt",
+      "name": "AutoCAD LT",
+      "aliases": ["AutoCAD"],
       "category": "engineering",
-      "license": "LGPL-2.1",
-      "platforms": ["macos", "windows", "linux"],
-      "replaces": [
-        {
-          "name": "AutoCAD LT",
-          "price": "$60/mo"
-        },
-        {
-          "name": "SolidWorks",
-          "price": "from $4,000"
-        }
-      ]
+      "vendor": "Autodesk",
+      "pricing": {
+        "amount": "$60/mo",
+        "currency": "USD"
+      },
+      "description": "2D drafting and documentation software for CAD drawings."
     },
+    {
+      "slug": "solidworks",
+      "name": "SolidWorks",
+      "aliases": [],
+      "category": "engineering",
+      "vendor": "Dassault Systèmes",
+      "pricing": {
+        "amount": "from $4,000",
+        "currency": "USD"
+      },
+      "description": "Parametric 3D CAD for mechanical design and product development."
+    },
+    {
+      "slug": "matlab",
+      "name": "MATLAB",
+      "aliases": [],
+      "category": "engineering",
+      "vendor": "MathWorks",
+      "pricing": {
+        "amount": "$110/mo",
+        "currency": "USD"
+      },
+      "description": "Numerical computing environment for modelling, analysis, and simulation."
+    },
+    {
+      "slug": "ansys",
+      "name": "ANSYS",
+      "aliases": [],
+      "category": "engineering",
+      "vendor": "Ansys",
+      "pricing": {
+        "amount": "from $4,000",
+        "currency": "USD"
+      },
+      "description": "Finite element analysis and simulation suite for engineering design."
+    },
+    {
+      "slug": "altium-designer",
+      "name": "Altium",
+      "aliases": [],
+      "category": "engineering",
+      "vendor": "Altium",
+      "pricing": {
+        "amount": "from $9,000",
+        "currency": "USD"
+      },
+      "description": "PCB design software for schematic capture and board layout."
+    },
+    {
+      "slug": "microsoft-outlook",
+      "name": "Microsoft Outlook",
+      "aliases": ["Outlook"],
+      "category": "communication",
+      "vendor": "Microsoft",
+      "pricing": {
+        "amount": "$12.50/user/mo",
+        "currency": "USD"
+      },
+      "description": "Email, calendar, and contacts client for Microsoft accounts."
+    },
+    {
+      "slug": "slack",
+      "name": "Slack",
+      "aliases": [],
+      "category": "communication",
+      "vendor": "Salesforce",
+      "pricing": {
+        "amount": "$7.25/user/mo",
+        "currency": "USD"
+      },
+      "description": "Team chat with channels, calls, and app integrations."
+    },
+    {
+      "slug": "zoom-pro",
+      "name": "Zoom Pro",
+      "aliases": ["Zoom"],
+      "category": "communication",
+      "vendor": "Zoom Communications",
+      "pricing": {
+        "amount": "$13.33/mo",
+        "currency": "USD"
+      },
+      "description": "Video meetings, webinars, and screen sharing for teams."
+    },
+    {
+      "slug": "microsoft-teams",
+      "name": "Microsoft Teams",
+      "aliases": ["Teams"],
+      "category": "communication",
+      "vendor": "Microsoft",
+      "pricing": {
+        "amount": "$4/user/mo",
+        "currency": "USD"
+      },
+      "description": "Team chat, meetings, and file collaboration in Microsoft 365."
+    },
+    {
+      "slug": "discord-nitro",
+      "name": "Discord Nitro",
+      "aliases": ["Discord"],
+      "category": "communication",
+      "vendor": "Discord",
+      "pricing": {
+        "amount": "$9.99/mo",
+        "currency": "USD"
+      },
+      "description": "Community chat and voice with enhanced uploads and streaming."
+    },
+    {
+      "slug": "endnote",
+      "name": "EndNote",
+      "aliases": [],
+      "category": "education",
+      "vendor": "Clarivate",
+      "pricing": {
+        "amount": "from $249.95",
+        "currency": "USD"
+      },
+      "description": "Reference management software for citations and bibliographies."
+    },
+    {
+      "slug": "mendeley",
+      "name": "Mendeley",
+      "aliases": [],
+      "category": "education",
+      "vendor": "Elsevier",
+      "pricing": {
+        "amount": "$4.99/mo",
+        "currency": "USD"
+      },
+      "description": "Reference manager with citation tools and a research paper library."
+    },
+    {
+      "slug": "notability",
+      "name": "Notability",
+      "aliases": [],
+      "category": "education",
+      "vendor": "Ginger Labs",
+      "pricing": {
+        "amount": "$2.99/mo",
+        "currency": "USD"
+      },
+      "description": "Note-taking and annotation app for classes and meetings."
+    },
+    {
+      "slug": "adobe-captivate",
+      "name": "Adobe Captivate",
+      "aliases": ["Captivate"],
+      "category": "education",
+      "vendor": "Adobe",
+      "pricing": {
+        "amount": "$33.99/mo",
+        "currency": "USD"
+      },
+      "description": "Authoring tool for interactive e-learning modules and quizzes."
+    }
+  ],
+  "alternatives": [
     {
       "slug": "gimp",
       "name": "GIMP",
-      "tagline": "Raster image editor for photo retouching and compositing.",
-      "url": "https://www.gimp.org",
+      "website": "https://www.gimp.org",
       "repo": "https://gitlab.gnome.org/GNOME/gimp",
-      "category": "design",
       "license": "GPL-3.0",
       "platforms": ["macos", "windows", "linux"],
-      "replaces": [
-        {
-          "name": "Adobe Photoshop",
-          "price": "$22.99/mo"
-        }
-      ],
+      "selfHostable": false,
+      "pricingModel": "free",
+      "language": "C",
+      "description": "Raster editor for photo retouching, compositing, and design work.",
+      "sourceUrl": "https://gitlab.gnome.org/GNOME/gimp",
+      "verifiedAt": "2026-10-24",
+      "replaces": ["adobe-photoshop"],
       "featured": true
     },
     {
-      "slug": "godot",
-      "name": "Godot",
-      "tagline": "2D and 3D game engine with no royalties or seat licences.",
-      "url": "https://godotengine.org",
-      "repo": "https://github.com/godotengine/godot",
-      "category": "development",
-      "license": "MIT",
-      "platforms": ["macos", "windows", "linux"],
-      "replaces": [
-        {
-          "name": "Unity Pro",
-          "price": "$183/mo"
-        }
-      ]
+      "slug": "krita",
+      "name": "Krita",
+      "website": "https://krita.org",
+      "repo": "https://invent.kde.org/graphics/krita",
+      "license": "GPL-3.0",
+      "platforms": ["macos", "windows", "linux", "android"],
+      "selfHostable": false,
+      "pricingModel": "free",
+      "language": "C++",
+      "description": "Digital painting studio for illustrators, concept art, and comics.",
+      "sourceUrl": "https://invent.kde.org/graphics/krita",
+      "verifiedAt": "2026-10-24",
+      "replaces": ["adobe-photoshop"],
+      "featured": false
     },
     {
-      "slug": "immich",
-      "name": "Immich",
-      "tagline": "Self-hosted photo and video library with mobile backup.",
-      "url": "https://immich.app",
-      "repo": "https://github.com/immich-app/immich",
-      "category": "storage",
-      "license": "AGPL-3.0",
-      "platforms": ["web", "ios", "android", "self-hosted"],
-      "replaces": [
-        {
-          "name": "Google Photos",
-          "price": "$9.99/mo"
-        },
-        {
-          "name": "iCloud+ 2 TB",
-          "price": "$9.99/mo"
-        }
-      ]
+      "slug": "photopea",
+      "name": "Photopea",
+      "website": "https://www.photopea.com",
+      "license": "Free tier",
+      "platforms": ["web"],
+      "selfHostable": false,
+      "pricingModel": "freemium",
+      "language": "JavaScript",
+      "description": "Browser image editor that opens layered PSD files without installing.",
+      "sourceUrl": "https://www.photopea.com",
+      "verifiedAt": "2026-10-24",
+      "replaces": ["adobe-photoshop"],
+      "featured": false
     },
     {
       "slug": "inkscape",
       "name": "Inkscape",
-      "tagline": "Vector editor for logos, icons, diagrams, and print artwork.",
-      "url": "https://inkscape.org",
+      "website": "https://inkscape.org",
       "repo": "https://gitlab.com/inkscape/inkscape",
-      "category": "design",
       "license": "GPL-3.0",
       "platforms": ["macos", "windows", "linux"],
-      "replaces": [
-        {
-          "name": "Adobe Illustrator",
-          "price": "$22.99/mo"
-        }
-      ]
+      "selfHostable": false,
+      "pricingModel": "free",
+      "language": "C++",
+      "description": "Vector editor for logos, icons, diagrams, and design artwork.",
+      "sourceUrl": "https://gitlab.com/inkscape/inkscape",
+      "verifiedAt": "2026-10-24",
+      "replaces": ["adobe-illustrator", "coreldraw-graphics-suite"],
+      "featured": false
     },
     {
-      "slug": "joplin",
-      "name": "Joplin",
-      "tagline": "Encrypted note-taking with markdown and sync you control.",
-      "url": "https://joplinapp.org",
-      "repo": "https://github.com/laurent22/joplin",
-      "category": "productivity",
-      "license": "AGPL-3.0",
-      "platforms": ["macos", "windows", "linux", "ios", "android"],
-      "replaces": [
-        {
-          "name": "Evernote Personal",
-          "price": "$10.83/mo"
-        }
-      ]
-    },
-    {
-      "slug": "keepassxc",
-      "name": "KeePassXC",
-      "tagline": "Offline password vault stored in a local encrypted database.",
-      "url": "https://keepassxc.org",
-      "repo": "https://github.com/keepassxreboot/keepassxc",
-      "category": "security",
-      "license": "GPL-3.0",
-      "platforms": ["macos", "windows", "linux"],
-      "replaces": [
-        {
-          "name": "1Password Families",
-          "price": "$4.99/mo"
-        }
-      ]
-    },
-    {
-      "slug": "libreoffice",
-      "name": "LibreOffice",
-      "tagline": "Documents, spreadsheets, slides, and drawings on your desktop.",
-      "url": "https://www.libreoffice.org",
-      "repo": "https://git.libreoffice.org/core",
-      "category": "office",
-      "license": "MPL-2.0",
-      "platforms": ["macos", "windows", "linux"],
-      "replaces": [
-        {
-          "name": "Microsoft 365",
-          "price": "$12.50/user/mo"
-        },
-        {
-          "name": "Google Workspace",
-          "price": "$7.20/user/mo"
-        }
-      ],
-      "featured": true
-    },
-    {
-      "slug": "n8n",
-      "name": "n8n",
-      "tagline": "Workflow automation with 400+ integrations and self-hosting.",
-      "url": "https://n8n.io",
-      "repo": "https://github.com/n8n-io/n8n",
-      "category": "automation",
-      "license": "Sustainable Use",
-      "platforms": ["web", "self-hosted"],
-      "replaces": [
-        {
-          "name": "Zapier Professional",
-          "price": "$29.99/mo"
-        },
-        {
-          "name": "Make Core",
-          "price": "$10.59/mo"
-        }
-      ]
-    },
-    {
-      "slug": "nextcloud",
-      "name": "Nextcloud",
-      "tagline": "File sync, sharing, calendars, and office tools you host yourself.",
-      "url": "https://nextcloud.com",
-      "repo": "https://github.com/nextcloud/server",
-      "category": "storage",
-      "license": "AGPL-3.0",
-      "platforms": ["web", "macos", "windows", "linux", "ios", "android", "self-hosted"],
-      "replaces": [
-        {
-          "name": "Dropbox Plus",
-          "price": "$11.99/mo"
-        },
-        {
-          "name": "Google One 2 TB",
-          "price": "$9.99/mo"
-        }
-      ]
+      "slug": "graphite",
+      "name": "Graphite",
+      "website": "https://graphite.art",
+      "repo": "https://github.com/GraphiteEditor/Graphite",
+      "license": "Apache-2.0",
+      "platforms": ["web"],
+      "selfHostable": false,
+      "pricingModel": "free",
+      "language": "Rust",
+      "description": "Browser-based vector and raster editor with a node-driven workflow.",
+      "sourceUrl": "https://github.com/GraphiteEditor/Graphite",
+      "verifiedAt": "2026-10-24",
+      "replaces": ["adobe-illustrator", "coreldraw-graphics-suite"],
+      "featured": false
     },
     {
       "slug": "penpot",
       "name": "Penpot",
-      "tagline": "Open-source design and prototyping for product teams.",
-      "url": "https://penpot.app",
+      "website": "https://penpot.app",
       "repo": "https://github.com/penpot/penpot",
-      "category": "design",
       "license": "MPL-2.0",
       "platforms": ["web", "self-hosted"],
-      "replaces": [
-        {
-          "name": "Figma Professional",
-          "price": "$16/mo"
-        },
-        {
-          "name": "Sketch",
-          "price": "$10/mo"
-        }
-      ],
+      "selfHostable": true,
+      "pricingModel": "open-core",
+      "language": "Clojure",
+      "description": "Open-source design and prototyping for product teams.",
+      "sourceUrl": "https://github.com/penpot/penpot",
+      "verifiedAt": "2026-10-24",
+      "replaces": ["figma-professional", "sketch", "adobe-illustrator", "coreldraw-graphics-suite"],
       "featured": true
     },
     {
-      "slug": "thunderbird",
-      "name": "Thunderbird",
-      "tagline": "Desktop email, calendar, and contacts with no account lock-in.",
-      "url": "https://www.thunderbird.net",
-      "repo": "https://github.com/mozilla/releases-comm-central",
-      "category": "communication",
+      "slug": "plasmic",
+      "name": "Plasmic",
+      "website": "https://www.plasmic.app",
+      "repo": "https://github.com/plasmicapp/plasmic",
+      "license": "MIT",
+      "platforms": ["web", "self-hosted"],
+      "selfHostable": true,
+      "pricingModel": "open-core",
+      "language": "TypeScript",
+      "description": "Visual builder for interfaces that exports clean React components.",
+      "sourceUrl": "https://github.com/plasmicapp/plasmic",
+      "verifiedAt": "2026-10-24",
+      "replaces": ["figma-professional", "sketch"],
+      "featured": false
+    },
+    {
+      "slug": "quant-ux",
+      "name": "Quant-UX",
+      "website": "https://www.quant-ux.com",
+      "repo": "https://github.com/KlausSchaefers/quant-ux",
+      "license": "GPL-3.0",
+      "platforms": ["web", "self-hosted"],
+      "selfHostable": true,
+      "pricingModel": "free",
+      "language": "JavaScript",
+      "description": "Browser prototyping tool that turns interface mockups into testable flows.",
+      "sourceUrl": "https://github.com/KlausSchaefers/quant-ux",
+      "verifiedAt": "2026-10-24",
+      "replaces": ["figma-professional", "sketch"],
+      "featured": false
+    },
+    {
+      "slug": "darktable",
+      "name": "Darktable",
+      "website": "https://www.darktable.org",
+      "repo": "https://github.com/darktable-org/darktable",
+      "license": "GPL-3.0",
+      "platforms": ["macos", "windows", "linux"],
+      "selfHostable": false,
+      "pricingModel": "free",
+      "language": "C",
+      "description": "Non-destructive raw photo workflow with a database-backed library.",
+      "sourceUrl": "https://github.com/darktable-org/darktable",
+      "verifiedAt": "2026-10-24",
+      "replaces": ["adobe-lightroom"],
+      "featured": false
+    },
+    {
+      "slug": "rawtherapee",
+      "name": "RawTherapee",
+      "website": "https://rawtherapee.com",
+      "repo": "https://github.com/RawTherapee/RawTherapee",
+      "license": "GPL-3.0",
+      "platforms": ["macos", "windows", "linux"],
+      "selfHostable": false,
+      "pricingModel": "free",
+      "language": "C++",
+      "description": "Raw photo processor for exposure, colour, and detail adjustments.",
+      "sourceUrl": "https://github.com/RawTherapee/RawTherapee",
+      "verifiedAt": "2026-10-24",
+      "replaces": ["adobe-lightroom"],
+      "featured": false
+    },
+    {
+      "slug": "digikam",
+      "name": "digiKam",
+      "website": "https://www.digikam.org",
+      "repo": "https://invent.kde.org/graphics/digikam",
+      "license": "GPL-2.0",
+      "platforms": ["macos", "windows", "linux"],
+      "selfHostable": false,
+      "pricingModel": "free",
+      "language": "C++",
+      "description": "Photo manager for large local libraries with tagging and raw import.",
+      "sourceUrl": "https://invent.kde.org/graphics/digikam",
+      "verifiedAt": "2026-10-24",
+      "replaces": ["adobe-lightroom"],
+      "featured": false
+    },
+    {
+      "slug": "audacity",
+      "name": "Audacity",
+      "website": "https://www.audacityteam.org",
+      "repo": "https://github.com/audacity/audacity",
+      "license": "GPL-3.0",
+      "platforms": ["macos", "windows", "linux"],
+      "selfHostable": false,
+      "pricingModel": "free",
+      "language": "C++",
+      "description": "Multi-track audio recorder and editor for podcasts and music.",
+      "sourceUrl": "https://github.com/audacity/audacity",
+      "verifiedAt": "2026-10-24",
+      "replaces": ["adobe-audition"],
+      "featured": false
+    },
+    {
+      "slug": "ardour",
+      "name": "Ardour",
+      "website": "https://ardour.org",
+      "repo": "https://github.com/Ardour/ardour",
+      "license": "GPL-2.0",
+      "platforms": ["macos", "windows", "linux"],
+      "selfHostable": false,
+      "pricingModel": "free",
+      "language": "C++",
+      "description": "Digital audio workstation for recording, mixing, and mastering.",
+      "sourceUrl": "https://github.com/Ardour/ardour",
+      "verifiedAt": "2026-10-24",
+      "replaces": ["adobe-audition"],
+      "featured": false
+    },
+    {
+      "slug": "qtractor",
+      "name": "Qtractor",
+      "website": "https://qtractor.org",
+      "repo": "https://github.com/rncbc/qtractor",
+      "license": "GPL-2.0",
+      "platforms": ["linux"],
+      "selfHostable": false,
+      "pricingModel": "free",
+      "language": "C++",
+      "description": "Linux audio workstation for arranging MIDI and recorded tracks.",
+      "sourceUrl": "https://github.com/rncbc/qtractor",
+      "verifiedAt": "2026-10-24",
+      "replaces": ["adobe-audition"],
+      "featured": false
+    },
+    {
+      "slug": "blender",
+      "name": "Blender",
+      "website": "https://www.blender.org",
+      "repo": "https://projects.blender.org/blender/blender",
+      "license": "GPL-3.0",
+      "platforms": ["macos", "windows", "linux"],
+      "selfHostable": false,
+      "pricingModel": "free",
+      "language": "C++",
+      "description": "3D modelling, animation, rendering, and video editing in one suite.",
+      "sourceUrl": "https://projects.blender.org/blender/blender",
+      "verifiedAt": "2026-10-24",
+      "replaces": ["cinema-4d", "autodesk-maya", "adobe-after-effects"],
+      "featured": true
+    },
+    {
+      "slug": "bforartists",
+      "name": "Bforartists",
+      "website": "https://www.bforartists.de",
+      "repo": "https://github.com/Bforartists/Bforartists",
+      "license": "GPL-3.0",
+      "platforms": ["macos", "windows", "linux"],
+      "selfHostable": false,
+      "pricingModel": "free",
+      "language": "C++",
+      "description": "Blender fork with a revised interface for artists and animators.",
+      "sourceUrl": "https://github.com/Bforartists/Bforartists",
+      "verifiedAt": "2026-10-24",
+      "replaces": ["cinema-4d", "autodesk-maya", "adobe-after-effects"],
+      "featured": false
+    },
+    {
+      "slug": "houdini-apprentice",
+      "name": "Houdini Apprentice",
+      "website": "https://www.sidefx.com/products/houdini-apprentice/",
+      "license": "Free tier",
+      "platforms": ["macos", "windows", "linux"],
+      "selfHostable": false,
+      "pricingModel": "freemium",
+      "language": "Proprietary",
+      "description": "Free procedural 3D and VFX tools for non-commercial learning.",
+      "sourceUrl": "https://www.sidefx.com/products/houdini-apprentice/",
+      "verifiedAt": "2026-10-24",
+      "replaces": ["cinema-4d", "autodesk-maya", "adobe-after-effects"],
+      "featured": false
+    },
+    {
+      "slug": "davinci-resolve",
+      "name": "DaVinci Resolve",
+      "website": "https://www.blackmagicdesign.com/products/davinciresolve",
+      "license": "Free tier",
+      "platforms": ["macos", "windows", "linux"],
+      "selfHostable": false,
+      "pricingModel": "freemium",
+      "language": "Proprietary",
+      "description": "Colour grading, editing, visual effects, and audio in one app.",
+      "sourceUrl": "https://www.blackmagicdesign.com/products/davinciresolve",
+      "verifiedAt": "2026-10-24",
+      "replaces": ["adobe-premiere-pro", "adobe-after-effects"],
+      "featured": false
+    },
+    {
+      "slug": "kdenlive",
+      "name": "Kdenlive",
+      "website": "https://kdenlive.org",
+      "repo": "https://invent.kde.org/multimedia/kdenlive",
+      "license": "GPL-2.0",
+      "platforms": ["macos", "windows", "linux"],
+      "selfHostable": false,
+      "pricingModel": "free",
+      "language": "C++",
+      "description": "Non-linear video editor with multi-track timelines and proxy editing.",
+      "sourceUrl": "https://invent.kde.org/multimedia/kdenlive",
+      "verifiedAt": "2026-10-24",
+      "replaces": ["adobe-premiere-pro", "camtasia"],
+      "featured": false
+    },
+    {
+      "slug": "shotcut",
+      "name": "Shotcut",
+      "website": "https://www.shotcut.org",
+      "repo": "https://github.com/mltframework/shotcut",
+      "license": "GPL-3.0",
+      "platforms": ["macos", "windows", "linux"],
+      "selfHostable": false,
+      "pricingModel": "free",
+      "language": "C++",
+      "description": "Cross-platform video editor with broad format support and filters.",
+      "sourceUrl": "https://github.com/mltframework/shotcut",
+      "verifiedAt": "2026-10-24",
+      "replaces": ["adobe-premiere-pro", "camtasia"],
+      "featured": false
+    },
+    {
+      "slug": "obs-studio",
+      "name": "OBS Studio",
+      "website": "https://obsproject.com",
+      "repo": "https://github.com/obsproject/obs-studio",
+      "license": "GPL-2.0",
+      "platforms": ["macos", "windows", "linux"],
+      "selfHostable": false,
+      "pricingModel": "free",
+      "language": "C",
+      "description": "Screen recording and live streaming for tutorials and broadcasts.",
+      "sourceUrl": "https://github.com/obsproject/obs-studio",
+      "verifiedAt": "2026-10-24",
+      "replaces": ["camtasia"],
+      "featured": false
+    },
+    {
+      "slug": "libreoffice",
+      "name": "LibreOffice",
+      "website": "https://www.libreoffice.org",
+      "repo": "https://git.libreoffice.org/core",
       "license": "MPL-2.0",
       "platforms": ["macos", "windows", "linux"],
-      "replaces": [
-        {
-          "name": "Microsoft Outlook",
-          "price": "$12.50/user/mo"
-        }
-      ]
+      "selfHostable": false,
+      "pricingModel": "free",
+      "language": "C++",
+      "description": "Documents, spreadsheets, slides, and drawings on your desktop.",
+      "sourceUrl": "https://git.libreoffice.org/core",
+      "verifiedAt": "2026-10-24",
+      "replaces": ["microsoft-365", "google-workspace"],
+      "featured": true
+    },
+    {
+      "slug": "onlyoffice",
+      "name": "OnlyOffice",
+      "website": "https://www.onlyoffice.com",
+      "repo": "https://github.com/ONLYOFFICE/DocumentServer",
+      "license": "AGPL-3.0",
+      "platforms": ["web", "macos", "windows", "linux", "self-hosted"],
+      "selfHostable": true,
+      "pricingModel": "open-core",
+      "language": "C++",
+      "description": "Office suite for documents, sheets, and slides with self-hosting.",
+      "sourceUrl": "https://github.com/ONLYOFFICE/DocumentServer",
+      "verifiedAt": "2026-10-24",
+      "replaces": ["microsoft-365", "google-workspace"],
+      "featured": false
+    },
+    {
+      "slug": "cryptpad",
+      "name": "CryptPad",
+      "website": "https://cryptpad.fr",
+      "repo": "https://github.com/cryptpad/cryptpad",
+      "license": "AGPL-3.0",
+      "platforms": ["web", "self-hosted"],
+      "selfHostable": true,
+      "pricingModel": "open-core",
+      "language": "JavaScript",
+      "description": "Encrypted browser suite for documents, sheets, slides, and pads.",
+      "sourceUrl": "https://github.com/cryptpad/cryptpad",
+      "verifiedAt": "2026-10-24",
+      "replaces": ["microsoft-365", "google-workspace"],
+      "featured": false
+    },
+    {
+      "slug": "stirling-pdf",
+      "name": "Stirling PDF",
+      "website": "https://www.stirling.com",
+      "repo": "https://github.com/Stirling-Tools/Stirling-PDF",
+      "license": "MIT",
+      "platforms": ["web", "self-hosted"],
+      "selfHostable": true,
+      "pricingModel": "open-core",
+      "language": "Java",
+      "description": "Self-hosted PDF toolkit for merging, splitting, and converting files.",
+      "sourceUrl": "https://github.com/Stirling-Tools/Stirling-PDF",
+      "verifiedAt": "2026-10-24",
+      "replaces": ["adobe-acrobat-pro"],
+      "featured": false
+    },
+    {
+      "slug": "pdf-arranger",
+      "name": "PDF Arranger",
+      "website": "https://github.com/pdfarranger/pdfarranger",
+      "repo": "https://github.com/pdfarranger/pdfarranger",
+      "license": "GPL-3.0",
+      "platforms": ["linux", "windows"],
+      "selfHostable": false,
+      "pricingModel": "free",
+      "language": "Python",
+      "description": "Desktop tool for reordering, merging, and cropping PDF pages.",
+      "sourceUrl": "https://github.com/pdfarranger/pdfarranger",
+      "verifiedAt": "2026-10-24",
+      "replaces": ["adobe-acrobat-pro"],
+      "featured": false
+    },
+    {
+      "slug": "libreoffice-draw",
+      "name": "LibreOffice Draw",
+      "website": "https://www.libreoffice.org/discover/draw/",
+      "repo": "https://git.libreoffice.org/core",
+      "license": "MPL-2.0",
+      "platforms": ["macos", "windows", "linux"],
+      "selfHostable": false,
+      "pricingModel": "free",
+      "language": "C++",
+      "description": "Vector drawing and PDF editing bundled with the office suite.",
+      "sourceUrl": "https://git.libreoffice.org/core",
+      "verifiedAt": "2026-10-24",
+      "replaces": ["adobe-acrobat-pro", "microsoft-visio"],
+      "featured": false
+    },
+    {
+      "slug": "diagrams-net",
+      "name": "diagrams.net",
+      "website": "https://www.drawio.com",
+      "repo": "https://github.com/jgraph/drawio",
+      "license": "Apache-2.0",
+      "platforms": ["web", "macos", "windows", "linux", "self-hosted"],
+      "selfHostable": true,
+      "pricingModel": "free",
+      "language": "JavaScript",
+      "description": "Browser diagram editor for flowcharts, networks, and org charts.",
+      "sourceUrl": "https://github.com/jgraph/drawio",
+      "verifiedAt": "2026-10-24",
+      "replaces": ["microsoft-visio"],
+      "featured": false
+    },
+    {
+      "slug": "excalidraw",
+      "name": "Excalidraw",
+      "website": "https://excalidraw.com",
+      "repo": "https://github.com/excalidraw/excalidraw",
+      "license": "MIT",
+      "platforms": ["web", "self-hosted"],
+      "selfHostable": true,
+      "pricingModel": "free",
+      "language": "TypeScript",
+      "description": "Hand-drawn style whiteboard for sketches, diagrams, and workshops.",
+      "sourceUrl": "https://github.com/excalidraw/excalidraw",
+      "verifiedAt": "2026-10-24",
+      "replaces": ["microsoft-visio"],
+      "featured": false
+    },
+    {
+      "slug": "languagetool",
+      "name": "LanguageTool",
+      "website": "https://languagetool.org",
+      "repo": "https://github.com/languagetool-org/languagetool",
+      "license": "LGPL-2.1",
+      "platforms": ["web", "macos", "windows", "linux", "self-hosted"],
+      "selfHostable": true,
+      "pricingModel": "open-core",
+      "language": "Java",
+      "description": "Grammar and style checker with offline and self-hosted options.",
+      "sourceUrl": "https://github.com/languagetool-org/languagetool",
+      "verifiedAt": "2026-10-24",
+      "replaces": ["grammarly-premium"],
+      "featured": false
+    },
+    {
+      "slug": "vale",
+      "name": "Vale",
+      "website": "https://vale.sh",
+      "repo": "https://github.com/errata-ai/vale",
+      "license": "MIT",
+      "platforms": ["macos", "windows", "linux"],
+      "selfHostable": false,
+      "pricingModel": "free",
+      "language": "Go",
+      "description": "Command-line prose linter for style guides and documentation rules.",
+      "sourceUrl": "https://github.com/errata-ai/vale",
+      "verifiedAt": "2026-10-24",
+      "replaces": ["grammarly-premium"],
+      "featured": false
+    },
+    {
+      "slug": "harper",
+      "name": "Harper",
+      "website": "https://writewithharper.com",
+      "repo": "https://github.com/Automattic/harper",
+      "license": "Apache-2.0",
+      "platforms": ["macos", "windows", "linux"],
+      "selfHostable": false,
+      "pricingModel": "free",
+      "language": "Rust",
+      "description": "Offline grammar and spell checker built for fast editor integration.",
+      "sourceUrl": "https://github.com/Automattic/harper",
+      "verifiedAt": "2026-10-24",
+      "replaces": ["grammarly-premium"],
+      "featured": false
+    },
+    {
+      "slug": "appflowy",
+      "name": "AppFlowy",
+      "website": "https://appflowy.io",
+      "repo": "https://github.com/AppFlowy-IO/AppFlowy",
+      "license": "AGPL-3.0",
+      "platforms": ["macos", "windows", "linux", "ios", "android", "self-hosted"],
+      "selfHostable": true,
+      "pricingModel": "open-core",
+      "language": "Rust",
+      "description": "Local-first workspace for notes, docs, and project boards.",
+      "sourceUrl": "https://github.com/AppFlowy-IO/AppFlowy",
+      "verifiedAt": "2026-10-24",
+      "replaces": ["notion", "trello"],
+      "featured": false
+    },
+    {
+      "slug": "joplin",
+      "name": "Joplin",
+      "website": "https://joplinapp.org",
+      "repo": "https://github.com/laurent22/joplin",
+      "license": "AGPL-3.0",
+      "platforms": ["macos", "windows", "linux", "ios", "android", "self-hosted"],
+      "selfHostable": true,
+      "pricingModel": "open-core",
+      "language": "TypeScript",
+      "description": "Encrypted note-taking with markdown and sync you control.",
+      "sourceUrl": "https://github.com/laurent22/joplin",
+      "verifiedAt": "2026-10-24",
+      "replaces": ["evernote-personal", "notion"],
+      "featured": false
+    },
+    {
+      "slug": "logseq",
+      "name": "Logseq",
+      "website": "https://logseq.com",
+      "repo": "https://github.com/logseq/logseq",
+      "license": "AGPL-3.0",
+      "platforms": ["macos", "windows", "linux", "ios", "android"],
+      "selfHostable": false,
+      "pricingModel": "free",
+      "language": "Clojure",
+      "description": "Outliner for linked notes, tasks, and personal knowledge bases.",
+      "sourceUrl": "https://github.com/logseq/logseq",
+      "verifiedAt": "2026-10-24",
+      "replaces": ["notion", "evernote-personal"],
+      "featured": false
+    },
+    {
+      "slug": "siyuan",
+      "name": "SiYuan",
+      "website": "https://b3log.org/siyuan",
+      "repo": "https://github.com/siyuan-note/siyuan",
+      "license": "AGPL-3.0",
+      "platforms": ["macos", "windows", "linux", "ios", "android", "self-hosted"],
+      "selfHostable": true,
+      "pricingModel": "open-core",
+      "language": "TypeScript",
+      "description": "Block-based notes and knowledge base with local-first storage.",
+      "sourceUrl": "https://github.com/siyuan-note/siyuan",
+      "verifiedAt": "2026-10-24",
+      "replaces": ["evernote-personal"],
+      "featured": false
+    },
+    {
+      "slug": "planka",
+      "name": "Planka",
+      "website": "https://planka.app",
+      "repo": "https://github.com/plankanban/planka",
+      "license": "Fair Use",
+      "platforms": ["web", "self-hosted"],
+      "selfHostable": true,
+      "pricingModel": "open-core",
+      "language": "JavaScript",
+      "description": "Self-hosted kanban boards for projects and team tasks.",
+      "sourceUrl": "https://github.com/plankanban/planka",
+      "verifiedAt": "2026-10-24",
+      "replaces": ["trello"],
+      "featured": false
+    },
+    {
+      "slug": "kanboard",
+      "name": "Kanboard",
+      "website": "https://kanboard.org",
+      "repo": "https://github.com/kanboard/kanboard",
+      "license": "MIT",
+      "platforms": ["web", "self-hosted"],
+      "selfHostable": true,
+      "pricingModel": "free",
+      "language": "PHP",
+      "description": "Minimal self-hosted kanban board with simple project workflows.",
+      "sourceUrl": "https://github.com/kanboard/kanboard",
+      "verifiedAt": "2026-10-24",
+      "replaces": ["trello"],
+      "featured": false
+    },
+    {
+      "slug": "cal-com",
+      "name": "Cal.com",
+      "website": "https://cal.com",
+      "repo": "https://github.com/calcom/cal.com",
+      "license": "AGPL-3.0",
+      "platforms": ["web", "self-hosted"],
+      "selfHostable": true,
+      "pricingModel": "open-core",
+      "language": "TypeScript",
+      "description": "Scheduling links and team booking without per-seat fees.",
+      "sourceUrl": "https://github.com/calcom/cal.com",
+      "verifiedAt": "2026-10-24",
+      "replaces": ["calendly-standard"],
+      "featured": false
+    },
+    {
+      "slug": "easy-appointments",
+      "name": "Easy!Appointments",
+      "website": "https://easyappointments.org",
+      "repo": "https://github.com/alextselegidis/easyappointments",
+      "license": "GPL-3.0",
+      "platforms": ["web", "self-hosted"],
+      "selfHostable": true,
+      "pricingModel": "free",
+      "language": "PHP",
+      "description": "Self-hosted appointment booking with calendars and reminders.",
+      "sourceUrl": "https://github.com/alextselegidis/easyappointments",
+      "verifiedAt": "2026-10-24",
+      "replaces": ["calendly-standard"],
+      "featured": false
+    },
+    {
+      "slug": "rallly",
+      "name": "Rallly",
+      "website": "https://rallly.co",
+      "repo": "https://github.com/lukevella/rallly",
+      "license": "AGPL-3.0",
+      "platforms": ["web", "self-hosted"],
+      "selfHostable": true,
+      "pricingModel": "open-core",
+      "language": "TypeScript",
+      "description": "Group scheduling polls for finding a meeting time without accounts.",
+      "sourceUrl": "https://github.com/lukevella/rallly",
+      "verifiedAt": "2026-10-24",
+      "replaces": ["calendly-standard"],
+      "featured": false
+    },
+    {
+      "slug": "openproject",
+      "name": "OpenProject",
+      "website": "https://www.openproject.org",
+      "repo": "https://github.com/opf/openproject",
+      "license": "GPL-3.0",
+      "platforms": ["web", "self-hosted"],
+      "selfHostable": true,
+      "pricingModel": "open-core",
+      "language": "Ruby",
+      "description": "Project planning with timelines, boards, and issue tracking.",
+      "sourceUrl": "https://github.com/opf/openproject",
+      "verifiedAt": "2026-10-24",
+      "replaces": ["asana-premium"],
+      "featured": false
+    },
+    {
+      "slug": "taiga",
+      "name": "Taiga",
+      "website": "https://taiga.io",
+      "repo": "https://github.com/taigaio/taiga-back",
+      "license": "MPL-2.0",
+      "platforms": ["web", "self-hosted"],
+      "selfHostable": true,
+      "pricingModel": "open-core",
+      "language": "Python",
+      "description": "Agile project management for scrum and kanban teams.",
+      "sourceUrl": "https://github.com/taigaio/taiga-back",
+      "verifiedAt": "2026-10-24",
+      "replaces": ["asana-premium"],
+      "featured": false
+    },
+    {
+      "slug": "plane",
+      "name": "Plane",
+      "website": "https://plane.so",
+      "repo": "https://github.com/makeplane/plane",
+      "license": "AGPL-3.0",
+      "platforms": ["web", "self-hosted"],
+      "selfHostable": true,
+      "pricingModel": "open-core",
+      "language": "TypeScript",
+      "description": "Issue tracking and project cycles for product and engineering teams.",
+      "sourceUrl": "https://github.com/makeplane/plane",
+      "verifiedAt": "2026-10-24",
+      "replaces": ["asana-premium"],
+      "featured": false
+    },
+    {
+      "slug": "espocrm",
+      "name": "EspoCRM",
+      "website": "https://www.espocrm.com",
+      "repo": "https://github.com/espocrm/espocrm",
+      "license": "AGPL-3.0",
+      "platforms": ["web", "self-hosted"],
+      "selfHostable": true,
+      "pricingModel": "open-core",
+      "language": "PHP",
+      "description": "Self-hosted CRM for contacts, deals, and sales pipelines.",
+      "sourceUrl": "https://github.com/espocrm/espocrm",
+      "verifiedAt": "2026-10-24",
+      "replaces": ["salesforce-sales-cloud"],
+      "featured": false
+    },
+    {
+      "slug": "twenty",
+      "name": "Twenty",
+      "website": "https://twenty.com",
+      "repo": "https://github.com/twentyhq/twenty",
+      "license": "AGPL-3.0",
+      "platforms": ["web", "self-hosted"],
+      "selfHostable": true,
+      "pricingModel": "open-core",
+      "language": "TypeScript",
+      "description": "Open CRM for customer records, pipelines, and team workflows.",
+      "sourceUrl": "https://github.com/twentyhq/twenty",
+      "verifiedAt": "2026-10-24",
+      "replaces": ["salesforce-sales-cloud"],
+      "featured": false
+    },
+    {
+      "slug": "odoo-community",
+      "name": "Odoo Community",
+      "website": "https://www.odoo.com",
+      "repo": "https://github.com/odoo/odoo",
+      "license": "LGPL-3.0",
+      "platforms": ["web", "self-hosted"],
+      "selfHostable": true,
+      "pricingModel": "open-core",
+      "language": "Python",
+      "description": "Business apps for CRM, sales, inventory, and accounting.",
+      "sourceUrl": "https://github.com/odoo/odoo",
+      "verifiedAt": "2026-10-24",
+      "replaces": ["salesforce-sales-cloud"],
+      "featured": false
+    },
+    {
+      "slug": "bitwarden",
+      "name": "Bitwarden",
+      "website": "https://bitwarden.com",
+      "repo": "https://github.com/bitwarden/server",
+      "license": "AGPL-3.0",
+      "platforms": ["web", "macos", "windows", "linux", "ios", "android", "self-hosted"],
+      "selfHostable": true,
+      "pricingModel": "open-core",
+      "language": "TypeScript",
+      "description": "Password manager with sync, sharing, and a self-hosted option.",
+      "sourceUrl": "https://github.com/bitwarden/server",
+      "verifiedAt": "2026-10-24",
+      "replaces": ["1password-families", "lastpass-premium", "dashlane-premium"],
+      "featured": false
+    },
+    {
+      "slug": "keepassxc",
+      "name": "KeePassXC",
+      "website": "https://keepassxc.org",
+      "repo": "https://github.com/keepassxreboot/keepassxc",
+      "license": "GPL-3.0",
+      "platforms": ["macos", "windows", "linux"],
+      "selfHostable": false,
+      "pricingModel": "free",
+      "language": "C++",
+      "description": "Offline password vault stored in a local encrypted database.",
+      "sourceUrl": "https://github.com/keepassxreboot/keepassxc",
+      "verifiedAt": "2026-10-24",
+      "replaces": ["1password-families", "lastpass-premium", "dashlane-premium"],
+      "featured": false
+    },
+    {
+      "slug": "vaultwarden",
+      "name": "Vaultwarden",
+      "website": "https://github.com/dani-garcia/vaultwarden",
+      "repo": "https://github.com/dani-garcia/vaultwarden",
+      "license": "AGPL-3.0",
+      "platforms": ["web", "self-hosted"],
+      "selfHostable": true,
+      "pricingModel": "free",
+      "language": "Rust",
+      "description": "Lightweight Bitwarden-compatible server for self-hosted vaults.",
+      "sourceUrl": "https://github.com/dani-garcia/vaultwarden",
+      "verifiedAt": "2026-10-24",
+      "replaces": ["1password-families", "lastpass-premium", "dashlane-premium"],
+      "featured": false
+    },
+    {
+      "slug": "wireguard",
+      "name": "WireGuard",
+      "website": "https://www.wireguard.com",
+      "repo": "https://github.com/WireGuard/wireguard-linux",
+      "license": "GPL-2.0",
+      "platforms": ["macos", "windows", "linux", "ios", "android"],
+      "selfHostable": false,
+      "pricingModel": "free",
+      "language": "C",
+      "description": "Modern VPN tunnel with a small codebase and fast handshakes.",
+      "sourceUrl": "https://github.com/WireGuard/wireguard-linux",
+      "verifiedAt": "2026-10-24",
+      "replaces": ["nordvpn"],
+      "featured": false
+    },
+    {
+      "slug": "openvpn",
+      "name": "OpenVPN",
+      "website": "https://openvpn.net/community/",
+      "repo": "https://github.com/OpenVPN/openvpn",
+      "license": "GPL-2.0",
+      "platforms": ["macos", "windows", "linux", "ios", "android"],
+      "selfHostable": false,
+      "pricingModel": "free",
+      "language": "C",
+      "description": "Long-standing VPN server and client for encrypted network links.",
+      "sourceUrl": "https://github.com/OpenVPN/openvpn",
+      "verifiedAt": "2026-10-24",
+      "replaces": ["nordvpn"],
+      "featured": false
+    },
+    {
+      "slug": "tailscale",
+      "name": "Tailscale",
+      "website": "https://tailscale.com",
+      "repo": "https://github.com/tailscale/tailscale",
+      "license": "BSD-3-Clause",
+      "platforms": ["macos", "windows", "linux", "ios", "android"],
+      "selfHostable": false,
+      "pricingModel": "open-core",
+      "language": "Go",
+      "description": "Private mesh network built on WireGuard for devices and teams.",
+      "sourceUrl": "https://github.com/tailscale/tailscale",
+      "verifiedAt": "2026-10-24",
+      "replaces": ["nordvpn"],
+      "featured": false
+    },
+    {
+      "slug": "clamav",
+      "name": "ClamAV",
+      "website": "https://www.clamav.net",
+      "repo": "https://github.com/Cisco-Talos/clamav",
+      "license": "GPL-2.0",
+      "platforms": ["macos", "windows", "linux"],
+      "selfHostable": false,
+      "pricingModel": "free",
+      "language": "C",
+      "description": "Antivirus scanner for files, mail gateways, and servers.",
+      "sourceUrl": "https://github.com/Cisco-Talos/clamav",
+      "verifiedAt": "2026-10-24",
+      "replaces": ["malwarebytes-premium"],
+      "featured": false
+    },
+    {
+      "slug": "yara",
+      "name": "YARA",
+      "website": "https://virustotal.github.io/yara/",
+      "repo": "https://github.com/VirusTotal/yara",
+      "license": "BSD-3-Clause",
+      "platforms": ["macos", "windows", "linux"],
+      "selfHostable": false,
+      "pricingModel": "free",
+      "language": "C",
+      "description": "Rule-based scanner for identifying and classifying malware samples.",
+      "sourceUrl": "https://github.com/VirusTotal/yara",
+      "verifiedAt": "2026-10-24",
+      "replaces": ["malwarebytes-premium"],
+      "featured": false
+    },
+    {
+      "slug": "lynis",
+      "name": "Lynis",
+      "website": "https://cisofy.com/lynis/",
+      "repo": "https://github.com/CISOfy/lynis",
+      "license": "GPL-3.0",
+      "platforms": ["linux"],
+      "selfHostable": false,
+      "pricingModel": "free",
+      "language": "Shell",
+      "description": "Security auditing tool that checks Linux hardening and configuration.",
+      "sourceUrl": "https://github.com/CISOfy/lynis",
+      "verifiedAt": "2026-10-24",
+      "replaces": ["malwarebytes-premium"],
+      "featured": false
+    },
+    {
+      "slug": "immich",
+      "name": "Immich",
+      "website": "https://immich.app",
+      "repo": "https://github.com/immich-app/immich",
+      "license": "AGPL-3.0",
+      "platforms": ["web", "ios", "android", "self-hosted"],
+      "selfHostable": true,
+      "pricingModel": "free",
+      "language": "TypeScript",
+      "description": "Self-hosted photo and video library with mobile backup.",
+      "sourceUrl": "https://github.com/immich-app/immich",
+      "verifiedAt": "2026-10-24",
+      "replaces": ["google-photos", "icloud-plus-2-tb"],
+      "featured": false
+    },
+    {
+      "slug": "photoprism",
+      "name": "PhotoPrism",
+      "website": "https://www.photoprism.app",
+      "repo": "https://github.com/photoprism/photoprism",
+      "license": "AGPL-3.0",
+      "platforms": ["web", "self-hosted"],
+      "selfHostable": true,
+      "pricingModel": "open-core",
+      "language": "Go",
+      "description": "Self-hosted photo library with search, tags, and face grouping.",
+      "sourceUrl": "https://github.com/photoprism/photoprism",
+      "verifiedAt": "2026-10-24",
+      "replaces": ["google-photos"],
+      "featured": false
+    },
+    {
+      "slug": "ente-photos",
+      "name": "Ente Photos",
+      "website": "https://ente.com",
+      "repo": "https://github.com/ente-io/ente",
+      "license": "AGPL-3.0",
+      "platforms": ["web", "macos", "windows", "linux", "ios", "android", "self-hosted"],
+      "selfHostable": true,
+      "pricingModel": "open-core",
+      "language": "Dart",
+      "description": "End-to-end encrypted photo backup with desktop and mobile apps.",
+      "sourceUrl": "https://github.com/ente-io/ente",
+      "verifiedAt": "2026-10-24",
+      "replaces": ["google-photos"],
+      "featured": false
+    },
+    {
+      "slug": "nextcloud",
+      "name": "Nextcloud",
+      "website": "https://nextcloud.com",
+      "repo": "https://github.com/nextcloud/server",
+      "license": "AGPL-3.0",
+      "platforms": ["web", "macos", "windows", "linux", "ios", "android", "self-hosted"],
+      "selfHostable": true,
+      "pricingModel": "open-core",
+      "language": "PHP",
+      "description": "File sync, sharing, calendars, and office tools you host yourself.",
+      "sourceUrl": "https://github.com/nextcloud/server",
+      "verifiedAt": "2026-10-24",
+      "replaces": ["dropbox-plus", "google-one-2-tb", "microsoft-onedrive", "icloud-plus-2-tb"],
+      "featured": false
+    },
+    {
+      "slug": "owncloud",
+      "name": "ownCloud",
+      "website": "https://owncloud.com",
+      "repo": "https://github.com/owncloud/core",
+      "license": "AGPL-3.0",
+      "platforms": ["web", "macos", "windows", "linux", "ios", "android", "self-hosted"],
+      "selfHostable": true,
+      "pricingModel": "open-core",
+      "language": "PHP",
+      "description": "Self-hosted file sync and sharing with desktop and mobile clients.",
+      "sourceUrl": "https://github.com/owncloud/core",
+      "verifiedAt": "2026-10-24",
+      "replaces": ["dropbox-plus", "google-one-2-tb", "microsoft-onedrive"],
+      "featured": false
+    },
+    {
+      "slug": "seafile",
+      "name": "Seafile",
+      "website": "https://www.seafile.com",
+      "repo": "https://github.com/haiwen/seafile",
+      "license": "GPL-2.0",
+      "platforms": ["web", "macos", "windows", "linux", "ios", "android", "self-hosted"],
+      "selfHostable": true,
+      "pricingModel": "open-core",
+      "language": "C",
+      "description": "Self-hosted file sync with block-level deduplication and libraries.",
+      "sourceUrl": "https://github.com/haiwen/seafile",
+      "verifiedAt": "2026-10-24",
+      "replaces": ["dropbox-plus", "google-one-2-tb", "microsoft-onedrive"],
+      "featured": false
+    },
+    {
+      "slug": "syncthing",
+      "name": "Syncthing",
+      "website": "https://syncthing.net",
+      "repo": "https://github.com/syncthing/syncthing",
+      "license": "MPL-2.0",
+      "platforms": ["macos", "windows", "linux", "android", "self-hosted"],
+      "selfHostable": true,
+      "pricingModel": "free",
+      "language": "Go",
+      "description": "Peer-to-peer file sync between devices without a central server.",
+      "sourceUrl": "https://github.com/syncthing/syncthing",
+      "verifiedAt": "2026-10-24",
+      "replaces": ["dropbox-plus", "google-one-2-tb", "microsoft-onedrive", "icloud-plus-2-tb"],
+      "featured": false
     },
     {
       "slug": "umami",
       "name": "Umami",
-      "tagline": "Privacy-first web analytics you can run on a single server.",
-      "url": "https://umami.is",
+      "website": "https://umami.is",
       "repo": "https://github.com/umami-software/umami",
-      "category": "analytics",
       "license": "MIT",
       "platforms": ["web", "self-hosted"],
+      "selfHostable": true,
+      "pricingModel": "open-core",
+      "language": "TypeScript",
+      "description": "Privacy-first web analytics you can run on a single server.",
+      "sourceUrl": "https://github.com/umami-software/umami",
+      "verifiedAt": "2026-10-24",
+      "replaces": ["fathom-analytics", "plausible-business", "google-analytics-360"],
+      "featured": false
+    },
+    {
+      "slug": "goatcounter",
+      "name": "GoatCounter",
+      "website": "https://www.goatcounter.com",
+      "repo": "https://github.com/arp242/goatcounter",
+      "license": "EUPL-1.2",
+      "platforms": ["web", "self-hosted"],
+      "selfHostable": true,
+      "pricingModel": "free",
+      "language": "Go",
+      "description": "Small, cookie-free web analytics with a public dashboard option.",
+      "sourceUrl": "https://github.com/arp242/goatcounter",
+      "verifiedAt": "2026-10-24",
+      "replaces": ["fathom-analytics", "plausible-business", "google-analytics-360"],
+      "featured": false
+    },
+    {
+      "slug": "ackee",
+      "name": "Ackee",
+      "website": "https://ackee.electerious.com",
+      "repo": "https://github.com/electerious/Ackee",
+      "license": "MIT",
+      "platforms": ["web", "self-hosted"],
+      "selfHostable": true,
+      "pricingModel": "free",
+      "language": "JavaScript",
+      "description": "Self-hosted analytics with a privacy focus and simple reports.",
+      "sourceUrl": "https://github.com/electerious/Ackee",
+      "verifiedAt": "2026-10-24",
+      "replaces": ["fathom-analytics", "plausible-business", "google-analytics-360"],
+      "featured": false
+    },
+    {
+      "slug": "matomo",
+      "name": "Matomo",
+      "website": "https://matomo.org",
+      "repo": "https://github.com/matomo-org/matomo",
+      "license": "GPL-3.0",
+      "platforms": ["web", "self-hosted"],
+      "selfHostable": true,
+      "pricingModel": "open-core",
+      "language": "PHP",
+      "description": "Full web analytics platform with heatmaps and self-hosting.",
+      "sourceUrl": "https://github.com/matomo-org/matomo",
+      "verifiedAt": "2026-10-24",
+      "replaces": ["google-analytics-360", "mixpanel", "hotjar"],
+      "featured": false
+    },
+    {
+      "slug": "posthog",
+      "name": "PostHog",
+      "website": "https://posthog.com",
+      "repo": "https://github.com/PostHog/posthog",
+      "license": "MIT",
+      "platforms": ["web", "self-hosted"],
+      "selfHostable": true,
+      "pricingModel": "open-core",
+      "language": "TypeScript",
+      "description": "Product analytics with funnels, session replay, and feature flags.",
+      "sourceUrl": "https://github.com/PostHog/posthog",
+      "verifiedAt": "2026-10-24",
+      "replaces": ["mixpanel", "hotjar"],
+      "featured": false
+    },
+    {
+      "slug": "countly",
+      "name": "Countly",
+      "website": "https://countly.com",
+      "repo": "https://github.com/Countly/countly-server",
+      "license": "AGPL-3.0",
+      "platforms": ["web", "self-hosted"],
+      "selfHostable": true,
+      "pricingModel": "open-core",
+      "language": "JavaScript",
+      "description": "Product analytics for mobile, web, and desktop applications.",
+      "sourceUrl": "https://github.com/Countly/countly-server",
+      "verifiedAt": "2026-10-24",
+      "replaces": ["mixpanel", "google-analytics-360"],
+      "featured": false
+    },
+    {
+      "slug": "openreplay",
+      "name": "OpenReplay",
+      "website": "https://openreplay.com",
+      "repo": "https://github.com/openreplay/openreplay",
+      "license": "AGPL-3.0",
+      "platforms": ["web", "self-hosted"],
+      "selfHostable": true,
+      "pricingModel": "open-core",
+      "language": "TypeScript",
+      "description": "Self-hosted session replay and product analytics for web apps.",
+      "sourceUrl": "https://github.com/openreplay/openreplay",
+      "verifiedAt": "2026-10-24",
+      "replaces": ["hotjar", "mixpanel"],
+      "featured": false
+    },
+    {
+      "slug": "n8n",
+      "name": "n8n",
+      "website": "https://n8n.io",
+      "repo": "https://github.com/n8n-io/n8n",
+      "license": "Sustainable Use",
+      "platforms": ["web", "self-hosted"],
+      "selfHostable": true,
+      "pricingModel": "open-core",
+      "language": "TypeScript",
+      "description": "Workflow automation with 400+ integrations and self-hosting.",
+      "sourceUrl": "https://github.com/n8n-io/n8n",
+      "verifiedAt": "2026-10-24",
+      "replaces": ["zapier-professional", "make-core", "microsoft-power-automate", "pipedream"],
+      "featured": false
+    },
+    {
+      "slug": "activepieces",
+      "name": "Activepieces",
+      "website": "https://www.activepieces.com",
+      "repo": "https://github.com/activepieces/activepieces",
+      "license": "MIT",
+      "platforms": ["web", "self-hosted"],
+      "selfHostable": true,
+      "pricingModel": "open-core",
+      "language": "TypeScript",
+      "description": "Open automation builder with a library of app connectors.",
+      "sourceUrl": "https://github.com/activepieces/activepieces",
+      "verifiedAt": "2026-10-24",
+      "replaces": ["zapier-professional", "make-core", "microsoft-power-automate", "pipedream"],
+      "featured": false
+    },
+    {
+      "slug": "node-red",
+      "name": "Node-RED",
+      "website": "https://nodered.org",
+      "repo": "https://github.com/node-red/node-red",
+      "license": "Apache-2.0",
+      "platforms": ["web", "self-hosted"],
+      "selfHostable": true,
+      "pricingModel": "free",
+      "language": "JavaScript",
+      "description": "Flow-based automation for APIs, devices, and home systems.",
+      "sourceUrl": "https://github.com/node-red/node-red",
+      "verifiedAt": "2026-10-24",
       "replaces": [
-        {
-          "name": "Fathom Analytics",
-          "price": "$15/mo"
-        },
-        {
-          "name": "Plausible Business",
-          "price": "$9/mo"
-        }
-      ]
+        "zapier-professional",
+        "make-core",
+        "microsoft-power-automate",
+        "pipedream",
+        "ifttt-pro"
+      ],
+      "featured": false
+    },
+    {
+      "slug": "huginn",
+      "name": "Huginn",
+      "website": "https://github.com/huginn/huginn",
+      "repo": "https://github.com/huginn/huginn",
+      "license": "MIT",
+      "platforms": ["web", "self-hosted"],
+      "selfHostable": true,
+      "pricingModel": "free",
+      "language": "Ruby",
+      "description": "Self-hosted agents that monitor sources and trigger actions.",
+      "sourceUrl": "https://github.com/huginn/huginn",
+      "verifiedAt": "2026-10-24",
+      "replaces": ["ifttt-pro", "zapier-professional"],
+      "featured": false
+    },
+    {
+      "slug": "home-assistant",
+      "name": "Home Assistant",
+      "website": "https://www.home-assistant.io",
+      "repo": "https://github.com/home-assistant/core",
+      "license": "Apache-2.0",
+      "platforms": ["web", "self-hosted"],
+      "selfHostable": true,
+      "pricingModel": "free",
+      "language": "Python",
+      "description": "Local home automation hub for devices and routines.",
+      "sourceUrl": "https://github.com/home-assistant/core",
+      "verifiedAt": "2026-10-24",
+      "replaces": ["ifttt-pro"],
+      "featured": false
+    },
+    {
+      "slug": "godot",
+      "name": "Godot",
+      "website": "https://godotengine.org",
+      "repo": "https://github.com/godotengine/godot",
+      "license": "MIT",
+      "platforms": ["macos", "windows", "linux"],
+      "selfHostable": false,
+      "pricingModel": "free",
+      "language": "C++",
+      "description": "2D and 3D game engine with no royalties or seat licences.",
+      "sourceUrl": "https://github.com/godotengine/godot",
+      "verifiedAt": "2026-10-24",
+      "replaces": ["unity-pro"],
+      "featured": false
+    },
+    {
+      "slug": "defold",
+      "name": "Defold",
+      "website": "https://defold.com",
+      "repo": "https://github.com/defold/defold",
+      "license": "Apache-2.0",
+      "platforms": ["macos", "windows", "linux"],
+      "selfHostable": false,
+      "pricingModel": "free",
+      "language": "C++",
+      "description": "Lightweight game engine for desktop, mobile, and web targets.",
+      "sourceUrl": "https://github.com/defold/defold",
+      "verifiedAt": "2026-10-24",
+      "replaces": ["unity-pro"],
+      "featured": false
+    },
+    {
+      "slug": "bevy",
+      "name": "Bevy",
+      "website": "https://bevyengine.org",
+      "repo": "https://github.com/bevyengine/bevy",
+      "license": "MIT",
+      "platforms": ["macos", "windows", "linux"],
+      "selfHostable": false,
+      "pricingModel": "free",
+      "language": "Rust",
+      "description": "Rust game engine built around an entity-component-system model.",
+      "sourceUrl": "https://github.com/bevyengine/bevy",
+      "verifiedAt": "2026-10-24",
+      "replaces": ["unity-pro"],
+      "featured": false
+    },
+    {
+      "slug": "continue",
+      "name": "Continue",
+      "website": "https://www.continue.dev",
+      "repo": "https://github.com/continuedev/continue",
+      "license": "Apache-2.0",
+      "platforms": ["macos", "windows", "linux"],
+      "selfHostable": false,
+      "pricingModel": "open-core",
+      "language": "TypeScript",
+      "description": "Open AI coding assistant that runs with local or hosted models.",
+      "sourceUrl": "https://github.com/continuedev/continue",
+      "verifiedAt": "2026-10-24",
+      "replaces": ["github-copilot"],
+      "featured": false
+    },
+    {
+      "slug": "tabby",
+      "name": "Tabby",
+      "website": "https://tabby.tabbyml.com",
+      "repo": "https://github.com/TabbyML/tabby",
+      "license": "Apache-2.0",
+      "platforms": ["macos", "windows", "linux", "self-hosted"],
+      "selfHostable": true,
+      "pricingModel": "open-core",
+      "language": "Rust",
+      "description": "Self-hosted code completion server for editors and teams.",
+      "sourceUrl": "https://github.com/TabbyML/tabby",
+      "verifiedAt": "2026-10-24",
+      "replaces": ["github-copilot"],
+      "featured": false
+    },
+    {
+      "slug": "aider",
+      "name": "Aider",
+      "website": "https://aider.chat",
+      "repo": "https://github.com/Aider-AI/aider",
+      "license": "Apache-2.0",
+      "platforms": ["macos", "windows", "linux"],
+      "selfHostable": false,
+      "pricingModel": "free",
+      "language": "Python",
+      "description": "Terminal pair programmer that edits code in a local repository.",
+      "sourceUrl": "https://github.com/Aider-AI/aider",
+      "verifiedAt": "2026-10-24",
+      "replaces": ["github-copilot"],
+      "featured": false
+    },
+    {
+      "slug": "vscodium",
+      "name": "VSCodium",
+      "website": "https://vscodium.com",
+      "repo": "https://github.com/VSCodium/vscodium",
+      "license": "MIT",
+      "platforms": ["macos", "windows", "linux"],
+      "selfHostable": false,
+      "pricingModel": "free",
+      "language": "TypeScript",
+      "description": "Code editor built from open source without Microsoft telemetry.",
+      "sourceUrl": "https://github.com/VSCodium/vscodium",
+      "verifiedAt": "2026-10-24",
+      "replaces": ["intellij-idea-ultimate"],
+      "featured": false
+    },
+    {
+      "slug": "eclipse",
+      "name": "Eclipse",
+      "website": "https://www.eclipse.org/ide/",
+      "repo": "https://github.com/eclipse-platform/eclipse.platform",
+      "license": "EPL-2.0",
+      "platforms": ["macos", "windows", "linux"],
+      "selfHostable": false,
+      "pricingModel": "free",
+      "language": "Java",
+      "description": "Extensible IDE for Java and other languages with a plugin ecosystem.",
+      "sourceUrl": "https://github.com/eclipse-platform/eclipse.platform",
+      "verifiedAt": "2026-10-24",
+      "replaces": ["intellij-idea-ultimate"],
+      "featured": false
+    },
+    {
+      "slug": "neovim",
+      "name": "Neovim",
+      "website": "https://neovim.io",
+      "repo": "https://github.com/neovim/neovim",
+      "license": "Apache-2.0",
+      "platforms": ["macos", "windows", "linux"],
+      "selfHostable": false,
+      "pricingModel": "free",
+      "language": "C",
+      "description": "Modal terminal editor with modern plugins and language support.",
+      "sourceUrl": "https://github.com/neovim/neovim",
+      "verifiedAt": "2026-10-24",
+      "replaces": ["intellij-idea-ultimate"],
+      "featured": false
+    },
+    {
+      "slug": "bruno",
+      "name": "Bruno",
+      "website": "https://www.usebruno.com",
+      "repo": "https://github.com/usebruno/bruno",
+      "license": "MIT",
+      "platforms": ["macos", "windows", "linux"],
+      "selfHostable": false,
+      "pricingModel": "open-core",
+      "language": "JavaScript",
+      "description": "Offline API client that stores collections as plain files.",
+      "sourceUrl": "https://github.com/usebruno/bruno",
+      "verifiedAt": "2026-10-24",
+      "replaces": ["postman-pro"],
+      "featured": false
+    },
+    {
+      "slug": "hoppscotch",
+      "name": "Hoppscotch",
+      "website": "https://hoppscotch.io",
+      "repo": "https://github.com/hoppscotch/hoppscotch",
+      "license": "MIT",
+      "platforms": ["web", "self-hosted"],
+      "selfHostable": true,
+      "pricingModel": "open-core",
+      "language": "TypeScript",
+      "description": "Browser API client for REST, GraphQL, and websocket testing.",
+      "sourceUrl": "https://github.com/hoppscotch/hoppscotch",
+      "verifiedAt": "2026-10-24",
+      "replaces": ["postman-pro"],
+      "featured": false
+    },
+    {
+      "slug": "hurl",
+      "name": "Hurl",
+      "website": "https://hurl.dev",
+      "repo": "https://github.com/Orange-OpenSource/hurl",
+      "license": "Apache-2.0",
+      "platforms": ["macos", "windows", "linux"],
+      "selfHostable": false,
+      "pricingModel": "free",
+      "language": "Rust",
+      "description": "Command-line HTTP client that runs tests from plain text files.",
+      "sourceUrl": "https://github.com/Orange-OpenSource/hurl",
+      "verifiedAt": "2026-10-24",
+      "replaces": ["postman-pro"],
+      "featured": false
+    },
+    {
+      "slug": "glitchtip",
+      "name": "GlitchTip",
+      "website": "https://glitchtip.com",
+      "repo": "https://gitlab.com/glitchtip/glitchtip-backend",
+      "license": "MIT",
+      "platforms": ["web", "self-hosted"],
+      "selfHostable": true,
+      "pricingModel": "open-core",
+      "language": "Python",
+      "description": "Self-hosted error tracking compatible with Sentry clients.",
+      "sourceUrl": "https://gitlab.com/glitchtip/glitchtip-backend",
+      "verifiedAt": "2026-10-24",
+      "replaces": ["sentry-team"],
+      "featured": false
+    },
+    {
+      "slug": "exceptionless",
+      "name": "Exceptionless",
+      "website": "https://exceptionless.com",
+      "repo": "https://github.com/exceptionless/Exceptionless",
+      "license": "Apache-2.0",
+      "platforms": ["web", "self-hosted"],
+      "selfHostable": true,
+      "pricingModel": "open-core",
+      "language": "C#",
+      "description": "Error and log tracking for applications with real-time alerts.",
+      "sourceUrl": "https://github.com/exceptionless/Exceptionless",
+      "verifiedAt": "2026-10-24",
+      "replaces": ["sentry-team"],
+      "featured": false
+    },
+    {
+      "slug": "highlight",
+      "name": "Highlight",
+      "website": "https://www.highlight.io",
+      "repo": "https://github.com/highlight/highlight",
+      "license": "Apache-2.0",
+      "platforms": ["web", "self-hosted"],
+      "selfHostable": true,
+      "pricingModel": "open-core",
+      "language": "TypeScript",
+      "description": "Open session replay and error monitoring for web applications.",
+      "sourceUrl": "https://github.com/highlight/highlight",
+      "verifiedAt": "2026-10-24",
+      "replaces": ["sentry-team"],
+      "featured": false
+    },
+    {
+      "slug": "freecad",
+      "name": "FreeCAD",
+      "website": "https://www.freecad.org",
+      "repo": "https://github.com/FreeCAD/FreeCAD",
+      "license": "LGPL-2.1",
+      "platforms": ["macos", "windows", "linux"],
+      "selfHostable": false,
+      "pricingModel": "free",
+      "language": "C++",
+      "description": "Parametric 3D CAD for product design and mechanical parts.",
+      "sourceUrl": "https://github.com/FreeCAD/FreeCAD",
+      "verifiedAt": "2026-10-24",
+      "replaces": ["autocad-lt", "solidworks"],
+      "featured": false
+    },
+    {
+      "slug": "librecad",
+      "name": "LibreCAD",
+      "website": "https://librecad.org",
+      "repo": "https://github.com/LibreCAD/LibreCAD",
+      "license": "GPL-2.0",
+      "platforms": ["macos", "windows", "linux"],
+      "selfHostable": false,
+      "pricingModel": "free",
+      "language": "C++",
+      "description": "2D CAD drawing tool for technical plans and schematics.",
+      "sourceUrl": "https://github.com/LibreCAD/LibreCAD",
+      "verifiedAt": "2026-10-24",
+      "replaces": ["autocad-lt"],
+      "featured": false
+    },
+    {
+      "slug": "qcad",
+      "name": "QCAD",
+      "website": "https://qcad.org",
+      "repo": "https://github.com/qcad/qcad",
+      "license": "GPL-3.0",
+      "platforms": ["macos", "windows", "linux"],
+      "selfHostable": false,
+      "pricingModel": "open-core",
+      "language": "C++",
+      "description": "2D CAD application for drafting with layers and blocks.",
+      "sourceUrl": "https://github.com/qcad/qcad",
+      "verifiedAt": "2026-10-24",
+      "replaces": ["autocad-lt"],
+      "featured": false
+    },
+    {
+      "slug": "solvespace",
+      "name": "Solvespace",
+      "website": "https://solvespace.com",
+      "repo": "https://github.com/solvespace/solvespace",
+      "license": "GPL-3.0",
+      "platforms": ["macos", "windows", "linux"],
+      "selfHostable": false,
+      "pricingModel": "free",
+      "language": "C++",
+      "description": "Parametric 3D CAD focused on constraints and small assemblies.",
+      "sourceUrl": "https://github.com/solvespace/solvespace",
+      "verifiedAt": "2026-10-24",
+      "replaces": ["solidworks"],
+      "featured": false
+    },
+    {
+      "slug": "openscad",
+      "name": "OpenSCAD",
+      "website": "https://openscad.org",
+      "repo": "https://github.com/openscad/openscad",
+      "license": "GPL-2.0",
+      "platforms": ["macos", "windows", "linux"],
+      "selfHostable": false,
+      "pricingModel": "free",
+      "language": "C++",
+      "description": "Script-based 3D modelling for parametric and printable parts.",
+      "sourceUrl": "https://github.com/openscad/openscad",
+      "verifiedAt": "2026-10-24",
+      "replaces": ["solidworks"],
+      "featured": false
+    },
+    {
+      "slug": "gnu-octave",
+      "name": "GNU Octave",
+      "website": "https://octave.org",
+      "repo": "https://github.com/gnu-octave/octave",
+      "license": "GPL-3.0",
+      "platforms": ["macos", "windows", "linux"],
+      "selfHostable": false,
+      "pricingModel": "free",
+      "language": "C++",
+      "description": "Numerical computing language compatible with many MATLAB scripts.",
+      "sourceUrl": "https://github.com/gnu-octave/octave",
+      "verifiedAt": "2026-10-24",
+      "replaces": ["matlab"],
+      "featured": false
+    },
+    {
+      "slug": "scilab",
+      "name": "Scilab",
+      "website": "https://www.scilab.org",
+      "repo": "https://github.com/scilab/scilab",
+      "license": "GPL-2.0",
+      "platforms": ["macos", "windows", "linux"],
+      "selfHostable": false,
+      "pricingModel": "free",
+      "language": "C++",
+      "description": "Numerical computation and simulation for engineering and science.",
+      "sourceUrl": "https://github.com/scilab/scilab",
+      "verifiedAt": "2026-10-24",
+      "replaces": ["matlab"],
+      "featured": false
+    },
+    {
+      "slug": "julia",
+      "name": "Julia",
+      "website": "https://julialang.org",
+      "repo": "https://github.com/JuliaLang/julia",
+      "license": "MIT",
+      "platforms": ["macos", "windows", "linux"],
+      "selfHostable": false,
+      "pricingModel": "free",
+      "language": "Julia",
+      "description": "High-performance language for numerical and scientific computing.",
+      "sourceUrl": "https://github.com/JuliaLang/julia",
+      "verifiedAt": "2026-10-24",
+      "replaces": ["matlab"],
+      "featured": false
+    },
+    {
+      "slug": "calculix",
+      "name": "CalculiX",
+      "website": "https://www.calculix.de",
+      "repo": "https://github.com/Dhondtguido/CalculiX",
+      "license": "GPL-2.0",
+      "platforms": ["macos", "windows", "linux"],
+      "selfHostable": false,
+      "pricingModel": "free",
+      "language": "Fortran",
+      "description": "Finite element solver for structural and thermal analysis.",
+      "sourceUrl": "https://github.com/Dhondtguido/CalculiX",
+      "verifiedAt": "2026-10-24",
+      "replaces": ["ansys"],
+      "featured": false
+    },
+    {
+      "slug": "elmer-fem",
+      "name": "Elmer FEM",
+      "website": "https://www.csc.fi/web/elmer",
+      "repo": "https://github.com/ElmerCSC/elmerfem",
+      "license": "GPL-2.0",
+      "platforms": ["macos", "windows", "linux"],
+      "selfHostable": false,
+      "pricingModel": "free",
+      "language": "Fortran",
+      "description": "Multiphysics finite element simulation for engineering problems.",
+      "sourceUrl": "https://github.com/ElmerCSC/elmerfem",
+      "verifiedAt": "2026-10-24",
+      "replaces": ["ansys"],
+      "featured": false
+    },
+    {
+      "slug": "openfoam",
+      "name": "OpenFOAM",
+      "website": "https://www.openfoam.com",
+      "repo": "https://github.com/OpenFOAM/OpenFOAM-dev",
+      "license": "GPL-3.0",
+      "platforms": ["macos", "windows", "linux"],
+      "selfHostable": false,
+      "pricingModel": "free",
+      "language": "C++",
+      "description": "Computational fluid dynamics toolbox for simulation and modelling.",
+      "sourceUrl": "https://github.com/OpenFOAM/OpenFOAM-dev",
+      "verifiedAt": "2026-10-24",
+      "replaces": ["ansys"],
+      "featured": false
+    },
+    {
+      "slug": "kicad",
+      "name": "KiCad",
+      "website": "https://www.kicad.org",
+      "repo": "https://github.com/KiCad/kicad-source-mirror",
+      "license": "GPL-3.0",
+      "platforms": ["macos", "windows", "linux"],
+      "selfHostable": false,
+      "pricingModel": "free",
+      "language": "C++",
+      "description": "Schematic capture and PCB layout for electronic designs.",
+      "sourceUrl": "https://github.com/KiCad/kicad-source-mirror",
+      "verifiedAt": "2026-10-24",
+      "replaces": ["altium-designer"],
+      "featured": false
+    },
+    {
+      "slug": "librepcb",
+      "name": "LibrePCB",
+      "website": "https://librepcb.org",
+      "repo": "https://github.com/LibrePCB/LibrePCB",
+      "license": "GPL-3.0",
+      "platforms": ["macos", "windows", "linux"],
+      "selfHostable": false,
+      "pricingModel": "free",
+      "language": "C++",
+      "description": "PCB design suite with a clean workflow and library management.",
+      "sourceUrl": "https://github.com/LibrePCB/LibrePCB",
+      "verifiedAt": "2026-10-24",
+      "replaces": ["altium-designer"],
+      "featured": false
+    },
+    {
+      "slug": "horizon-eda",
+      "name": "Horizon EDA",
+      "website": "https://horizon-eda.org",
+      "repo": "https://github.com/horizon-eda/horizon",
+      "license": "GPL-3.0",
+      "platforms": ["macos", "windows", "linux"],
+      "selfHostable": false,
+      "pricingModel": "free",
+      "language": "C++",
+      "description": "Electronic design automation suite for schematics and boards.",
+      "sourceUrl": "https://github.com/horizon-eda/horizon",
+      "verifiedAt": "2026-10-24",
+      "replaces": ["altium-designer"],
+      "featured": false
+    },
+    {
+      "slug": "thunderbird",
+      "name": "Thunderbird",
+      "website": "https://www.thunderbird.net",
+      "repo": "https://github.com/mozilla/releases-comm-central",
+      "license": "MPL-2.0",
+      "platforms": ["macos", "windows", "linux"],
+      "selfHostable": false,
+      "pricingModel": "free",
+      "language": "C++",
+      "description": "Desktop email, calendar, and contacts with no account lock-in.",
+      "sourceUrl": "https://github.com/mozilla/releases-comm-central",
+      "verifiedAt": "2026-10-24",
+      "replaces": ["microsoft-outlook"],
+      "featured": false
+    },
+    {
+      "slug": "evolution",
+      "name": "Evolution",
+      "website": "https://gitlab.gnome.org/GNOME/evolution",
+      "repo": "https://gitlab.gnome.org/GNOME/evolution",
+      "license": "LGPL-2.1",
+      "platforms": ["linux"],
+      "selfHostable": false,
+      "pricingModel": "free",
+      "language": "C",
+      "description": "Desktop mail, calendar, and contacts for Linux workgroups.",
+      "sourceUrl": "https://gitlab.gnome.org/GNOME/evolution",
+      "verifiedAt": "2026-10-24",
+      "replaces": ["microsoft-outlook"],
+      "featured": false
+    },
+    {
+      "slug": "betterbird",
+      "name": "Betterbird",
+      "website": "https://www.betterbird.eu",
+      "repo": "https://github.com/Betterbird/thunderbird-patches",
+      "license": "MPL-2.0",
+      "platforms": ["macos", "windows", "linux"],
+      "selfHostable": false,
+      "pricingModel": "free",
+      "language": "C++",
+      "description": "Thunderbird fork with extra fixes and usability improvements.",
+      "sourceUrl": "https://github.com/Betterbird/thunderbird-patches",
+      "verifiedAt": "2026-10-24",
+      "replaces": ["microsoft-outlook"],
+      "featured": false
+    },
+    {
+      "slug": "mattermost",
+      "name": "Mattermost",
+      "website": "https://mattermost.com",
+      "repo": "https://github.com/mattermost/mattermost",
+      "license": "AGPL-3.0",
+      "platforms": ["macos", "windows", "linux", "ios", "android", "self-hosted"],
+      "selfHostable": true,
+      "pricingModel": "open-core",
+      "language": "Go",
+      "description": "Self-hosted team chat with channels, calls, and integrations.",
+      "sourceUrl": "https://github.com/mattermost/mattermost",
+      "verifiedAt": "2026-10-24",
+      "replaces": ["slack", "microsoft-teams", "discord-nitro"],
+      "featured": false
+    },
+    {
+      "slug": "rocket-chat",
+      "name": "Rocket.Chat",
+      "website": "https://rocket.chat",
+      "repo": "https://github.com/RocketChat/Rocket.Chat",
+      "license": "MIT",
+      "platforms": ["web", "macos", "windows", "linux", "ios", "android", "self-hosted"],
+      "selfHostable": true,
+      "pricingModel": "open-core",
+      "language": "TypeScript",
+      "description": "Team messaging platform with channels, video, and federation.",
+      "sourceUrl": "https://github.com/RocketChat/Rocket.Chat",
+      "verifiedAt": "2026-10-24",
+      "replaces": ["slack", "microsoft-teams", "discord-nitro"],
+      "featured": false
+    },
+    {
+      "slug": "element",
+      "name": "Element",
+      "website": "https://element.io",
+      "repo": "https://github.com/element-hq/element-web",
+      "license": "AGPL-3.0",
+      "platforms": ["web", "macos", "windows", "linux", "ios", "android", "self-hosted"],
+      "selfHostable": true,
+      "pricingModel": "open-core",
+      "language": "TypeScript",
+      "description": "Matrix client for encrypted team chat and community rooms.",
+      "sourceUrl": "https://github.com/element-hq/element-web",
+      "verifiedAt": "2026-10-24",
+      "replaces": ["slack", "microsoft-teams", "discord-nitro"],
+      "featured": false
+    },
+    {
+      "slug": "jitsi-meet",
+      "name": "Jitsi Meet",
+      "website": "https://meet.jit.si",
+      "repo": "https://github.com/jitsi/jitsi-meet",
+      "license": "Apache-2.0",
+      "platforms": ["web", "macos", "windows", "linux", "ios", "android", "self-hosted"],
+      "selfHostable": true,
+      "pricingModel": "free",
+      "language": "TypeScript",
+      "description": "Browser video meetings with screen sharing and no account needed.",
+      "sourceUrl": "https://github.com/jitsi/jitsi-meet",
+      "verifiedAt": "2026-10-24",
+      "replaces": ["zoom-pro", "microsoft-teams"],
+      "featured": false
+    },
+    {
+      "slug": "bigbluebutton",
+      "name": "BigBlueButton",
+      "website": "https://bigbluebutton.org",
+      "repo": "https://github.com/bigbluebutton/bigbluebutton",
+      "license": "LGPL-3.0",
+      "platforms": ["web", "self-hosted"],
+      "selfHostable": true,
+      "pricingModel": "free",
+      "language": "JavaScript",
+      "description": "Virtual classroom with presentations, chat, and recording.",
+      "sourceUrl": "https://github.com/bigbluebutton/bigbluebutton",
+      "verifiedAt": "2026-10-24",
+      "replaces": ["zoom-pro", "microsoft-teams"],
+      "featured": false
+    },
+    {
+      "slug": "nextcloud-talk",
+      "name": "Nextcloud Talk",
+      "website": "https://nextcloud.com/talk/",
+      "repo": "https://github.com/nextcloud/spreed",
+      "license": "AGPL-3.0",
+      "platforms": ["web", "macos", "windows", "linux", "ios", "android", "self-hosted"],
+      "selfHostable": true,
+      "pricingModel": "open-core",
+      "language": "TypeScript",
+      "description": "Chat and video calls inside a self-hosted Nextcloud instance.",
+      "sourceUrl": "https://github.com/nextcloud/spreed",
+      "verifiedAt": "2026-10-24",
+      "replaces": ["zoom-pro", "microsoft-teams"],
+      "featured": false
     },
     {
       "slug": "zotero",
       "name": "Zotero",
-      "tagline": "Reference manager for collecting, citing, and sharing sources.",
-      "url": "https://www.zotero.org",
+      "website": "https://www.zotero.org",
       "repo": "https://github.com/zotero/zotero",
-      "category": "education",
       "license": "AGPL-3.0",
       "platforms": ["macos", "windows", "linux"],
-      "replaces": [
-        {
-          "name": "EndNote",
-          "price": "from $249.95"
-        }
-      ]
+      "selfHostable": false,
+      "pricingModel": "freemium",
+      "language": "JavaScript",
+      "description": "Reference manager for collecting, citing, and sharing sources.",
+      "sourceUrl": "https://github.com/zotero/zotero",
+      "verifiedAt": "2026-10-24",
+      "replaces": ["endnote", "mendeley"],
+      "featured": false
+    },
+    {
+      "slug": "jabref",
+      "name": "JabRef",
+      "website": "https://www.jabref.org",
+      "repo": "https://github.com/JabRef/jabref",
+      "license": "MIT",
+      "platforms": ["macos", "windows", "linux"],
+      "selfHostable": false,
+      "pricingModel": "free",
+      "language": "Java",
+      "description": "BibTeX manager for citations, libraries, and research workflows.",
+      "sourceUrl": "https://github.com/JabRef/jabref",
+      "verifiedAt": "2026-10-24",
+      "replaces": ["endnote", "mendeley"],
+      "featured": false
+    },
+    {
+      "slug": "kbibtex",
+      "name": "KBibTeX",
+      "website": "https://invent.kde.org/office/kbibtex",
+      "repo": "https://invent.kde.org/office/kbibtex",
+      "license": "GPL-2.0",
+      "platforms": ["linux"],
+      "selfHostable": false,
+      "pricingModel": "free",
+      "language": "C++",
+      "description": "KDE bibliography editor for BibTeX and RIS files.",
+      "sourceUrl": "https://invent.kde.org/office/kbibtex",
+      "verifiedAt": "2026-10-24",
+      "replaces": ["endnote", "mendeley"],
+      "featured": false
+    },
+    {
+      "slug": "xournal",
+      "name": "Xournal++",
+      "website": "https://xournalpp.github.io",
+      "repo": "https://github.com/xournalpp/xournalpp",
+      "license": "GPL-2.0",
+      "platforms": ["macos", "windows", "linux"],
+      "selfHostable": false,
+      "pricingModel": "free",
+      "language": "C++",
+      "description": "Handwriting notes and PDF annotation for tablets and styluses.",
+      "sourceUrl": "https://github.com/xournalpp/xournalpp",
+      "verifiedAt": "2026-10-24",
+      "replaces": ["notability"],
+      "featured": false
+    },
+    {
+      "slug": "rnote",
+      "name": "Rnote",
+      "website": "https://rnote.flxzt.net",
+      "repo": "https://github.com/flxzt/rnote",
+      "license": "GPL-3.0",
+      "platforms": ["macos", "windows", "linux"],
+      "selfHostable": false,
+      "pricingModel": "free",
+      "language": "Rust",
+      "description": "Infinite-canvas note app for handwriting and sketches.",
+      "sourceUrl": "https://github.com/flxzt/rnote",
+      "verifiedAt": "2026-10-24",
+      "replaces": ["notability"],
+      "featured": false
+    },
+    {
+      "slug": "saber",
+      "name": "Saber",
+      "website": "https://saber.adil.hanney.org",
+      "repo": "https://github.com/saber-notes/saber",
+      "license": "GPL-3.0",
+      "platforms": ["macos", "windows", "linux", "ios", "android"],
+      "selfHostable": false,
+      "pricingModel": "free",
+      "language": "Dart",
+      "description": "Handwritten notes with sync and PDF annotation on tablets.",
+      "sourceUrl": "https://github.com/saber-notes/saber",
+      "verifiedAt": "2026-10-24",
+      "replaces": ["notability"],
+      "featured": false
+    },
+    {
+      "slug": "h5p",
+      "name": "H5P",
+      "website": "https://h5p.org",
+      "repo": "https://github.com/h5p/h5p-php-library",
+      "license": "GPL-3.0",
+      "platforms": ["web", "self-hosted"],
+      "selfHostable": true,
+      "pricingModel": "free",
+      "language": "PHP",
+      "description": "Authoring tools for interactive quizzes, presentations, and video.",
+      "sourceUrl": "https://github.com/h5p/h5p-php-library",
+      "verifiedAt": "2026-10-24",
+      "replaces": ["adobe-captivate"],
+      "featured": false
+    },
+    {
+      "slug": "xerte",
+      "name": "Xerte",
+      "website": "https://www.xerte.org.uk",
+      "repo": "https://github.com/thexerteproject/xerteonlinetoolkits",
+      "license": "Apache-2.0",
+      "platforms": ["web", "self-hosted"],
+      "selfHostable": true,
+      "pricingModel": "free",
+      "language": "JavaScript",
+      "description": "Authoring toolkit for accessible interactive learning content.",
+      "sourceUrl": "https://github.com/thexerteproject/xerteonlinetoolkits",
+      "verifiedAt": "2026-10-24",
+      "replaces": ["adobe-captivate"],
+      "featured": false
+    },
+    {
+      "slug": "adapt-learning",
+      "name": "Adapt Learning",
+      "website": "https://www.adaptlearning.org",
+      "repo": "https://github.com/adaptlearning/adapt_framework",
+      "license": "GPL-3.0",
+      "platforms": ["web", "self-hosted"],
+      "selfHostable": true,
+      "pricingModel": "free",
+      "language": "JavaScript",
+      "description": "Responsive e-learning authoring framework for courses.",
+      "sourceUrl": "https://github.com/adaptlearning/adapt_framework",
+      "verifiedAt": "2026-10-24",
+      "replaces": ["adobe-captivate"],
+      "featured": false
     }
   ]
 }

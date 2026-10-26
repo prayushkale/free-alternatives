@@ -10,7 +10,7 @@
 .tagline {
   max-width: var(--measure);
   margin-top: var(--space-4);
-  color: var(--color-ink-muted);
+  color: var(--color-text-muted);
   font-size: var(--text-md);
 }
 
@@ -33,7 +33,7 @@
 }
 
 .meta dt {
-  color: var(--color-ink-muted);
+  color: var(--color-text-muted);
   font-family: var(--font-mono);
   font-size: var(--text-2xs);
 }
@@ -46,7 +46,7 @@
 .note {
   max-width: var(--measure);
   margin-top: var(--space-6);
-  color: var(--color-ink-muted);
+  color: var(--color-text-muted);
   font-size: var(--text-sm);
 }
 

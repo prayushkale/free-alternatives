@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: ToolPageProps): Promise<Metad
 
   return {
     title: alternative.name,
-    description: alternative.tagline,
+    description: alternative.description,
   };
 }
 
@@ -41,7 +41,7 @@ export default async function ToolPage({ params }: ToolPageProps) {
       <div className="shell">
         <p className="kicker">Tool page</p>
         <h1 className={styles.title}>{alternative.name}</h1>
-        <p className={styles.tagline}>{alternative.tagline}</p>
+        <p className={styles.tagline}>{alternative.description}</p>
 
         <dl className={styles.meta}>
           <div>

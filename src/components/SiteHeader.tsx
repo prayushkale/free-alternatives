@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import ThemeToggle from './ThemeToggle';
 import styles from './SiteHeader.module.css';
 
 const links = [
@@ -17,15 +18,18 @@ export default function SiteHeader() {
           </span>
           <span>alternatives</span>
         </Link>
-        <nav aria-label="Primary">
-          <ul className={styles.siteNav} role="list">
-            {links.map((link) => (
-              <li key={link.href}>
-                <Link href={link.href}>{link.label}</Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
+        <div className={styles.actions}>
+          <nav aria-label="Primary">
+            <ul className={styles.siteNav} role="list">
+              {links.map((link) => (
+                <li key={link.href}>
+                  <Link href={link.href}>{link.label}</Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <ThemeToggle />
+        </div>
       </div>
     </header>
   );

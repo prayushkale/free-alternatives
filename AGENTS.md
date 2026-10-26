@@ -35,8 +35,10 @@ links. The home page renders the index and a cross-reference ledger.
 2. **Data is committed JSON.** `data/alternatives.json` is the canonical catalog. It is reviewed in
    pull requests and validated before every build.
 3. **No accounts, tracking, or affiliate links.** No analytics SDKs, pixels, or third-party scripts.
-4. **Design tokens only.** Literal colours live only in `src/styles/tokens.css`. Components reference
-   custom properties. `tests/design-tokens.test.ts` enforces this.
+4. **Design tokens only.** Literal colours live only in `src/styles/tokens.css`. Components use
+   semantic tokens (`--color-surface`, `--color-text`, `--color-accent`, …), never a raw palette
+   value. Light values live on `:root`; dark values live on `[data-theme='dark']`. Theming is pure
+   CSS with no runtime service. `tests/design-tokens.test.ts` enforces this.
 5. **Tests before review.** Never request review with a failing `npm run verify`.
 
 If a proposed feature needs a paid service or runtime secret, it is out of scope for this project.
@@ -109,11 +111,14 @@ src/app/layout.tsx         HTML document, metadata, fonts, global CSS imports
 src/app/page.tsx           Home route
 src/app/t/[slug]/page.tsx  Static placeholder route per catalog entry
 src/app/not-found.tsx      404 page
-src/components/            SiteHeader, SiteFooter with their CSS modules
+src/components/            SiteHeader, SiteFooter, SearchCombobox, ThemeToggle and their CSS modules
+src/components/ThemeScript.tsx  Blocking first-paint theme script for the document head
 src/lib/schema.ts          Zod schema and closed category/platform lists
-src/lib/catalog.ts         Parsed catalog, sorting, formatting helpers
+src/lib/catalog.ts         Parsed catalog, sorting, formatting, category summaries
 src/lib/routes.ts          Static route params and slug lookup
-src/styles/tokens.css      The only file with literal colour values; Tailwind @theme
+src/lib/search.ts          Query normalization, matching, and suggestion ranking
+src/lib/theme.ts           Theme preference, storage key, resolution, and first-paint script
+src/styles/tokens.css      The only file with literal colour values; light/dark semantic tokens
 src/styles/base.css        Base typography and shared utilities
 tests/                     Vitest suites and design/data guardrails
 e2e/                       Playwright browser smoke tests over the built site
@@ -126,30 +131,57 @@ docs/CI.md                 Workflow jobs, dependency caches, required checks
 The only hand-edited data file is `data/alternatives.json`. It is parsed by
 `src/lib/schema.ts` in tests and at build time. Invalid data fails the build.
 
+The file has two linked collections: `paidTools` (the products being replaced) and `alternatives`
+(the free tools that replace them). An alternative points at one or more paid tools by slug.
+
 Root shape:
 
 ```json
 {
-  "schemaVersion": 1,
-  "updatedAt": "2026-10-24",
-  "items": []
+  "schemaVersion": 2,
+  "updatedAt": "2026-10-26",
+  "paidTools": [],
+  "alternatives": []
 }
 ```
 
-Each item:
+### Paid tools
 
-| Field       | Type              | Rules                                                                                    |
-| ----------- | ----------------- | ---------------------------------------------------------------------------------------- |
-| `slug`      | string            | Lowercase kebab-case derived from `name`; stable forever, because it becomes `/t/<slug>` |
-| `name`      | string            | 1–60 characters, the free tool's name                                                    |
-| `tagline`   | string            | 20–140 characters; what it does, not how free it is                                      |
-| `url`       | string            | Absolute https URL to the project's official site                                        |
-| `repo`      | string, optional  | Absolute https URL to the source repository; used by the M4 refresh                      |
-| `category`  | enum              | One of the closed list below                                                             |
-| `license`   | string            | SPDX identifier when one exists, otherwise a short plain label such as `Free tier`       |
-| `platforms` | enum[]            | At least one value from the closed list below                                            |
-| `replaces`  | object[]          | At least one `{ "name": string, "price": string }`                                       |
-| `featured`  | boolean, optional | Defaults to `false`; the hero uses the first four featured items in file order           |
+One record per paid product. Reuse the record when several alternatives replace the same product.
+
+| Field         | Type     | Rules                                               |
+| ------------- | -------- | --------------------------------------------------- |
+| `slug`        | string   | Kebab-case, unique among paid tools                 |
+| `name`        | string   | 1–80 characters, unique among paid tools            |
+| `aliases`     | string[] | Short names people search for; may be empty         |
+| `category`    | enum     | One of the closed list below                        |
+| `vendor`      | string   | 1–80 characters; the company that sells the product |
+| `pricing`     | object   | `{ "amount": "<list price>", "currency": "USD" }`   |
+| `description` | string   | 20–200 characters; what the paid product does       |
+
+### Alternatives
+
+The free or open-source tool. Its slug becomes the static route `/t/<slug>`.
+
+| Field          | Type              | Rules                                                                   |
+| -------------- | ----------------- | ----------------------------------------------------------------------- |
+| `slug`         | string            | Kebab-case derived from `name`; permanent once published                |
+| `name`         | string            | 1–60 characters, unique among alternatives                              |
+| `website`      | string            | Absolute https URL to the project's official site                       |
+| `repo`         | string, optional  | Absolute https URL to the source repository                             |
+| `license`      | string            | SPDX identifier, or a short label such as `Free tier`                   |
+| `platforms`    | enum[]            | At least one value from the closed list below                           |
+| `selfHostable` | boolean           | `true` when the user can host it themselves                             |
+| `pricingModel` | enum              | `free`, `freemium`, `open-core`, or `paid-support`                      |
+| `language`     | string            | Primary implementation language, or `Proprietary` when source is closed |
+| `description`  | string            | 20–280 characters; what the tool does, not how free it is               |
+| `sourceUrl`    | string            | Absolute https URL where the entry was verified                         |
+| `verifiedAt`   | string            | ISO date (`YYYY-MM-DD`) the source was last checked                     |
+| `replaces`     | string[]          | At least one paid-tool slug; no duplicates                              |
+| `featured`     | boolean, optional | Defaults to `false`; the hero uses the first four featured alternatives |
+
+The alternative's displayed category is derived from the paid tools it replaces, so all entries in
+`replaces` must share one category.
 
 Categories (closed list in `src/lib/schema.ts`):
 
@@ -160,22 +192,48 @@ Platforms (closed list):
 
 `web`, `macos`, `windows`, `linux`, `ios`, `android`, `self-hosted`.
 
+Pricing models (closed list): `free`, `freemium`, `open-core`, `paid-support`.
+
+### Adding or editing a tool
+
+1. Add or reuse a paid tool in `paidTools`. Reuse the existing record when the product is already in
+   the catalog; edit its price only when the vendor's public list price changed.
+2. Add the alternative in `alternatives`. Set `replaces` to the paid tool's slug, and list every
+   product it replaces.
+3. Set `sourceUrl` to the page where you checked the licence, platforms, and self-hosting facts.
+   Set `verifiedAt` to the date you checked them.
+4. Set `updatedAt` to the date of the edit (`YYYY-MM-DD`).
+5. Run `npm run data:validate`, then `npm test` (or the full `npm run verify`).
+
+When you edit an existing entry, update `verifiedAt` only after re-checking its source. Do not bump
+the date just because the file changed.
+
 Data rules:
 
-- **Slugs are permanent.** Create them from the name (`DaVinci Resolve` → `davinci-resolve`). Never
-  reuse or rename a published slug.
-- **No duplicates.** Slug, name, and URL must be unique across the catalog; the schema enforces it.
-- **At least one replacement.** The whole point of an entry is the paid product it replaces.
+- **Slugs are permanent.** Alternative slugs become URLs; never reuse or rename a published one.
+  Create slugs from the name (`DaVinci Resolve` → `davinci-resolve`).
+- **No duplicates.** Slugs, names, and alternative websites are unique within their collection; the
+  schema enforces it.
+- **Aliases are searchable.** Put the brand variants and abbreviations people actually type in a
+  paid tool's `aliases`, such as `PS` for Photoshop or `Premiere` for Premiere Pro. Keep the
+  canonical product name in `name`.
+- **Every reference resolves.** Every `replaces` slug must exist in `paidTools`, and every paid tool
+  must be replaced by at least one alternative.
+- **One category per alternative.** Every paid tool an alternative replaces must share one category.
+- **Provenance is required.** Every alternative needs `sourceUrl` and `verifiedAt`; the schema
+  rejects an entry without them.
 - **Price format.** USD list prices, one of: `$16/mo`, `$10/user/mo`, `$10/seat/mo`,
   `from $109/mo`, `from $249.95`, `from $4,000`. Use `from` when tiers vary. Do not invent a price;
   use the vendor's public list price. Editorial prices are reviewed by hand, not refreshed.
 - **Licence format.** Use an SPDX identifier (`MIT`, `AGPL-3.0`, `MPL-2.0`, `GPL-3.0`) whenever one
   exists. Use `Free tier` only for a proprietary product with a genuinely free tier.
-- **Featured.** Keep at least four featured items so the hero ledger is populated; four to six is
-  the intended range.
+- **Language.** Use the project's primary implementation language. Use `Proprietary` when the
+  source is not published.
+- **Featured.** Keep at least four featured alternatives so the hero ledger is populated; four to
+  six is the intended range.
 - **Dates.** Set `updatedAt` to the date of the edit (`YYYY-MM-DD`).
-- **Schema changes.** If you add or rename a field, bump `schemaVersion`, update this table, update
-  `tests/`, and update the README example.
+- **Schema changes.** If you add or rename a field, bump `schemaVersion`, update these tables,
+  update `tests/`, and update the README example.
 - **Adding a category.** Add it to `CATEGORIES` in `src/lib/schema.ts`, add it to this document, and
   run `npm run data:validate`. Do not add a one-off category for a single entry.
 - **Generated data.** Never hand-edit `data/stats.json` or anything in `out/`. Those are outputs.
@@ -189,13 +247,16 @@ npm run data:validate
 ## Changing the app shell
 
 - Read `DESIGN.md` before touching layout, type, or colour.
-- Use existing tokens. Add a token only when a real component needs it, then document it in
-  `DESIGN.md` and add it to the required list in `tests/design-tokens.test.ts`.
-- Never write a hex, `rgb()`, or `hsl()` value outside `src/styles/tokens.css`. Never use inline
-  `style` attributes for colour.
-- The tokens in `src/styles/tokens.css` are declared in a Tailwind `@theme` block, so
-  `bg-paper`, `text-ink`, `font-display`, `text-lg`, and the other token names are utilities. Use
-  them, or `var(--token)`, but never a literal value.
+- Use existing tokens. Add a token only when a real component needs it, then document both theme
+  values in `DESIGN.md` and add it to the required list in `tests/design-tokens.test.ts`.
+- Never write a hex, `rgb()`, or `hsl()` value outside `src/styles/tokens.css`, and never reference a
+  raw palette value from a component. Never use inline `style` attributes for colour.
+- The semantic colour tokens resolve through `data-theme` on `<html>`: `:root` holds the light
+  values and `[data-theme='dark']` holds the dark values. Do not add a runtime theming service or
+  store a theme preference.
+- The tokens in `src/styles/tokens.css` are exposed to Tailwind through `@theme`, so `bg-surface`,
+  `text-text`, `font-display`, `text-lg`, and the other token names are utilities. Use them, or
+  `var(--token)`, but never a literal value.
 - Keep component CSS in the component's CSS module (`SiteHeader.module.css`). Global CSS is only for
   reset, base typography, tokens, and genuinely shared utilities (`.shell`, `.button`, `.tag`,
   `.kicker`). Do not name a global class after a Tailwind utility: Tailwind's utility layer wins.
@@ -206,6 +267,9 @@ npm run data:validate
   enhancement).
 - Preserve the accessibility floor: visible focus, AA contrast, 44px targets where practical,
   reduced-motion handling, and no colour-only meaning.
+- Theme preference is three-state (`system`, `light`, `dark`). `src/lib/theme.ts` owns the storage
+  key and resolution rules. The inline head script must stay blocking and before the body so a
+  stored dark choice paints with no flash of the light theme. Do not add other `localStorage` keys.
 
 ## Code style
 
