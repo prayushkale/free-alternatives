@@ -61,7 +61,7 @@ function makeAlternative(overrides: Partial<Alternative> & { slug: string }): Al
 
 function makeCatalog(alternatives: Alternative[]): Catalog {
   return catalogSchema.parse({
-    schemaVersion: 2,
+    schemaVersion: 3,
     updatedAt: '2026-10-26',
     paidTools: [
       {

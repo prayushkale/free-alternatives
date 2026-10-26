@@ -143,7 +143,7 @@ A minimal pair:
 
 ```json
 {
-  "schemaVersion": 2,
+  "schemaVersion": 3,
   "updatedAt": "2026-10-26",
   "paidTools": [
     {
@@ -153,7 +153,8 @@ A minimal pair:
       "category": "design",
       "vendor": "Figma",
       "pricing": { "amount": "$16/mo", "currency": "USD" },
-      "description": "Collaborative interface design and prototyping for product teams."
+      "description": "Collaborative interface design and prototyping for product teams.",
+      "capabilities": ["interface-design", "prototyping", "real-time-collaboration"]
     }
   ],
   "alternatives": [
@@ -171,6 +172,7 @@ A minimal pair:
       "sourceUrl": "https://github.com/penpot/penpot",
       "verifiedAt": "2026-10-24",
       "replaces": ["figma-professional"],
+      "covers": ["interface-design", "prototyping"],
       "featured": true
     }
   ]
@@ -186,6 +188,9 @@ Rules:
   by at least one alternative.
 - `selfHostable`, `pricingModel`, and `language` describe the free tool itself.
 - `sourceUrl` and `verifiedAt` are required provenance on every alternative.
+- `capabilities` on a paid tool and `covers` on an alternative are optional. When present,
+  `capabilities` holds 2–8 unique kebab-case tags and every `covers` value must be declared by at
+  least one paid tool in that alternative's `replaces`.
 - `category` and `platforms` come from the closed lists in `src/lib/schema.ts`.
 - Set `updatedAt` to the date of the edit, then run `npm run data:validate` and
   `npm run data:check`.

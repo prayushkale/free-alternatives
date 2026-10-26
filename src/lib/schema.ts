@@ -31,6 +31,37 @@ export const slugSchema = z
   .string()
   .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, 'Use kebab-case, for example "davinci-resolve"');
 
+export const capabilityTagSchema = z
+  .string()
+  .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, 'Use kebab-case, for example "real-time-collaboration"');
+
+function addDuplicateTagIssues(tags: readonly string[], context: z.RefinementCtx) {
+  const seen = new Set<string>();
+
+  tags.forEach((tag, index) => {
+    if (seen.has(tag)) {
+      context.addIssue({
+        code: 'custom',
+        message: `Duplicate capability "${tag}"`,
+        path: [index],
+      });
+    }
+
+    seen.add(tag);
+  });
+}
+
+export const capabilitiesSchema = z
+  .array(capabilityTagSchema)
+  .min(2, 'Declare at least 2 capabilities')
+  .max(8, 'Declare at most 8 capabilities')
+  .superRefine(addDuplicateTagIssues);
+
+export const coversSchema = z
+  .array(capabilityTagSchema)
+  .min(1, 'Declare at least 1 capability, or omit the field')
+  .superRefine(addDuplicateTagIssues);
+
 export const httpsUrlSchema = z.url({ protocol: /^https$/ });
 
 const isoDateSchema = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'Use an ISO date (YYYY-MM-DD)');
@@ -59,6 +90,7 @@ export const paidToolSchema = z
     vendor: z.string().trim().min(1).max(80),
     pricing: pricingSchema,
     description: z.string().trim().min(20).max(200),
+    capabilities: capabilitiesSchema.optional(),
   })
   .strict();
 
@@ -77,6 +109,7 @@ export const alternativeSchema = z
     sourceUrl: httpsUrlSchema,
     verifiedAt: isoDateSchema,
     replaces: z.array(slugSchema).min(1),
+    covers: coversSchema.optional(),
     featured: z.boolean().default(false),
   })
   .strict();
@@ -110,7 +143,7 @@ function addDuplicateIssues(fields: readonly UniqueField[], context: z.Refinemen
 
 export const catalogSchema = z
   .object({
-    schemaVersion: z.literal(2),
+    schemaVersion: z.literal(3),
     updatedAt: isoDateSchema,
     paidTools: z.array(paidToolSchema).min(1),
     alternatives: z.array(alternativeSchema).min(1),
@@ -149,6 +182,7 @@ export const catalogSchema = z
     catalog.alternatives.forEach((alternative, alternativeIndex) => {
       const replacementSlugs = new Set<string>();
       const categories = new Set<string>();
+      const declaredCapabilities = new Set<string>();
 
       alternative.replaces.forEach((slug, replacementIndex) => {
         const paidTool = paidToolsBySlug.get(slug);
@@ -173,6 +207,10 @@ export const catalogSchema = z
         replacementSlugs.add(slug);
         referencedSlugs.add(slug);
         categories.add(paidTool.category);
+
+        for (const capability of paidTool.capabilities ?? []) {
+          declaredCapabilities.add(capability);
+        }
       });
 
       if (categories.size > 1) {
@@ -182,6 +220,16 @@ export const catalogSchema = z
           path: ['alternatives', alternativeIndex, 'replaces'],
         });
       }
+
+      alternative.covers?.forEach((capability, capabilityIndex) => {
+        if (!declaredCapabilities.has(capability)) {
+          context.addIssue({
+            code: 'custom',
+            message: `Capability "${capability}" is not declared by any paid tool this alternative replaces`,
+            path: ['alternatives', alternativeIndex, 'covers', capabilityIndex],
+          });
+        }
+      });
     });
 
     catalog.paidTools.forEach((paidTool, index) => {

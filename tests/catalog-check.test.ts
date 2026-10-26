@@ -18,7 +18,7 @@ const TODAY = '2026-10-26';
 
 function baseCatalog(): RawCatalog {
   return {
-    schemaVersion: 2,
+    schemaVersion: 3,
     updatedAt: TODAY,
     paidTools: [
       {
