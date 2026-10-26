@@ -1,4 +1,6 @@
 import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 
 type PackageJson = {
@@ -6,8 +8,11 @@ type PackageJson = {
   dependencies: Record<string, string>;
 };
 
+const srcDir = fileURLToPath(new URL('../src/', import.meta.url));
+
 const config = readFileSync(new URL('../next.config.ts', import.meta.url), 'utf8');
 const homePage = readFileSync(new URL('../src/app/page.tsx', import.meta.url), 'utf8');
+const toolPage = readFileSync(join(srcDir, 'app/t/[slug]/page.tsx'), 'utf8');
 const searchSource = readFileSync(new URL('../src/lib/search.ts', import.meta.url), 'utf8');
 const comboboxSource = readFileSync(
   new URL('../src/components/SearchCombobox.tsx', import.meta.url),
@@ -32,6 +37,20 @@ describe('static export', () => {
     expect(pkg.scripts.lint).toBe('eslint .');
     expect(pkg.scripts.verify).toContain('npm run typecheck');
     expect(pkg.scripts.verify).toContain('npm run lint');
+  });
+});
+
+describe('tool detail pages', () => {
+  it('generates a static page for every catalog tool', () => {
+    expect(toolPage).toMatch(/export function generateStaticParams/);
+    expect(toolPage).toMatch(/toolStaticParams\(\)/);
+    expect(toolPage).toMatch(/export const dynamicParams = false/);
+  });
+
+  it('ranks alternatives at build time without a client component or network call', () => {
+    expect(toolPage).toMatch(/rankedAlternativesFor/);
+    expect(toolPage).not.toMatch(/'use client'/);
+    expect(toolPage).not.toMatch(/\bfetch\s*\(/);
   });
 });
 
