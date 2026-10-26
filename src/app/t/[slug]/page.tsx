@@ -1,9 +1,11 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import AlternativeComparison from '@/components/AlternativeComparison';
 import JsonLd from '@/components/JsonLd';
 import type { CatalogEntry } from '@/lib/catalog';
 import { categoryLabel } from '@/lib/categories';
+import { toCompareTool } from '@/lib/compare-data';
 import {
   formatDate,
   formatScore,
@@ -111,6 +113,8 @@ function PaidToolDetail({
   paidTool: PaidTool;
   alternatives: RankedAlternative[];
 }) {
+  const compareTools = alternatives.map(toCompareTool);
+
   return (
     <article className={styles.page}>
       <JsonLd
@@ -162,11 +166,13 @@ function PaidToolDetail({
             </p>
           </div>
 
-          <ol className={styles.cards} role="list">
-            {alternatives.map((item, index) => (
-              <AlternativeCard key={item.entry.slug} alternative={item} rank={index + 1} />
-            ))}
-          </ol>
+          <AlternativeComparison tools={compareTools}>
+            <ol className={styles.cards} role="list">
+              {alternatives.map((item, index) => (
+                <AlternativeCard key={item.entry.slug} alternative={item} rank={index + 1} />
+              ))}
+            </ol>
+          </AlternativeComparison>
         </section>
       </div>
     </article>

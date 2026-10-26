@@ -316,6 +316,29 @@ of each row.
 - No shadow, lift, or rounded card surface. Rows are separated by a hairline and end with a closing
   rule at the container edge.
 
+### Comparison picker and table
+
+- The picker is a `<fieldset>` with a visible `<legend>`, one checkbox row per alternative, and a
+  44px minimum target. The checkbox uses `accent-color: var(--color-accent)`; the name is 14px body
+  text and the licence a muted mono label.
+- The action row holds a mono count ("2 of 3 selected"), the primary button "Compare selected" once
+  two are selected, and a text "Clear" action while any are selected. A fourth selection is refused
+  with a `role="alert"` message in the danger colour; the remaining checkboxes are not disabled, so
+  the control stays focusable and explains itself.
+- The comparison table is a real `<table>` with a visually hidden `<caption>`, one
+  `<th scope="col">` per tool, and one `<th scope="row">` per attribute. The wrapper is
+  surface-subtle with a 2px text-colour border and hairline row and column rules. Narrow screens
+  scroll the table inside its wrapper instead of the page.
+- Rows: ranking score, licence, self-hostable, platforms, pricing model, GitHub stars, last
+  activity, language, last verified.
+- Best value: marked only when every selected tool has a comparable number for that row and the
+  values are not all equal. The best cell uses success-wash plus a bordered "Best" label, so the
+  signal is never colour-only.
+- Unknown: a missing value renders the word "Unknown" in muted italic, never an empty cell. The
+  section note explains that unknown means the catalog has no repository metadata for that field.
+- The selection is encoded in the URL as `?compare=<slug>,<slug>` in catalog order and restored on
+  load.
+
 ### Search combobox
 
 - The home hero centres a `<form role="search">`: a visually hidden `<label>`, an
