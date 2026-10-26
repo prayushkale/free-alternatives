@@ -6,8 +6,8 @@
 - Keep one reviewed source of truth for catalog data.
 - Make the build reproducible: the same commit produces the same static files, with no network
   dependency.
-- Keep the client small. The shell adds one small client component, the theme toggle; later features
-  must justify every kilobyte they add on top of the Next.js runtime.
+- Keep the client small. The shell adds the theme toggle; search and the comparison picker are
+  page-level. Every feature must justify each kilobyte it adds on top of the Next.js runtime.
 - Make every architectural exception visible in this document and in `PLAN.md`.
 
 ## Runtime model
@@ -37,8 +37,9 @@ script. It receives no cookies, analytics, or third-party requests.
 
 - Next.js 16 App Router with `output: 'export'`. There is no server adapter and there must not be
   one; `next build` writes static HTML to `out/`.
-- Pages are rendered at build time. Every route is a server component except the header's theme
-  toggle, which is the shell's only client component.
+- Pages are rendered at build time. Every route is a server component; the only client components
+  are the header's theme toggle, the home search combobox, and the paid tool page's comparison
+  picker.
 - `src/app/layout.tsx` owns the document, metadata, font imports, the global stylesheet import, and
   the blocking theme initialisation script.
 - `src/styles/tokens.css` declares the design tokens. Non-colour tokens live in a Tailwind `@theme`
@@ -46,8 +47,8 @@ script. It receives no cookies, analytics, or third-party requests.
   exposed to Tailwind through `@theme`, so colour, type, spacing, and radius are both custom
   properties and Tailwind utilities (`bg-surface`, `text-text`).
 - Next.js ships a React runtime with every page, so the shell is not zero-JS. The theme toggle is
-  its only client component. The search combobox is page-level. Search must leave the static catalog
-  readable without JavaScript.
+  its only shell client component; search and comparison are page-level. Search and the comparison
+  picker must leave the static catalog readable without JavaScript.
 - Fonts are bundled from `@fontsource*` packages at build time. No font CDN is contacted at runtime.
 
 ## Theming
@@ -191,8 +192,9 @@ No search query leaves the browser. There is no analytics event, no server reque
 `src/app/t/[slug]/page.tsx` generates one route per paid tool and one per alternative via
 `generateStaticParams`, which reads the parsed catalog through `src/lib/routes.ts`. Both slugs are
 permanent URL contracts documented in `AGENTS.md`; unknown slugs are not generated
-(`dynamicParams = false`) and fall through to the static 404 page. The route adds no client
-components.
+(`dynamicParams = false`) and fall through to the static 404 page. The paid tool page adds one
+page-level client component, `AlternativeComparison`, for the comparison picker and table; the page
+and every card are still prerendered HTML and remain readable without JavaScript.
 
 - **Paid tool page.** Shows the product summary, vendor, and public list price, then every
   alternative that replaces it. Alternatives are ordered by `src/lib/ranking.ts` through
@@ -208,6 +210,23 @@ components.
 build still succeeds, activity and traction are unavailable, the ranking engine renormalises over
 the remaining factors, and a card reads "Not available" instead of inventing a date. The build reads
 only local files and makes no network request.
+
+### Comparison
+
+The picker on a paid tool page holds at most three alternatives and the table below it aligns the
+same attributes in rows. The state is the URL: `?compare=<slug>,<slug>`, written with
+`history.replaceState` and read through `useSyncExternalStore`, so a reload restores the selection
+and the table.
+
+- `src/lib/compare.ts` is pure and imports no catalog or browser API. It owns the limit, the URL
+  parsing, the toggle, the row model, and the best-value rule.
+- `src/lib/compare-data.ts` maps the ranked alternatives into the small serialisable shape the
+  client component receives, so the full catalog is not duplicated into the client bundle.
+- A row is marked best only when every selected tool has a comparable number for it and the values
+  are not all equal. Missing repository metadata renders as "Unknown" rather than an empty cell.
+- `src/components/AlternativeComparison.tsx` is the page-level client component. The cards are
+  passed through as prerendered children, so the static page and the alternative list do not depend
+  on JavaScript.
 
 ## Category browse pages
 
@@ -359,20 +378,20 @@ production. The site stays host-agnostic apart from that one constant.
   the theme preference in `localStorage`, read and written locally.
 - Outbound links are ordinary links; there is no affiliate redirect layer.
 - Dependencies are installed from the lockfile and audited. The production surface is static HTML,
-  CSS, fonts, the theme toggle, and one small search module.
+  CSS, fonts, the theme toggle, the search module, and the comparison picker.
 - A future Content Security Policy can be added at the host. It must allow the self-hosted assets
   and nothing external.
 
 ## Performance budgets
 
-| Surface                       | Budget                                                              |
-| ----------------------------- | ------------------------------------------------------------------- |
-| Shell client JavaScript       | One theme toggle; otherwise only the Next.js framework runtime      |
-| Search client JavaScript (M2) | 15KB gzip maximum                                                   |
-| App-owned client JavaScript   | 20KB gzip maximum, excluding the Next.js framework runtime (M6)     |
-| Home HTML + CSS               | Keep under 50KB gzip                                                |
-| Fonts                         | Self-hosted, `font-display: swap`, latin subsets first              |
-| Images                        | No decorative raster images in the shell; optimise any future media |
+| Surface                       | Budget                                                                                        |
+| ----------------------------- | --------------------------------------------------------------------------------------------- |
+| Shell client JavaScript       | One theme toggle; otherwise only the Next.js framework runtime                                |
+| Search client JavaScript (M2) | 15KB gzip maximum                                                                             |
+| App-owned client JavaScript   | 20KB gzip maximum (theme toggle, search, comparison), excluding the Next.js framework runtime |
+| Home HTML + CSS               | Keep under 50KB gzip                                                                          |
+| Fonts                         | Self-hosted, `font-display: swap`, latin subsets first                                        |
+| Images                        | No decorative raster images in the shell; optimise any future media                           |
 
 The shell uses fluid type and a single-column layout, so it needs no responsive JavaScript.
 

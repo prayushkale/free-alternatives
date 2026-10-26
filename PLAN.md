@@ -161,8 +161,8 @@ every alternative has a detail page that explains the swap in full.
       links.
 - [ ] Every detail page has a unique `<title>` and meta description.
 - [ ] An unknown slug returns HTTP 404 and renders `404.html`.
-- [ ] Detail pages add no client components of their own; only the shell's theme toggle and the
-      Next.js framework runtime ship.
+- [ ] Detail pages prerender their full content; the only page-level client component is the
+      comparison picker, and the alternative list is readable without JavaScript.
 - [ ] Tests assert page generation and the presence of required fields.
 - [ ] Home and search links resolve to the detail page, not directly off-site, for catalog entries.
 - [ ] `npm run verify` passes.
