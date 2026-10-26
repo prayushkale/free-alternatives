@@ -4,6 +4,10 @@
 
 ### Features
 
+**Tool detail pages**
+
+- T-8 Build tool detail page with ranked alternatives
+
 **Daily refresh pipeline**
 
 - T-11 Build daily catalog refresh pipeline

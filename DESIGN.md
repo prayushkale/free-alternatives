@@ -299,6 +299,23 @@ The whole row is the link target. The name link stretches over the row with an a
 | Focus within | Surface-subtle background; the focused link draws the global ring                                            |
 | Empty        | Not applicable yet. A future empty search result must state what was searched and offer a clear reset action |
 
+### Ranked alternative list
+
+A paid tool page lists its alternatives as a ruled `<ol>`, not a card grid: rank number, name, and
+score share a head row, metadata sits under a hairline rule, and the outbound links form the footer
+of each row.
+
+- Head: a mono 11px muted rank number, the tool name in the display face at `--text-lg`, and the
+  score right-aligned in mono at `--text-sm` with a muted `/100` suffix. Below 46rem the score wraps
+  under the name and the rank column narrows to 2rem.
+- Metadata: a `--border-hairline` top rule, then a definition grid of licence, platforms,
+  self-hostable yes/no, repository activity, stars when available, and last verified date. Labels
+  are mono 11px muted; values are 14px text.
+- Links: mono 11px text links with a 44px minimum target, separated by 20px. Site and source are
+  always present; repo and report-an-issue appear only when the catalog has a URL for them.
+- No shadow, lift, or rounded card surface. Rows are separated by a hairline and end with a closing
+  rule at the container edge.
+
 ### Search combobox
 
 - The home hero centres a `<form role="search">`: a visually hidden `<label>`, an

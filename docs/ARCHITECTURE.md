@@ -188,11 +188,26 @@ No search query leaves the browser. There is no analytics event, no server reque
 
 ## Detail pages (M3)
 
-`src/app/t/[slug]/page.tsx` generates one route per catalog item via `generateStaticParams`, which
-reads the parsed catalog through `src/lib/routes.ts`. The slug is the permanent URL contract
-documented in `AGENTS.md`; unknown slugs are not generated (`dynamicParams = false`) and fall through
-to the static 404 page. The route currently renders a placeholder and will include the full swap,
-metadata, and outbound links, with no client components.
+`src/app/t/[slug]/page.tsx` generates one route per paid tool and one per alternative via
+`generateStaticParams`, which reads the parsed catalog through `src/lib/routes.ts`. Both slugs are
+permanent URL contracts documented in `AGENTS.md`; unknown slugs are not generated
+(`dynamicParams = false`) and fall through to the static 404 page. The route adds no client
+components.
+
+- **Paid tool page.** Shows the product summary, vendor, and public list price, then every
+  alternative that replaces it. Alternatives are ordered by `src/lib/ranking.ts` through
+  `rankedAlternativesFor` in `src/lib/detail.ts`. Each card carries the ranking score, licence,
+  platforms, self-hostable status, last release or commit date, last verified date, and outbound
+  links to the project site, repository, verification source, and issue tracker where one can be
+  derived.
+- **Alternative page.** Shows the free tool's own metadata and repository activity, then links each
+  paid product it replaces to that product's ranked-alternatives page.
+
+`src/lib/detail.ts` composes ranking inputs from the catalog and, when present, `data/stats.json`.
+`src/lib/repository-stats.ts` is an optional loader: when the generated stats file is absent the
+build still succeeds, activity and traction are unavailable, the ranking engine renormalises over
+the remaining factors, and a card reads "Not available" instead of inventing a date. The build reads
+only local files and makes no network request.
 
 ## Ranking (M5)
 

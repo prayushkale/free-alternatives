@@ -134,13 +134,17 @@ without loading the whole list mentally.
 
 **Status:** Planned.
 
-**Outcome:** Every alternative has a stable, shareable page that explains the swap in full.
+**Outcome:** Every paid tool has a stable, shareable page that ranks its free alternatives, and
+every alternative has a detail page that explains the swap in full.
 
 **Scope**
 
-- Static route `/t/<slug>` generated for every catalog entry.
-- Page content: name, tagline, category, licence, platforms, every replacement with price, official
-  site, source repository, and last catalog update date.
+- Static route `/t/<slug>` generated for every paid tool and every alternative.
+- Paid tool page: product summary, vendor, list price, and its alternatives ordered by the ranking
+  engine, with score, licence, platforms, self-hosting, repository activity, last verified date, and
+  outbound links.
+- Alternative page: name, tagline, category, licence, platforms, every replacement with price,
+  official site, source repository, and last verified date.
 - Unique document title and meta description per page.
 - Canonical URL once the production domain is configured.
 - Internal links from the home catalog and search results.
@@ -148,9 +152,13 @@ without loading the whole list mentally.
 
 **Exit criteria**
 
-- [ ] The build produces exactly one page per catalog item, and the count matches the catalog.
+- [ ] The build produces exactly one page per paid tool and per alternative, and the count matches
+      the catalog.
 - [ ] `out/t/<slug>.html` exists for every published slug.
-- [ ] Every detail page renders all replacements and prices, licence, platforms, and outbound links.
+- [ ] Every paid tool page lists its alternatives in ranking order and shows score, licence,
+      platforms, self-hosting, repository activity, last verified date, and outbound links.
+- [ ] Every alternative page renders all replacements and prices, licence, platforms, and outbound
+      links.
 - [ ] Every detail page has a unique `<title>` and meta description.
 - [ ] An unknown slug returns HTTP 404 and renders `404.html`.
 - [ ] Detail pages add no client components of their own; only the shell's theme toggle and the

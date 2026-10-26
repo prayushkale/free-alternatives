@@ -29,9 +29,9 @@ schema, 60+ paid tools, and documentation exist. The home page has a client-side
 catalog that tolerates typos, resolves documented brand aliases such as `PS` and `Premiere`, and
 offers nearest matches plus category links when nothing matches. The search index is built from the
 catalog at build time; no search service is contacted at runtime. Repository metadata is refreshed
-daily into `data/stats.json` on GitHub Actions. The site deploys to Cloudflare Pages. Filters, full
-detail pages remain planned in `PLAN.md`; the explainable ranking engine is implemented and awaits
-its UI wiring.
+daily into `data/stats.json` on GitHub Actions. The site deploys to Cloudflare Pages. Every paid tool
+has a static detail page that ranks its free alternatives, and every alternative has its own detail
+page; both use the explainable ranking engine. Filters remain planned in `PLAN.md`.
 
 ## Local setup
 
