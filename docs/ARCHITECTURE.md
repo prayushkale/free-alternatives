@@ -329,14 +329,31 @@ Cloudflare Pages free tier hosts the static export at
   the project.
 - Rollback is a dashboard rollback to a previous deployment, or a revert commit on `main`; no
   database migration is involved.
-- Still outstanding for M6: `robots.txt` and `sitemap.xml` from the production domain, immutable
-  caching rules for hashed assets, and the post-deploy smoke check.
+- Still outstanding for M6: immutable caching rules for hashed assets and the post-deploy smoke
+  check.
+
+## Discoverability
+
+`src/lib/site.ts` holds the production origin. Every canonical URL, OpenGraph URL, sitemap entry,
+and JSON-LD URL is composed from it, so preview deployments still point search engines at
+production. The site stays host-agnostic apart from that one constant.
+
+- Each tool and category page returns metadata from `src/lib/seo.ts`: a unique title and
+  description, a canonical path, OpenGraph (`website`) tags, and a Twitter summary card.
+  `metadataBase` in the root layout turns those relative paths into absolute URLs.
+- `src/app/sitemap.ts` writes `out/sitemap.xml` at build time from the same route params the pages
+  use, so a published page cannot be missing from the sitemap. `src/app/robots.ts` writes
+  `out/robots.txt` and points at it.
+- `src/lib/structured-data.ts` builds the JSON-LD: `SoftwareApplication` for an alternative page and
+  `ItemList` for a paid tool or category page. The `JsonLd` component serialises it with `<` escaped
+  so no catalog value can close the script element. The JSON-LD URLs are absolute.
 
 ## Security and privacy
 
 - No user input is stored or executed. Search parameters are rendered as text, never as HTML.
 - React escapes interpolated content. Do not introduce `dangerouslySetInnerHTML` with catalog or
-  stats values.
+  stats values. The one exception is JSON-LD, which must be raw JSON inside a script element;
+  `serializeJsonLd` escapes `<` so a catalog value cannot close the script.
 - `GITHUB_TOKEN` exists only inside the refresh workflow. It is never exposed to the client.
 - No analytics, cookies, pixels, session replay, or third-party scripts. The only browser storage is
   the theme preference in `localStorage`, read and written locally.
