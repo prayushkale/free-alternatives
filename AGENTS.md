@@ -1,0 +1,341 @@
+# AGENTS.md
+
+This is the operating manual for anyone — human or AI — changing this repository. A clean clone can
+be installed, run, tested, and changed using only this file.
+
+## First 60 seconds
+
+```bash
+nvm use                       # Node 22 (pinned in .nvmrc)
+npm install
+npm run dev                   # http://localhost:3000
+```
+
+Then, in a second terminal:
+
+```bash
+npm run verify                # typecheck + lint + test + production build
+```
+
+If `npm install` skips the checker or test packages, your environment is omitting dev dependencies.
+This happens when `NODE_ENV=production` or `npm config get omit` returns `dev`. Install them
+explicitly with `npm install --include=dev`. For a locked install use `npm ci` (again with
+`--include=dev` when needed).
+
+## What this project is
+
+A static index of free and open-source tools that replace paid software. Each catalog entry pairs a
+free tool with the paid product it replaces, that product's list price, the licence, platforms, and
+links. The home page renders the index and a cross-reference ledger.
+
+## Non-negotiable constraints
+
+1. **Free to host and free to run.** The built output is static HTML/CSS/JS. There is no server,
+   database, CMS, hosted search, or paid API at runtime.
+2. **Data is committed JSON.** `data/alternatives.json` is the canonical catalog. It is reviewed in
+   pull requests and validated before every build.
+3. **No accounts, tracking, or affiliate links.** No analytics SDKs, pixels, or third-party scripts.
+4. **Design tokens only.** Literal colours live only in `src/styles/tokens.css`. Components reference
+   custom properties. `tests/design-tokens.test.ts` enforces this.
+5. **Tests before review.** Never request review with a failing `npm run verify`.
+
+If a proposed feature needs a paid service or runtime secret, it is out of scope for this project.
+
+## Stack
+
+| Layer       | Choice                                      | Why                                                         |
+| ----------- | ------------------------------------------- | ----------------------------------------------------------- |
+| Runtime     | Node.js 22 LTS, npm 9.6.5+                  | Required by Next.js 16; `.nvmrc` pins 22.23.4               |
+| Framework   | Next.js 16 App Router, `output: 'export'`   | Static HTML at build time; no request-time server features  |
+| Language    | TypeScript 5.9, strict                      | Type safety across components, data, and scripts            |
+| Validation  | Zod 4                                       | One schema used by tests and by the build                   |
+| Styling     | Tailwind 4 theme over CSS custom properties | Tokens are Tailwind utilities and plain custom properties   |
+| Fonts       | Self-hosted Fontsource packages             | Newsreader, IBM Plex Sans, IBM Plex Mono; no font CDN       |
+| Tests       | Vitest 5                                    | Fast unit tests for data, tokens, and future search/ranking |
+| Browser E2E | Playwright 1                                | One headless Chromium smoke path over the built static site |
+| Formatting  | Prettier 3                                  | One mechanical style, no debates                            |
+
+`next.config.ts` must keep `output: 'export'`. A Next.js upgrade is only accepted when
+`npm run verify` passes, `out/` contains static HTML, and the build emits no server runtime. Next.js
+ships a React runtime with every page, so the shell is not zero-JS; the budget and its rationale live
+in `docs/ARCHITECTURE.md`.
+
+## Commands
+
+| Command                 | Purpose                                                     |
+| ----------------------- | ----------------------------------------------------------- |
+| `npm run dev`           | Next.js dev server with hot reload                          |
+| `npm run build`         | Static export into `out/`                                   |
+| `npm run preview`       | Serve the built `out/` locally                              |
+| `npm run typecheck`     | Generate route types, then `tsc --noEmit`                   |
+| `npm run lint`          | ESLint with `eslint-config-next`                            |
+| `npm test`              | Run all Vitest tests once                                   |
+| `npm run test:watch`    | Vitest in watch mode                                        |
+| `npm run test:e2e`      | Build the site, serve it, run Playwright headless           |
+| `npm run data:validate` | Validate `data/alternatives.json` only                      |
+| `npm run format`        | Write Prettier formatting                                   |
+| `npm run format:check`  | Verify formatting                                           |
+| `npm run verify`        | `typecheck` + `lint` + `test` + `build`; definition of done |
+
+`npm run test:e2e` builds the static site, starts `serve out` on port 4173, and runs the Playwright
+smoke spec in headless Chromium. Install the browser once per machine (and in CI) with
+`npx playwright install --with-deps chromium`. Set `CI=1` locally to exercise the CI configuration
+(one worker, retries, GitHub reporter). No display server is required.
+
+There is no `refresh` command yet; it arrives in milestone M4 (see `PLAN.md`).
+
+`.github/workflows/ci.yml` runs the same gate on every pull request and on pushes to `main` and
+`dev`: a `verify` job (lint, typecheck, catalog validation, unit tests, build) and an `e2e` job
+(Playwright smoke). Both are required checks on `dev` and `main`. Keep the workflow, the command
+table above, and `docs/CI.md` in sync when a script changes.
+
+`.github/workflows/deploy.yml` runs `npm run verify` and then uploads `out/` to the Cloudflare Pages
+project `free-alternatives` with Wrangler. Pushes to `main` deploy to production; pull requests get
+a branch-alias preview URL and a comment. It needs the `CLOUDFLARE_API_TOKEN` and
+`CLOUDFLARE_ACCOUNT_ID` repository secrets; see `README.md`.
+
+## Repository map
+
+```text
+next.config.ts             Static export config; keep output: 'export'
+playwright.config.ts       Headless Playwright config; serves out/ on port 4173
+postcss.config.mjs         Tailwind PostCSS plugin
+wrangler.toml              Cloudflare Pages project and output directory
+.github/workflows/ci.yml   Pull request gate: verify and e2e jobs
+.github/workflows/deploy.yml  Verify then deploy to Cloudflare Pages
+data/alternatives.json     Canonical catalog, hand-edited
+data/stats.json            Generated by the daily refresh (M4); never hand-edit
+src/app/layout.tsx         HTML document, metadata, fonts, global CSS imports
+src/app/page.tsx           Home route
+src/app/t/[slug]/page.tsx  Static placeholder route per catalog entry
+src/app/not-found.tsx      404 page
+src/components/            SiteHeader, SiteFooter with their CSS modules
+src/lib/schema.ts          Zod schema and closed category/platform lists
+src/lib/catalog.ts         Parsed catalog, sorting, formatting helpers
+src/lib/routes.ts          Static route params and slug lookup
+src/styles/tokens.css      The only file with literal colour values; Tailwind @theme
+src/styles/base.css        Base typography and shared utilities
+tests/                     Vitest suites and design/data guardrails
+e2e/                       Playwright browser smoke tests over the built site
+docs/ARCHITECTURE.md       Runtime model, data flow, free-tier decisions
+docs/CI.md                 Workflow jobs, dependency caches, required checks
+```
+
+## Editing catalog data
+
+The only hand-edited data file is `data/alternatives.json`. It is parsed by
+`src/lib/schema.ts` in tests and at build time. Invalid data fails the build.
+
+Root shape:
+
+```json
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-10-24",
+  "items": []
+}
+```
+
+Each item:
+
+| Field       | Type              | Rules                                                                                    |
+| ----------- | ----------------- | ---------------------------------------------------------------------------------------- |
+| `slug`      | string            | Lowercase kebab-case derived from `name`; stable forever, because it becomes `/t/<slug>` |
+| `name`      | string            | 1–60 characters, the free tool's name                                                    |
+| `tagline`   | string            | 20–140 characters; what it does, not how free it is                                      |
+| `url`       | string            | Absolute https URL to the project's official site                                        |
+| `repo`      | string, optional  | Absolute https URL to the source repository; used by the M4 refresh                      |
+| `category`  | enum              | One of the closed list below                                                             |
+| `license`   | string            | SPDX identifier when one exists, otherwise a short plain label such as `Free tier`       |
+| `platforms` | enum[]            | At least one value from the closed list below                                            |
+| `replaces`  | object[]          | At least one `{ "name": string, "price": string }`                                       |
+| `featured`  | boolean, optional | Defaults to `false`; the hero uses the first four featured items in file order           |
+
+Categories (closed list in `src/lib/schema.ts`):
+
+`design`, `media`, `office`, `productivity`, `security`, `storage`, `analytics`, `automation`,
+`development`, `engineering`, `communication`, `education`.
+
+Platforms (closed list):
+
+`web`, `macos`, `windows`, `linux`, `ios`, `android`, `self-hosted`.
+
+Data rules:
+
+- **Slugs are permanent.** Create them from the name (`DaVinci Resolve` → `davinci-resolve`). Never
+  reuse or rename a published slug.
+- **No duplicates.** Slug, name, and URL must be unique across the catalog; the schema enforces it.
+- **At least one replacement.** The whole point of an entry is the paid product it replaces.
+- **Price format.** USD list prices, one of: `$16/mo`, `$10/user/mo`, `$10/seat/mo`,
+  `from $109/mo`, `from $249.95`, `from $4,000`. Use `from` when tiers vary. Do not invent a price;
+  use the vendor's public list price. Editorial prices are reviewed by hand, not refreshed.
+- **Licence format.** Use an SPDX identifier (`MIT`, `AGPL-3.0`, `MPL-2.0`, `GPL-3.0`) whenever one
+  exists. Use `Free tier` only for a proprietary product with a genuinely free tier.
+- **Featured.** Keep at least four featured items so the hero ledger is populated; four to six is
+  the intended range.
+- **Dates.** Set `updatedAt` to the date of the edit (`YYYY-MM-DD`).
+- **Schema changes.** If you add or rename a field, bump `schemaVersion`, update this table, update
+  `tests/`, and update the README example.
+- **Adding a category.** Add it to `CATEGORIES` in `src/lib/schema.ts`, add it to this document, and
+  run `npm run data:validate`. Do not add a one-off category for a single entry.
+- **Generated data.** Never hand-edit `data/stats.json` or anything in `out/`. Those are outputs.
+
+Validate before committing:
+
+```bash
+npm run data:validate
+```
+
+## Changing the app shell
+
+- Read `DESIGN.md` before touching layout, type, or colour.
+- Use existing tokens. Add a token only when a real component needs it, then document it in
+  `DESIGN.md` and add it to the required list in `tests/design-tokens.test.ts`.
+- Never write a hex, `rgb()`, or `hsl()` value outside `src/styles/tokens.css`. Never use inline
+  `style` attributes for colour.
+- The tokens in `src/styles/tokens.css` are declared in a Tailwind `@theme` block, so
+  `bg-paper`, `text-ink`, `font-display`, `text-lg`, and the other token names are utilities. Use
+  them, or `var(--token)`, but never a literal value.
+- Keep component CSS in the component's CSS module (`SiteHeader.module.css`). Global CSS is only for
+  reset, base typography, tokens, and genuinely shared utilities (`.shell`, `.button`, `.tag`,
+  `.kicker`). Do not name a global class after a Tailwind utility: Tailwind's utility layer wins.
+- Prefer semantic HTML. One `<h1>` per page; do not skip heading levels.
+- Do not add client components or browser JavaScript unless the feature needs it. Next.js already
+  ships the React runtime; a page that needs no interactivity must stay a server component. If a
+  feature does need JavaScript, the static content must still work without it (progressive
+  enhancement).
+- Preserve the accessibility floor: visible focus, AA contrast, 44px targets where practical,
+  reduced-motion handling, and no colour-only meaning.
+
+## Code style
+
+- TypeScript strict mode. No `any`; prefer schema-inferred types. Use `import type` for type-only
+  imports (`verbatimModuleSyntax` is on).
+- Prettier owns formatting: 2 spaces, single quotes, semicolons, trailing commas, 100 columns.
+  Run `npm run format` before committing.
+- File names: `PascalCase.tsx` for components, `camelCase.ts` for library modules, `*.test.ts` for
+  tests, lowercase filenames for route files and assets.
+- CSS classes: kebab-case with a light BEM convention (`catalog-row__name`, `button--primary`).
+  Class names inside a CSS module may be camelCase because they are imported as an object.
+- Functions: verbs in camelCase. Export named functions, not default exports, except where Next.js
+  requires a default export (`page.tsx`, `layout.tsx`, `not-found.tsx`).
+- Imports: `node:` prefix for built-ins, the `@/` alias for `src/`, relative paths within a folder.
+- Validate external or file-based data at the boundary with Zod. Do not add defensive checks for
+  values the schema or TypeScript already guarantees.
+- Prefer self-documenting code. A comment is justified only when it records a non-obvious constraint
+  that types and tests cannot express.
+- Copy is sentence case, plain, and specific. No all-caps labels, exclamation marks, or hype.
+
+## Testing
+
+- Unit tests live in `tests/` and run with Vitest in the Node environment.
+- Browser smoke tests live in `e2e/` and run with Playwright against the built `out/` site;
+  `npm run test:e2e` builds first, then `playwright.config.ts` serves the output on port 4173.
+- Playwright always runs headless. Install Chromium once with
+  `npx playwright install --with-deps chromium`; CI must run the same command before the suite.
+- Add unit tests for pure logic (search, ranking, formatting, data transforms).
+- Add a guardrail test when a rule can be checked mechanically (tokens, schema, budgets).
+- Mock `fetch` in tests. Never call the network from a test.
+- For a data change, `npm run data:validate` plus the full suite must pass.
+- For an app-shell change, `npm run typecheck`, `npm run lint`, and `npm run build` must pass, and
+  the page must render at mobile and desktop widths.
+- Do not snapshot whole pages; assert the specific markup or behaviour that matters.
+
+## Commit conventions
+
+Use Conventional Commits.
+
+```text
+<type>(<scope>): <imperative summary>
+
+<why the change is needed, if it is not obvious>
+
+Refs: T-<ticket>
+```
+
+- Types: `feat`, `fix`, `docs`, `test`, `refactor`, `chore`, `perf`, `build`, `ci`.
+- Scopes: `catalog`, `data`, `search`, `pages`, `design`, `docs`, `infra`.
+- Summary: imperative, lowercase, no trailing period, 72 characters or fewer.
+- Body: explain _why_, not _what_. Wrap at 72 characters.
+- Footer: reference the ticket with `Refs: T-1` (or the current ticket key). Never put the ticket in
+  the scope; scopes describe the area.
+- Breaking changes: add `!` after the type/scope and a `BREAKING CHANGE:` footer.
+- One logical change per commit. Include the test and documentation change in the same commit.
+- Do not commit `out/`, `.next/`, `node_modules/`, coverage output, `.chillax/` runtime state, or
+  secrets.
+
+Examples:
+
+```text
+feat(catalog): add Penpot entry
+
+Refs: T-4
+```
+
+```text
+fix(design): replace literal row colour with a token
+
+The catalog row used a hex value, which the token guardrail rejects.
+
+Refs: T-7
+```
+
+## Ticket and branch workflow
+
+This repository is worked through Chillax tickets.
+
+- Work only inside the ticket's worktree. Do not switch branches, merge, rebase, or push; Chillax
+  owns the branch and the review hand-off.
+- Restate the acceptance criteria as a checklist before writing code.
+- Commit small, meaningful commits that reference the ticket key.
+- Report progress at each milestone: starting, tests green, ready for review, blocked.
+- When the work is done, call `request_review` with a summary and how you tested it. Do not request
+  review while tests are failing.
+- If requirements are unclear, ask the PM rather than guessing. If the ticket is not yours, hand it
+  off.
+
+## Do / Don't
+
+**Do**
+
+- Keep the site static, the data in JSON, and the running cost at zero.
+- Use design tokens and validate the catalog.
+- Add tests for behaviour and guardrails for rules.
+- Update the docs when a rule or command changes.
+- Make the smallest change that satisfies the ticket.
+- Check the free-tier impact of any new dependency or service.
+
+**Don't**
+
+- Add an SSR adapter or anything other than `output: 'export'`, server endpoints, a database, a CMS,
+  or hosted search.
+- Add analytics, pixels, session replay, or third-party scripts.
+- Require an API key or a paid plan at build or runtime.
+- Hardcode colours, use inline colour styles, or bypass the token test.
+- Edit `out/`, `data/stats.json`, or other generated output by hand.
+- Invent prices, scare quotes, or marketing claims.
+- Use `any`, disable strict mode, or silence type errors.
+- Add a dependency without a concrete need and a note in the review summary.
+- Commit generated files, secrets, or `.chillax/` runtime state.
+
+## Definition of done
+
+- `npm run verify` passes: `tsc --noEmit`, ESLint, all Vitest suites, and a production build.
+- `npm run test:e2e` passes when a change affects the rendered shell.
+- The pull request's `verify` and `e2e` checks pass.
+- `npm run data:validate` passes for any catalog change.
+- New behaviour has tests; new rules have guardrails.
+- Documentation is updated when commands, data shape, or constraints change.
+- The change stays within the free-to-host, free-to-run constraint.
+- Commits follow the convention and reference the ticket.
+
+## Where to look
+
+| Question                                             | File                                     |
+| ---------------------------------------------------- | ---------------------------------------- |
+| What are we building and how do I run it?            | `README.md`                              |
+| What is the current milestone and its exit criteria? | `PLAN.md`                                |
+| What colours, type, spacing, and states may I use?   | `DESIGN.md`                              |
+| How does the static build and data flow work?        | `docs/ARCHITECTURE.md`                   |
+| How are pull requests verified?                      | `.github/workflows/ci.yml`, `docs/CI.md` |
+| What is the exact catalog schema and data rule?      | `src/lib/schema.ts`, this file           |

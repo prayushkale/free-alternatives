@@ -1,4 +1,26 @@
-
 # Chillax runtime state
 .chillax/state/
 .chillax/worktrees/
+
+# Dependencies
+node_modules/
+
+# Build output
+.next/
+out/
+*.tsbuildinfo
+next-env.d.ts
+
+# Cloudflare Wrangler state
+.wrangler/
+
+# Test output
+coverage/
+.vitest/
+playwright-report/
+test-results/
+blob-report/
+
+# Editor and OS files
+.DS_Store
+*.log

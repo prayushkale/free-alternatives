@@ -1,0 +1,18 @@
+.notFound {
+  padding-block: clamp(5rem, 12vw, 10rem);
+}
+
+.title {
+  margin-top: var(--space-3);
+  font-size: var(--text-3xl);
+}
+
+.copy {
+  max-width: var(--measure);
+  margin-top: var(--space-4);
+  color: var(--color-ink-muted);
+}
+
+.copy + a {
+  margin-top: var(--space-8);
+}

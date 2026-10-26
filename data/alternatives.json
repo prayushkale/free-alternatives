@@ -1,0 +1,369 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-10-24",
+  "items": [
+    {
+      "slug": "appflowy",
+      "name": "AppFlowy",
+      "tagline": "Local-first workspace for notes, docs, and project boards.",
+      "url": "https://appflowy.io",
+      "repo": "https://github.com/AppFlowy-IO/AppFlowy",
+      "category": "productivity",
+      "license": "AGPL-3.0",
+      "platforms": ["macos", "windows", "linux", "ios", "android", "self-hosted"],
+      "replaces": [
+        {
+          "name": "Notion",
+          "price": "$10/user/mo"
+        },
+        {
+          "name": "Trello",
+          "price": "$5/user/mo"
+        }
+      ]
+    },
+    {
+      "slug": "audacity",
+      "name": "Audacity",
+      "tagline": "Multi-track audio recorder and editor for podcasts and music.",
+      "url": "https://www.audacityteam.org",
+      "repo": "https://github.com/audacity/audacity",
+      "category": "media",
+      "license": "GPL-3.0",
+      "platforms": ["macos", "windows", "linux"],
+      "replaces": [
+        {
+          "name": "Adobe Audition",
+          "price": "$22.99/mo"
+        }
+      ]
+    },
+    {
+      "slug": "bitwarden",
+      "name": "Bitwarden",
+      "tagline": "Password manager with sync, sharing, and a self-hosted option.",
+      "url": "https://bitwarden.com",
+      "repo": "https://github.com/bitwarden/server",
+      "category": "security",
+      "license": "AGPL-3.0",
+      "platforms": ["web", "macos", "windows", "linux", "ios", "android", "self-hosted"],
+      "replaces": [
+        {
+          "name": "1Password Families",
+          "price": "$4.99/mo"
+        },
+        {
+          "name": "LastPass Premium",
+          "price": "$3/mo"
+        }
+      ]
+    },
+    {
+      "slug": "blender",
+      "name": "Blender",
+      "tagline": "3D modelling, animation, rendering, and video editing in one suite.",
+      "url": "https://www.blender.org",
+      "repo": "https://projects.blender.org/blender/blender",
+      "category": "media",
+      "license": "GPL-3.0",
+      "platforms": ["macos", "windows", "linux"],
+      "replaces": [
+        {
+          "name": "Cinema 4D",
+          "price": "from $109/mo"
+        },
+        {
+          "name": "Autodesk Maya",
+          "price": "from $235/mo"
+        }
+      ],
+      "featured": true
+    },
+    {
+      "slug": "cal-com",
+      "name": "Cal.com",
+      "tagline": "Scheduling links and team booking without per-seat fees.",
+      "url": "https://cal.com",
+      "repo": "https://github.com/calcom/cal.com",
+      "category": "productivity",
+      "license": "AGPL-3.0",
+      "platforms": ["web", "self-hosted"],
+      "replaces": [
+        {
+          "name": "Calendly Standard",
+          "price": "$10/seat/mo"
+        }
+      ]
+    },
+    {
+      "slug": "davinci-resolve",
+      "name": "DaVinci Resolve",
+      "tagline": "Colour grading, editing, visual effects, and audio in one app.",
+      "url": "https://www.blackmagicdesign.com/products/davinciresolve",
+      "category": "media",
+      "license": "Free tier",
+      "platforms": ["macos", "windows", "linux"],
+      "replaces": [
+        {
+          "name": "Adobe Premiere Pro",
+          "price": "$22.99/mo"
+        }
+      ]
+    },
+    {
+      "slug": "freecad",
+      "name": "FreeCAD",
+      "tagline": "Parametric 3D CAD for product design and mechanical parts.",
+      "url": "https://www.freecad.org",
+      "repo": "https://github.com/FreeCAD/FreeCAD",
+      "category": "engineering",
+      "license": "LGPL-2.1",
+      "platforms": ["macos", "windows", "linux"],
+      "replaces": [
+        {
+          "name": "AutoCAD LT",
+          "price": "$60/mo"
+        },
+        {
+          "name": "SolidWorks",
+          "price": "from $4,000"
+        }
+      ]
+    },
+    {
+      "slug": "gimp",
+      "name": "GIMP",
+      "tagline": "Raster image editor for photo retouching and compositing.",
+      "url": "https://www.gimp.org",
+      "repo": "https://gitlab.gnome.org/GNOME/gimp",
+      "category": "design",
+      "license": "GPL-3.0",
+      "platforms": ["macos", "windows", "linux"],
+      "replaces": [
+        {
+          "name": "Adobe Photoshop",
+          "price": "$22.99/mo"
+        }
+      ],
+      "featured": true
+    },
+    {
+      "slug": "godot",
+      "name": "Godot",
+      "tagline": "2D and 3D game engine with no royalties or seat licences.",
+      "url": "https://godotengine.org",
+      "repo": "https://github.com/godotengine/godot",
+      "category": "development",
+      "license": "MIT",
+      "platforms": ["macos", "windows", "linux"],
+      "replaces": [
+        {
+          "name": "Unity Pro",
+          "price": "$183/mo"
+        }
+      ]
+    },
+    {
+      "slug": "immich",
+      "name": "Immich",
+      "tagline": "Self-hosted photo and video library with mobile backup.",
+      "url": "https://immich.app",
+      "repo": "https://github.com/immich-app/immich",
+      "category": "storage",
+      "license": "AGPL-3.0",
+      "platforms": ["web", "ios", "android", "self-hosted"],
+      "replaces": [
+        {
+          "name": "Google Photos",
+          "price": "$9.99/mo"
+        },
+        {
+          "name": "iCloud+ 2 TB",
+          "price": "$9.99/mo"
+        }
+      ]
+    },
+    {
+      "slug": "inkscape",
+      "name": "Inkscape",
+      "tagline": "Vector editor for logos, icons, diagrams, and print artwork.",
+      "url": "https://inkscape.org",
+      "repo": "https://gitlab.com/inkscape/inkscape",
+      "category": "design",
+      "license": "GPL-3.0",
+      "platforms": ["macos", "windows", "linux"],
+      "replaces": [
+        {
+          "name": "Adobe Illustrator",
+          "price": "$22.99/mo"
+        }
+      ]
+    },
+    {
+      "slug": "joplin",
+      "name": "Joplin",
+      "tagline": "Encrypted note-taking with markdown and sync you control.",
+      "url": "https://joplinapp.org",
+      "repo": "https://github.com/laurent22/joplin",
+      "category": "productivity",
+      "license": "AGPL-3.0",
+      "platforms": ["macos", "windows", "linux", "ios", "android"],
+      "replaces": [
+        {
+          "name": "Evernote Personal",
+          "price": "$10.83/mo"
+        }
+      ]
+    },
+    {
+      "slug": "keepassxc",
+      "name": "KeePassXC",
+      "tagline": "Offline password vault stored in a local encrypted database.",
+      "url": "https://keepassxc.org",
+      "repo": "https://github.com/keepassxreboot/keepassxc",
+      "category": "security",
+      "license": "GPL-3.0",
+      "platforms": ["macos", "windows", "linux"],
+      "replaces": [
+        {
+          "name": "1Password Families",
+          "price": "$4.99/mo"
+        }
+      ]
+    },
+    {
+      "slug": "libreoffice",
+      "name": "LibreOffice",
+      "tagline": "Documents, spreadsheets, slides, and drawings on your desktop.",
+      "url": "https://www.libreoffice.org",
+      "repo": "https://git.libreoffice.org/core",
+      "category": "office",
+      "license": "MPL-2.0",
+      "platforms": ["macos", "windows", "linux"],
+      "replaces": [
+        {
+          "name": "Microsoft 365",
+          "price": "$12.50/user/mo"
+        },
+        {
+          "name": "Google Workspace",
+          "price": "$7.20/user/mo"
+        }
+      ],
+      "featured": true
+    },
+    {
+      "slug": "n8n",
+      "name": "n8n",
+      "tagline": "Workflow automation with 400+ integrations and self-hosting.",
+      "url": "https://n8n.io",
+      "repo": "https://github.com/n8n-io/n8n",
+      "category": "automation",
+      "license": "Sustainable Use",
+      "platforms": ["web", "self-hosted"],
+      "replaces": [
+        {
+          "name": "Zapier Professional",
+          "price": "$29.99/mo"
+        },
+        {
+          "name": "Make Core",
+          "price": "$10.59/mo"
+        }
+      ]
+    },
+    {
+      "slug": "nextcloud",
+      "name": "Nextcloud",
+      "tagline": "File sync, sharing, calendars, and office tools you host yourself.",
+      "url": "https://nextcloud.com",
+      "repo": "https://github.com/nextcloud/server",
+      "category": "storage",
+      "license": "AGPL-3.0",
+      "platforms": ["web", "macos", "windows", "linux", "ios", "android", "self-hosted"],
+      "replaces": [
+        {
+          "name": "Dropbox Plus",
+          "price": "$11.99/mo"
+        },
+        {
+          "name": "Google One 2 TB",
+          "price": "$9.99/mo"
+        }
+      ]
+    },
+    {
+      "slug": "penpot",
+      "name": "Penpot",
+      "tagline": "Open-source design and prototyping for product teams.",
+      "url": "https://penpot.app",
+      "repo": "https://github.com/penpot/penpot",
+      "category": "design",
+      "license": "MPL-2.0",
+      "platforms": ["web", "self-hosted"],
+      "replaces": [
+        {
+          "name": "Figma Professional",
+          "price": "$16/mo"
+        },
+        {
+          "name": "Sketch",
+          "price": "$10/mo"
+        }
+      ],
+      "featured": true
+    },
+    {
+      "slug": "thunderbird",
+      "name": "Thunderbird",
+      "tagline": "Desktop email, calendar, and contacts with no account lock-in.",
+      "url": "https://www.thunderbird.net",
+      "repo": "https://github.com/mozilla/releases-comm-central",
+      "category": "communication",
+      "license": "MPL-2.0",
+      "platforms": ["macos", "windows", "linux"],
+      "replaces": [
+        {
+          "name": "Microsoft Outlook",
+          "price": "$12.50/user/mo"
+        }
+      ]
+    },
+    {
+      "slug": "umami",
+      "name": "Umami",
+      "tagline": "Privacy-first web analytics you can run on a single server.",
+      "url": "https://umami.is",
+      "repo": "https://github.com/umami-software/umami",
+      "category": "analytics",
+      "license": "MIT",
+      "platforms": ["web", "self-hosted"],
+      "replaces": [
+        {
+          "name": "Fathom Analytics",
+          "price": "$15/mo"
+        },
+        {
+          "name": "Plausible Business",
+          "price": "$9/mo"
+        }
+      ]
+    },
+    {
+      "slug": "zotero",
+      "name": "Zotero",
+      "tagline": "Reference manager for collecting, citing, and sharing sources.",
+      "url": "https://www.zotero.org",
+      "repo": "https://github.com/zotero/zotero",
+      "category": "education",
+      "license": "AGPL-3.0",
+      "platforms": ["macos", "windows", "linux"],
+      "replaces": [
+        {
+          "name": "EndNote",
+          "price": "from $249.95"
+        }
+      ]
+    }
+  ]
+}
