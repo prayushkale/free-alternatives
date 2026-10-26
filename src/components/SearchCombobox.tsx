@@ -3,7 +3,7 @@
 import { useRouter } from 'next/navigation';
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import type { ChangeEvent, FocusEvent, FormEvent, KeyboardEvent, MouseEvent } from 'react';
-import { searchAlternatives, type SearchItem } from '@/lib/search';
+import { searchAlternatives, suggestAlternatives, type SearchItem } from '@/lib/search';
 import styles from './SearchCombobox.module.css';
 
 type CategoryLink = { name: string; count: number };
@@ -31,12 +31,15 @@ export default function SearchCombobox({
   const popularSearchesId = `${baseId}-popular-searches`;
   const popularToolsId = `${baseId}-popular-tools`;
   const categoriesId = `${baseId}-categories`;
+  const nearestId = `${baseId}-nearest`;
+  const noResultsCategoriesId = `${baseId}-no-results-categories`;
 
   const [query, setQuery] = useState('');
   const [open, setOpen] = useState(false);
   const [activeIndex, setActiveIndex] = useState(-1);
 
   const results = useMemo(() => searchAlternatives(query, items), [query, items]);
+  const nearest = useMemo(() => suggestAlternatives(query, items), [query, items]);
   const trimmedQuery = query.trim();
   const showResults = open && trimmedQuery.length > 0;
 
@@ -216,8 +219,56 @@ export default function SearchCombobox({
               ))}
             </div>
           ) : (
-            <div id={listboxId} className={styles.panel} role="status">
+            <div
+              id={listboxId}
+              className={`${styles.panel} ${styles.recoveryPanel}`}
+              role="region"
+              aria-label="No results"
+            >
               <p className={styles.noResults}>No tools match “{trimmedQuery}”.</p>
+              <p className={styles.noResultsHint}>Check the spelling, or start from a category.</p>
+
+              {nearest.length > 0 ? (
+                <section className={styles.recoveryGroup} aria-labelledby={nearestId}>
+                  <p className={styles.groupLabel} id={nearestId}>
+                    Closest matches
+                  </p>
+                  <ul className={styles.popularList} role="list">
+                    {nearest.map((item) => (
+                      <li key={item.slug} className={styles.popularItem}>
+                        <a href={`/t/${item.slug}`}>
+                          {item.name}
+                          <span className={styles.popularReplaces}>
+                            replaces{' '}
+                            {item.replacedTools.map((paidTool) => paidTool.name).join(', ')}
+                          </span>
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              ) : null}
+
+              <section className={styles.recoveryGroup} aria-labelledby={noResultsCategoriesId}>
+                <p className={styles.groupLabel} id={noResultsCategoriesId}>
+                  Browse by category
+                </p>
+                <ul className={styles.categoryList} role="list">
+                  {categories.map((category) => (
+                    <li key={category.name}>
+                      <a
+                        className={styles.category}
+                        href="#catalog"
+                        onClick={(event) => handleShortcutClick(event, category.name)}
+                      >
+                        {category.name}
+                        <span className={styles.categoryCount}>{category.count}</span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+
               <button type="button" className={styles.clear} onClick={clearSearch}>
                 Clear search
               </button>

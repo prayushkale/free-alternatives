@@ -117,6 +117,69 @@ test('shows popular tools and categories, and opens suggestions without shifting
   expect(after?.y).toBe(before?.y);
 });
 
+test('resolves documented aliases to the replacement tool', async ({ page }) => {
+  await page.goto('/');
+
+  const search = page.getByRole('combobox', { name: 'Search tools' });
+
+  await search.fill('ps');
+  await expect(page.getByRole('option', { name: /GIMP/ }).first()).toBeVisible();
+
+  await search.fill('premiere');
+  await expect(page.getByRole('option', { name: /DaVinci Resolve/ }).first()).toBeVisible();
+});
+
+test('finds a tool despite a one or two character typo', async ({ page }) => {
+  await page.goto('/');
+
+  const search = page.getByRole('combobox', { name: 'Search tools' });
+
+  await search.fill('libreoficee');
+  await expect(page.getByRole('option', { name: /LibreOffice/ }).first()).toBeVisible();
+
+  await search.fill('photoshpo');
+  await expect(page.getByRole('option', { name: /GIMP/ }).first()).toBeVisible();
+});
+
+test('recovers from a no-result query with nearest tools and categories', async ({ page }) => {
+  await page.goto('/');
+
+  const search = page.getByRole('combobox', { name: 'Search tools' });
+  await search.fill('gmpp');
+
+  await expect(page.getByText(/No tools match/)).toBeVisible();
+
+  const recovery = page.getByRole('region', { name: 'No results' });
+
+  await expect(recovery.getByText('Closest matches')).toBeVisible();
+  await expect(recovery.getByRole('link', { name: /GIMP/ })).toBeVisible();
+  await expect(recovery.getByText('Browse by category')).toBeVisible();
+
+  await recovery.getByRole('link', { name: /^design/ }).click();
+
+  await expect(search).toHaveValue('design');
+  await expect(page.getByRole('option', { name: /GIMP/ }).first()).toBeVisible();
+});
+
+test('keeps the recovery panel inside phone and desktop viewports', async ({ page }) => {
+  for (const viewport of [
+    { width: 360, height: 640 },
+    { width: 1280, height: 800 },
+  ]) {
+    await page.setViewportSize(viewport);
+    await page.goto('/');
+
+    await page.getByRole('combobox', { name: 'Search tools' }).fill('gmpp');
+    await expect(page.getByRole('region', { name: 'No results' })).toBeVisible();
+
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    );
+
+    expect(overflow, `${viewport.width}px should not scroll horizontally`).toBeLessThanOrEqual(0);
+  }
+});
+
 test('shows a no-results state for an unmatched query', async ({ page }) => {
   await page.goto('/');
 
