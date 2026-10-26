@@ -98,6 +98,28 @@ describe('catalog data', () => {
     }
   });
 
+  it('covers at least 60 paid tools across at least 8 categories', () => {
+    expect(catalog.paidTools.length).toBeGreaterThanOrEqual(60);
+
+    const categories = new Set(catalog.paidTools.map((paidTool) => paidTool.category));
+
+    expect(categories.size).toBeGreaterThanOrEqual(8);
+  });
+
+  it('gives every paid tool at least three alternatives', () => {
+    const counts = new Map<string, number>();
+
+    for (const alternative of catalog.alternatives) {
+      for (const slug of alternative.replaces) {
+        counts.set(slug, (counts.get(slug) ?? 0) + 1);
+      }
+    }
+
+    for (const paidTool of catalog.paidTools) {
+      expect(counts.get(paidTool.slug) ?? 0, paidTool.name).toBeGreaterThanOrEqual(3);
+    }
+  });
+
   it('never lists a tool as replacing itself', () => {
     const paidNames = new Map(
       catalog.paidTools.map((paidTool) => [paidTool.slug, paidTool.name.toLowerCase()]),
