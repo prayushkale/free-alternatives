@@ -125,18 +125,25 @@ Deployment (M6) runs only after the gate passes: `.github/workflows/deploy.yml` 
 The project does not provision a paid service. If a free tier changes, the output remains portable
 static files that can move to another free host without a code change.
 
-## Search design (M2)
+## Search (M2)
 
-Search is a build-time index plus a browser-side filter:
+Search is a build-time index plus a browser-side matcher. It calls no search service.
 
-1. The build normalises each catalog entry into a token list: name, description, category,
-   platforms, licence, and every replacement name.
-2. The index is emitted as a small static asset or inlined into the page.
-3. A plain ES module filters the rendered rows and synchronises `?q=`, `?category=`, and
-   `?platform=`.
-4. The complete catalog is present in the HTML. Without JavaScript, the page is still a usable index.
-5. The script has a 15KB gzip budget. If it grows past that, the feature is redesigned rather than
-   paired with a hosted search service.
+1. `buildSearchIndex` in `src/lib/search.ts` runs during the static build from
+   `data/alternatives.json`. It produces one compact document per alternative: name, tagline,
+   category, licence, platforms, replacement product names, and each replacement's documented
+   aliases.
+2. The page inlines that index into the static output. No search asset, endpoint, or query is
+   fetched at runtime.
+3. `searchAlternatives` normalises case, diacritics, and punctuation, then scores name, alias,
+   replacement, category, and description fields. Tokens of three characters or more tolerate one
+   or two edits, so one- and two-character typos converge on the same tool.
+4. When no tool matches, `suggestAlternatives` offers the nearest relaxed matches and the panel
+   lists category links. The state is never an empty screen.
+5. The matcher is implemented in the repository rather than as a Fuse.js dependency so it stays
+   inside the 15KB gzip search budget.
+6. Category and platform filters and `?q=` URL state arrive later in M2. The complete catalog is
+   present in the HTML, so the page is still a usable index without JavaScript.
 
 No search query leaves the browser. There is no analytics event, no server request, and no profile.
 

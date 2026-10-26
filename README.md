@@ -26,8 +26,10 @@ technical guardrails.
 
 Milestone 0 (scaffolding) is complete: the Next.js static-export shell, design tokens, catalog
 schema, 20 seed entries, and documentation exist. The home page has a client-side search over the
-catalog, and the site deploys to Cloudflare Pages. Filters, full detail pages, ranking, and the
-daily refresh remain planned in `PLAN.md`.
+catalog that tolerates typos, resolves documented brand aliases such as `PS` and `Premiere`, and
+offers nearest matches plus category links when nothing matches. The search index is built from the
+catalog at build time; no search service is contacted at runtime. The site deploys to Cloudflare
+Pages. Filters, full detail pages, ranking, and the daily refresh remain planned in `PLAN.md`.
 
 ## Local setup
 
@@ -151,6 +153,8 @@ A minimal pair:
 Rules:
 
 - `slug` is lowercase kebab-case derived from the name, and never changes once published.
+- `aliases` on a paid tool are searchable brand variants and abbreviations. Add the short forms
+  people type, for example `PS` for Photoshop or `Premiere` for Premiere Pro.
 - Every alternative points at one or more existing `paidTools` slugs, and every paid tool is replaced
   by at least one alternative.
 - `selfHostable`, `pricingModel`, and `language` describe the free tool itself.
