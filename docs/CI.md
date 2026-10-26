@@ -4,15 +4,27 @@
 long-lived branch (`main` and `dev`). With the branch protection described below, a pull request
 cannot merge unless both jobs pass.
 
+`.github/workflows/links.yml` runs the outbound link sweep on a schedule and on `workflow_dispatch`.
+It is deliberately not part of the merge gate: a ~235-host external sweep is too flaky to block
+unrelated pull requests.
+
 ## Jobs
 
-| Job      | Steps                                                          | What a failure means                            |
-| -------- | -------------------------------------------------------------- | ----------------------------------------------- |
-| `verify` | install, lint, typecheck, data validation, tests, static build | The commit breaks a documented local gate       |
-| `e2e`    | install, Playwright Chromium, e2e smoke, static build          | The built site does not serve the shell/catalog |
+| Job      | Steps                                                                           | What a failure means                            |
+| -------- | ------------------------------------------------------------------------------- | ----------------------------------------------- |
+| `verify` | install, lint, typecheck, data validation, catalog quality, tests, static build | The commit breaks a documented local gate       |
+| `e2e`    | install, Playwright Chromium, e2e suite, static build                           | The built site does not serve the shell/catalog |
 
-`npm run verify` is the same gate run locally. `npm run test:e2e` is the same smoke path the `e2e`
-job runs.
+The `e2e` job runs the Playwright suite: shell and search behaviour, a theme and contrast sweep of
+the home, tool, and category routes in light and dark, and one committed screenshot baseline per
+route and theme. Baselines sit next to their spec in `e2e/*-snapshots/`; the snapshot path omits the
+platform token so macOS and Linux compare against the same files, and `maxDiffPixelRatio` in
+`playwright.config.ts` absorbs font rasterisation drift. Update them deliberately with
+`npm run build && npx playwright test --update-snapshots` and review the images in the pull request.
+
+`npm run verify` is the same gate run locally. `npm run test:e2e` is the same suite the `e2e`
+job runs. `npm run data:check` is the catalog quality gate inside `verify`: it fails on a schema
+violation, a duplicate slug or name, or missing provenance.
 
 Every step is an ordinary command. A non-zero exit fails the job, and a failed job fails the
 workflow: there is no `continue-on-error` and no `|| true` in the workflow.
@@ -31,7 +43,7 @@ as required status checks for each of `dev` and `main`:
 
 With those checks required, a pull request that introduces a type error fails `verify` at the
 Typecheck step and cannot merge into either branch. Keep the jobs unsplit: one required context
-covers lint, typecheck, unit tests, and build.
+covers lint, typecheck, catalog quality, unit tests, and build; `e2e` covers the built site.
 
 ## Dependency caching
 
@@ -54,6 +66,36 @@ days. That directory holds the trace from `trace: 'on-first-retry'` and any othe
 CI uses the `github` reporter, which writes annotations instead of an HTML report, so no
 `playwright-report/` directory is produced and the upload must target `test-results/`.
 
+The `links` job always uploads `reports/catalog-report.md` as the `catalog-report` artifact for
+seven days and appends it to the workflow step summary, so a failing link check is readable without
+digging into the logs.
+
+## Catalog report
+
+The merge gate runs `npm run data:check` in the `verify` job. It prints the offline catalog quality
+report and fails the job on a schema violation, a duplicate slug or name, or missing `sourceUrl` or
+`verifiedAt` provenance.
+
+`.github/workflows/links.yml` runs the full report, `npm run data:links -- --max-dead 5 --report
+reports/catalog-report.md`, daily at 07:00 UTC and on `workflow_dispatch`. It prints the report to
+the job log, writes the Markdown copy that the workflow uploads, and appends the same Markdown to
+`$GITHUB_STEP_SUMMARY`. The link check fails the job when more than five outbound URLs are dead.
+
+It reports, but does not fail on, alternatives not verified in 180 days and paid tools with fewer
+than two alternatives. Staleness is rendered as a count plus the ten oldest entries, each naming its
+entry and `verifiedAt` field.
+
+The link check sends `HEAD` with an 8-second timeout and follows redirects. A host that rejects
+`HEAD` gets a ranged `GET`. Only a 404, a 410, a DNS failure, or a connect failure counts as dead.
+Timeouts, 5xx responses, 405, 401, 403, 429, and other unexpected statuses are recorded as skipped
+with a reason, listed with their entry and field, and excluded from the threshold. Reviewed
+exceptions live in `DEFAULT_ALLOWED_HOSTS` in `src/lib/link-check.ts`, each with a reason and a
+review date, and `--allow-host host=reason` covers a one-off run. Allowlisting a host hides a real
+dead link, so understand a failure before adding it.
+
+Add `--report reports/catalog-report.md` to either command to write a Markdown copy locally. The
+report directory is generated output and is not committed.
+
 ## Deployment workflow
 
 `.github/workflows/deploy.yml` is separate from the merge gate. It runs on every pull request and
@@ -70,12 +112,37 @@ The deploy job has `contents: read` and `pull-requests: write`. Its concurrency 
 superseded preview run and queues production runs, so the newest `main` commit wins. It stops before
 uploading if `npm run verify` fails.
 
+## Refresh workflow
+
+`.github/workflows/refresh.yml` keeps `data/stats.json` current. It runs daily at 06:00 UTC and on
+`workflow_dispatch`, has `contents: write`, and uses only the repository-scoped `GITHUB_TOKEN`.
+
+| Step     | What it does                                                                      |
+| -------- | --------------------------------------------------------------------------------- |
+| Install  | `npm ci --include=dev`                                                            |
+| Refresh  | `npm run refresh` fetches GitHub metadata, with backoff for rate limits           |
+| Validate | `npm run data:validate` checks the catalog and the generated stats file           |
+| Commit   | Stages only `data/stats.json`, commits when it changed, and pushes; no-op exits 0 |
+
+A validation failure stops the workflow before the commit step, so invalid output never reaches the
+branch. A failed refresh writes nothing and leaves the previous stats file intact: that covers a
+malformed payload, a rejected token (401 or a non-rate-limit 403), an exhausted rate limit, and a run
+in which every repository request fails. The workflow fails loudly instead of committing an all-error
+stats file.
+
+The commit is pushed with `GITHUB_TOKEN`, and GitHub does not start `push`-triggered workflows for
+such commits, so neither `ci.yml` nor `deploy.yml` runs for it. The refreshed data reaches the
+deployed site on the next push to `main`. The job does not run `npm run verify`: pull requests and
+the deploy workflow own the full gate, and the refresh only writes one validated data file.
+
 ## Cost and secrets
 
 - GitHub-hosted `ubuntu-latest` runners on the repository's free Actions allowance.
 - `ci.yml` uses no secret; it only reads the repository and sets `permissions: contents: read`.
 - `deploy.yml` reads `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` from repository secrets.
   Neither value is committed; both are documented in `README.md`.
+- `refresh.yml` uses only the built-in `GITHUB_TOKEN` and needs `contents: write` to push the
+  refreshed `data/stats.json`. No custom secret is created.
 - `NEXT_TELEMETRY_DISABLED=1` keeps the build quiet and free of telemetry.
 - Concurrent runs for the same pull request are cancelled, so a superseded push does not hold a
   runner.
@@ -88,11 +155,16 @@ npm ci --include=dev
 npm run lint
 npm run typecheck
 npm run data:validate
+npm run data:check
+npm run data:links
 npm test
 npm run build
 npx playwright install --with-deps chromium
 npm run test:e2e
 ```
 
-`npm run verify` combines the middle steps. Locally the e2e command builds the site and serves
-`out/` on port 4173; CI does the same with one worker, two retries, and the GitHub reporter.
+`npm run verify` combines the typecheck, lint, test, and build steps. `npm run data:check` is the
+merge-gate catalog command; `npm run data:links` is the daily workflow command. Use
+`--report reports/catalog-report.md` to write the Markdown copy. Locally the e2e command builds the
+site and serves `out/` on port 4173; CI does the same with one worker, two retries, and the GitHub
+reporter.

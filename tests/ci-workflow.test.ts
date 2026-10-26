@@ -28,11 +28,12 @@ describe('CI workflow', () => {
     expect(runCommands).toContain('npm ci --include=dev');
   });
 
-  it('fails on lint, typecheck, unit test, build, or e2e failures', () => {
+  it('fails on lint, typecheck, unit test, build, catalog, or e2e failures', () => {
     for (const command of [
       'npm run lint',
       'npm run typecheck',
       'npm run data:validate',
+      'npm run data:check',
       'npm test',
       'npm run build',
       'npm run test:e2e',
@@ -43,9 +44,14 @@ describe('CI workflow', () => {
     expect(workflow).not.toMatch(/continue-on-error:\s*true/);
   });
 
+  it('does not run the flaky outbound link sweep on pull requests', () => {
+    expect(runCommands.some((command) => command.includes('data:links'))).toBe(false);
+  });
+
   it('uploads the Playwright artifacts that CI actually writes', () => {
     expect(workflow).toMatch(/^\s*path:\s*test-results\/\s*$/m);
     expect(workflow).not.toMatch(/^\s*path:\s*playwright-report\/\s*$/m);
+    expect(workflow).not.toMatch(/^\s*path:\s*reports\/catalog-report\.md\s*$/m);
   });
 
   it('uses the pinned Node version and caches dependencies', () => {

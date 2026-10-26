@@ -49,6 +49,9 @@ jobs:
       - name: Validate catalog data
         run: npm run data:validate
 
+      - name: Check catalog quality
+        run: npm run data:check
+
       - name: Unit tests
         run: npm test
 

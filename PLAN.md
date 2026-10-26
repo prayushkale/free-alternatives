@@ -24,7 +24,7 @@ If a milestone cannot meet the gate, it is redesigned, not shipped with an excep
 | M1        | Trustworthy dataset and validation in CI                      | Next    |
 | M2        | Client-side search and filters                                | Planned |
 | M3        | Static detail page per alternative                            | Planned |
-| M4        | Daily metadata refresh on a free schedule                     | Planned |
+| M4        | Daily metadata refresh on a free schedule                     | Done    |
 | M5        | Transparent, deterministic ranking                            | Planned |
 | M6        | Free static deployment with previews and smoke checks         | Planned |
 
@@ -67,6 +67,8 @@ written down.
 
 - Expand the catalog to at least 30 entries across at least 10 categories.
 - Add tests for count, category coverage, allowed price format, and required fields.
+- Add a catalog report for schema violations, duplicates, provenance, staleness, thin coverage, and
+  dead outbound links, with a Markdown artifact from CI.
 - Add a GitHub Actions workflow that runs `npm ci --include=dev`, the verify gate, and the e2e
   smoke on every pull request and on `main` and `dev`.
 - Document the editorial review checklist for a new entry.
@@ -80,6 +82,12 @@ written down.
 - [ ] Every entry's `url` resolves to the project's official site, and the price was checked against
       the vendor's public list price during review.
 - [x] `npm run data:validate` passes locally and in CI.
+- [x] `npm run data:check` fails on schema violations, duplicate slugs, or missing provenance, and
+      names the offending entry and field.
+- [x] `npm run data:links` reports dead outbound URLs and fails above five dead links; entries not
+      verified in 180 days appear in the staleness report.
+- [x] The `links` workflow appends the Markdown catalog report to the step summary and uploads it
+      as an artifact.
 - [x] CI runs on every pull request and fails when lint, typecheck, unit tests, or build fail.
 - [ ] The README example and the `AGENTS.md` field table match the schema.
 - [ ] No generated file is committed by the workflow.
@@ -126,13 +134,17 @@ without loading the whole list mentally.
 
 **Status:** Planned.
 
-**Outcome:** Every alternative has a stable, shareable page that explains the swap in full.
+**Outcome:** Every paid tool has a stable, shareable page that ranks its free alternatives, and
+every alternative has a detail page that explains the swap in full.
 
 **Scope**
 
-- Static route `/t/<slug>` generated for every catalog entry.
-- Page content: name, tagline, category, licence, platforms, every replacement with price, official
-  site, source repository, and last catalog update date.
+- Static route `/t/<slug>` generated for every paid tool and every alternative.
+- Paid tool page: product summary, vendor, list price, and its alternatives ordered by the ranking
+  engine, with score, licence, platforms, self-hosting, repository activity, last verified date, and
+  outbound links.
+- Alternative page: name, tagline, category, licence, platforms, every replacement with price,
+  official site, source repository, and last verified date.
 - Unique document title and meta description per page.
 - Canonical URL once the production domain is configured.
 - Internal links from the home catalog and search results.
@@ -140,9 +152,13 @@ without loading the whole list mentally.
 
 **Exit criteria**
 
-- [ ] The build produces exactly one page per catalog item, and the count matches the catalog.
+- [ ] The build produces exactly one page per paid tool and per alternative, and the count matches
+      the catalog.
 - [ ] `out/t/<slug>.html` exists for every published slug.
-- [ ] Every detail page renders all replacements and prices, licence, platforms, and outbound links.
+- [ ] Every paid tool page lists its alternatives in ranking order and shows score, licence,
+      platforms, self-hosting, repository activity, last verified date, and outbound links.
+- [ ] Every alternative page renders all replacements and prices, licence, platforms, and outbound
+      links.
 - [ ] Every detail page has a unique `<title>` and meta description.
 - [ ] An unknown slug returns HTTP 404 and renders `404.html`.
 - [ ] Detail pages add no client components of their own; only the shell's theme toggle and the
@@ -155,7 +171,7 @@ without loading the whole list mentally.
 
 ## M4 — Daily metadata refresh
 
-**Status:** Planned.
+**Status:** Done.
 
 **Outcome:** Repository activity and licence metadata stay current without a server or a paid API.
 
@@ -172,32 +188,36 @@ without loading the whole list mentally.
 
 **Exit criteria**
 
-- [ ] `data/stats.json` has a schema, is validated, and records `fetchedAt` plus per-slug metadata.
-- [ ] `npm run refresh -- --offline` produces a valid stats file from committed fixtures.
-- [ ] Tests mock `fetch`; no test calls the network.
-- [ ] The workflow runs daily and on `workflow_dispatch`, and uses no secret beyond `GITHUB_TOKEN`.
-- [ ] The workflow commits only when `data/stats.json` changes.
-- [ ] A failed refresh leaves the previous stats file intact and does not fail the site build.
-- [ ] A 403/429 rate-limit response, a 404, and an archived repository are each handled and tested.
-- [ ] The production build reads only local files; it makes no network request.
-- [ ] README and `docs/ARCHITECTURE.md` describe the final pipeline accurately.
-- [ ] `npm run verify` passes.
+- [x] `data/stats.json` has a schema, is validated, and records `fetchedAt` plus per-slug metadata.
+- [x] `npm run refresh -- --offline` produces a valid stats file from committed fixtures.
+- [x] Tests mock `fetch`; no test calls the network.
+- [x] The workflow runs daily and on `workflow_dispatch`, and uses no secret beyond `GITHUB_TOKEN`.
+- [x] The workflow commits only when `data/stats.json` changes.
+- [x] A failed refresh leaves the previous stats file intact and does not fail the site build.
+- [x] A 403/429 rate-limit response, a 404, and an archived repository are each handled and tested.
+- [x] The production build reads only local files; it makes no network request.
+- [x] README and `docs/ARCHITECTURE.md` describe the final pipeline accurately.
+- [x] `npm run verify` passes.
 
 **Depends on:** M1.
 
 ## M5 — Ranking
 
-**Status:** Planned.
+**Status:** In progress.
 
 **Outcome:** The default order of the catalog and search results is useful, explainable, and stable.
 
 **Scope**
 
 - A pure ranking function with documented inputs and weights.
-- Signals: editorial `featured`, licence openness, repository maintenance recency from
-  `data/stats.json`, and platform breadth. Stars are not a signal.
+- Five weighted factors: licence openness and self-hostability (25), project activity from
+  `data/stats.json` (25), community traction from GitHub stars (20), curated feature-tag coverage
+  against the paid tool (20), and cost or free-tier completeness (10).
+- Weights live in `src/lib/ranking.config.ts`; no other file hard-codes a weight.
 - Deterministic output with an alphabetical tie-break.
-- Missing stats fall back to curated signals; ranking never fails a build.
+- Missing stats or tags are excluded, the remaining weights renormalise so the total still spans
+  0-100, and the breakdown names the unavailable factors; ranking never fails a build.
+- The build merges `data/alternatives.json` with `data/stats.json` when present; no runtime fetch.
 
 **Exit criteria**
 

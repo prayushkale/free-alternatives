@@ -166,6 +166,39 @@
   color: var(--color-text-muted);
 }
 
+.categoryGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  column-gap: var(--space-6);
+  list-style: none;
+}
+
+.categoryLink {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-4);
+  min-height: 2.75rem;
+  padding-block: var(--space-4);
+  border-bottom: var(--border-hairline);
+  text-decoration: none;
+}
+
+.categoryLink:hover {
+  text-decoration: underline;
+}
+
+.categoryName {
+  font-family: var(--font-display);
+  font-size: var(--text-md);
+}
+
+.categoryCount {
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+}
+
 .catalog {
   margin-top: var(--space-2);
   border-bottom: var(--border-hairline);

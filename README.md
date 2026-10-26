@@ -25,11 +25,15 @@ technical guardrails.
 ## Status
 
 Milestone 0 (scaffolding) is complete: the Next.js static-export shell, design tokens, catalog
-schema, 20 seed entries, and documentation exist. The home page has a client-side search over the
+schema, 60+ paid tools, and documentation exist. The home page has a client-side search over the
 catalog that tolerates typos, resolves documented brand aliases such as `PS` and `Premiere`, and
 offers nearest matches plus category links when nothing matches. The search index is built from the
-catalog at build time; no search service is contacted at runtime. The site deploys to Cloudflare
-Pages. Filters, full detail pages, ranking, and the daily refresh remain planned in `PLAN.md`.
+catalog at build time; no search service is contacted at runtime. Repository metadata is refreshed
+daily into `data/stats.json` on GitHub Actions. The site deploys to Cloudflare Pages. Every paid tool
+has a static detail page that ranks its free alternatives, and every alternative has its own detail
+page; both use the explainable ranking engine. Every populated category has a static browse page at
+`/c/<category>` that lists its paid tools alphabetically with alternative counts and links to the
+sibling categories. Filters remain planned in `PLAN.md`.
 
 ## Local setup
 
@@ -65,7 +69,10 @@ npm install --include=dev
 | `npm test`              | Run the Vitest suite                               |
 | `npm run test:watch`    | Run Vitest in watch mode                           |
 | `npm run test:e2e`      | Build the site, serve it, run Playwright headless  |
-| `npm run data:validate` | Validate `data/alternatives.json` only             |
+| `npm run data:validate` | Validate the catalog and generated stats           |
+| `npm run data:check`    | Print the catalog quality report (offline)         |
+| `npm run data:links`    | Check catalog links, then print the report         |
+| `npm run refresh`       | Refresh repository metadata into `data/stats.json` |
 | `npm run format`        | Format the repository with Prettier                |
 | `npm run format:check`  | Check formatting without writing                   |
 | `npm run verify`        | Run typecheck, lint, tests, and a production build |
@@ -81,30 +88,50 @@ Unit tests live in `tests/` and run with Vitest:
 npm test
 ```
 
-Browser smoke tests live in `e2e/` and run with Playwright over the built static site:
+Browser tests live in `e2e/` and run with Playwright over the built static site:
 
 ```bash
 npx playwright install --with-deps chromium   # once per machine and in CI
 npm run test:e2e
 ```
 
-`npm run test:e2e` builds the site, serves `out/` on port 4173, and runs the smoke spec in headless
-Chromium. No display server is needed. Set `CI=1` locally to use the CI configuration (one worker,
-retries, GitHub reporter).
+`npm run test:e2e` builds the site, serves `out/` on port 4173, and runs the suite in headless
+Chromium: shell and search behaviour, a theme and contrast sweep of `/`, `/t/<slug>`, and
+`/c/<category>` in light and dark, and one screenshot baseline per route and theme. No display
+server is needed. Set `CI=1` locally to use the CI configuration (one worker, retries, GitHub
+reporter).
+
+Screenshot baselines live in `e2e/*-snapshots/`. The snapshot path omits the platform token so macOS
+and Linux compare against the same files, and `maxDiffPixelRatio` in `playwright.config.ts` absorbs
+font rasterisation drift. Update them deliberately, never to make a failing run green:
+
+```bash
+npm run build
+npx playwright test --update-snapshots
+```
+
+A theme change rewrites every baseline; a layout change should only move the routes it touches.
+Review the images in the pull request.
 
 ## Continuous integration
 
 `.github/workflows/ci.yml` runs on every pull request and on pushes to the long-lived branches
 (`main` and `dev`):
 
-- `verify` installs from the lockfile, then runs lint, typecheck, catalog validation, unit tests,
-  and the static build.
+- `verify` installs from the lockfile, then runs lint, typecheck, catalog validation, the catalog
+  quality report, unit tests, and the static build.
 - `e2e` installs Chromium and runs the headless Playwright smoke test over the built site.
 
-Both jobs are required checks on `dev` and `main`, so a lint error, type error, failing test, or
-broken build blocks the merge into either branch. `node_modules` and Playwright browsers are cached
-between runs; an exact dependency hit skips the cold install. See `docs/CI.md` for the caching
-details and the branch protection setup.
+Both jobs are required checks on `dev` and `main`, so a lint error, type error, failing test, broken
+build, invalid catalog entry, duplicate slug, or missing provenance blocks the merge into either
+branch. Stale entries and thin coverage are reported as warnings.
+
+The outbound link sweep is not a pull request gate. `.github/workflows/links.yml` runs
+`npm run data:links` daily at 07:00 UTC and on `workflow_dispatch`, and fails when more than five
+outbound URLs are dead. It appends the report to the workflow step summary and uploads it as an
+artifact. External hosts are too flaky to block unrelated merges. `node_modules` and Playwright
+browsers are cached between runs; an exact dependency hit skips the cold install. See `docs/CI.md`
+for the caching details and the branch protection setup.
 
 ## Editing the catalog
 
@@ -160,32 +187,67 @@ Rules:
 - `selfHostable`, `pricingModel`, and `language` describe the free tool itself.
 - `sourceUrl` and `verifiedAt` are required provenance on every alternative.
 - `category` and `platforms` come from the closed lists in `src/lib/schema.ts`.
-- Set `updatedAt` to the date of the edit, then run `npm run data:validate`.
+- Set `updatedAt` to the date of the edit, then run `npm run data:validate` and
+  `npm run data:check`.
 
 Full editing rules, including how to add a category, are in `AGENTS.md`.
 
+## Catalog checks
+
+`npm run data:check` prints a report covering schema violations, duplicate slugs and names, missing
+provenance, entries not verified in 180 days, and paid tools with fewer than two alternatives.
+Schema, duplicate, and provenance failures exit non-zero; staleness and coverage are warnings. Every
+finding names the entry and field. Staleness is shown as a count plus the ten oldest entries, each
+naming its `verifiedAt` field. The merge gate runs this command in the `verify` job.
+
+`npm run data:links` runs the same checks plus an outbound link check: `HEAD` with an 8-second
+timeout, redirects followed, and a ranged `GET` fallback when a host rejects `HEAD`. Only a 404, a
+410, a DNS failure, or a connect failure counts as dead. Timeouts, 5xx responses, 405, 401, 403,
+429, and other unexpected statuses are recorded as skipped with a reason and excluded from the
+threshold. The command fails when more than five URLs are dead; change the limit with `--max-dead`.
+Add a reviewed exception to `DEFAULT_ALLOWED_HOSTS` in `src/lib/link-check.ts` with a reason and a
+review date, or pass `--allow-host host=reason` for a one-off run.
+
+Both commands accept `--report reports/catalog-report.md`. The report directory is generated output
+and is not committed. The daily `links` workflow runs the link check, appends the Markdown report to
+the workflow step summary, and uploads it as an artifact.
+
 ## How the daily data refresh works
 
-The catalog's editorial fields (name, tagline, price, licence) are human-edited. Machine-checkable
-repository metadata is refreshed on a schedule.
+The catalog's editorial fields (name, description, price, licence label) are human-edited.
+Machine-checkable repository metadata is refreshed on a schedule by
+`.github/workflows/refresh.yml`.
 
-1. A daily GitHub Actions cron job runs `npm run refresh` (milestone M4).
-2. The script reads `data/alternatives.json`, then fetches public metadata for entries with a `repo`
-   URL: stars, last push, archived status, and detected licence. It uses the workflow's
-   `GITHUB_TOKEN`, so there is no paid API and no custom secret.
-3. It writes the result to `data/stats.json`, a generated file that is committed to the repository.
-   The file records `fetchedAt` and the per-slug metadata.
-4. The workflow commits only when the generated file changes. That commit triggers a new static
-   deploy.
-5. During the build, pages merge the curated catalog with the generated stats. The build and the
-   deployed site never fetch metadata from the network.
+1. The workflow runs every day at 06:00 UTC and can also be started manually from the Actions tab
+   (`workflow_dispatch`).
+2. `npm run refresh` reads `data/alternatives.json` and requests every `repo` URL hosted on
+   `github.com` from the GitHub REST API: stars, last push, archived state, detected licence, and
+   the latest release tag and publish date. Repositories on another host are recorded as skipped.
+   The workflow's `GITHUB_TOKEN` is the only credential, so there is no paid API and no custom
+   secret.
+3. The full stats object is validated with Zod and written to `data/stats.json`, a generated file
+   that is committed to the repository. Requests are retried with backoff when GitHub returns a
+   rate limit or a server error.
+4. The workflow validates the generated file, then commits only when `data/stats.json` changed. A
+   run that finds identical metadata leaves the file untouched, so there is no daily no-op commit.
+5. The build and the deployed site read the committed JSON files only; they never fetch metadata
+   from the network. Merging the stats into pages arrives with ranking in M5. GitHub does not start
+   `push`-triggered workflows for a commit pushed with the workflow's `GITHUB_TOKEN`, so refreshed
+   stats reach the deployed site on the next push to `main`.
 
-If the refresh fails or hits a rate limit, the last committed `data/stats.json` remains in place and
-the site still builds. A failed refresh never blocks a build. The script must never overwrite
-editorial fields.
+The refresh only reads `data/alternatives.json`; it never writes an editorial description, price,
+or licence label. If a rate limit, authentication failure, malformed payload, or a run in which every
+repository request fails stops a run, the job fails loudly and no file is written: the last committed
+`data/stats.json` stays in place, and the site still builds.
 
-Until M4 lands, the catalog is edited manually and `data/stats.json` does not exist; pages fall back
-to the curated data only.
+Replay the pipeline locally without network access:
+
+```bash
+npm run refresh -- --offline
+```
+
+Offline mode uses the committed fixtures in `fixtures/refresh/github.json` and marks GitHub
+repositories without a fixture as skipped. A live run needs `GITHUB_TOKEN` in the environment.
 
 ## Deployment
 
@@ -289,16 +351,24 @@ playwright.config.ts       Headless Playwright config; serves out/ on port 4173
 wrangler.toml              Cloudflare Pages project name and output directory
 .github/
   workflows/ci.yml         Pull request gate: verify and e2e jobs
+  workflows/links.yml      Daily outbound link sweep, report to step summary
   workflows/deploy.yml     Verify, then deploy to Cloudflare Pages
+  workflows/refresh.yml    Daily metadata refresh and stats commit
 data/
   alternatives.json        Curated catalog, the only hand-edited data file
+  stats.json               Generated repository metadata, committed by the refresh
 docs/
   ARCHITECTURE.md          Runtime model, data flow, free-tier decisions
   CI.md                    Workflow jobs, caching, and required checks
+fixtures/
+  refresh/github.json      Offline responses for `npm run refresh -- --offline`
+scripts/
+  check-catalog.ts         Catalog quality report and outbound link check
+  refresh.ts               Refresh CLI; reads the catalog and writes stats
 src/
   app/                     App Router routes, root layout, global CSS
   components/              Header, footer, and search combobox components
-  lib/                     Zod schema, catalog loader, route and search helpers
+  lib/                     Schema, catalog checks, route and search helpers
   styles/                  tokens.css and base.css
 tests/                     Vitest suites and guardrails
 e2e/                       Playwright browser smoke tests
