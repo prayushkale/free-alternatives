@@ -199,9 +199,10 @@ No search query leaves the browser. There is no analytics event, no server reque
 `src/app/t/[slug]/page.tsx` generates one route per paid tool and one per alternative via
 `generateStaticParams`, which reads the parsed catalog through `src/lib/routes.ts`. Both slugs are
 permanent URL contracts documented in `AGENTS.md`; unknown slugs are not generated
-(`dynamicParams = false`) and fall through to the static 404 page. The paid tool page adds one
-page-level client component, `AlternativeComparison`, for the comparison picker and table; the page
-and every card are still prerendered HTML and remain readable without JavaScript.
+(`dynamicParams = false`) and fall through to the static 404 page. The paid tool page adds two
+page-level client components: `AlternativeComparison` for the comparison picker and table, and
+`AlternativeBrowser` for sorting, filtering, and the per-card score breakdown. The page and every
+card are still prerendered HTML and remain readable without JavaScript.
 
 - **Paid tool page.** Shows the product summary, vendor, and public list price, then every
   alternative that replaces it. Alternatives are ordered by `src/lib/ranking.ts` through
@@ -234,6 +235,28 @@ and the table.
 - `src/components/AlternativeComparison.tsx` is the page-level client component. The cards are
   passed through as prerendered children, so the static page and the alternative list do not depend
   on JavaScript.
+
+### Sorting and filtering
+
+Each ranked alternative card carries an expandable "Why this rank" panel built from the ranking
+breakdown: the five factor scores in points, their effective weights after renormalisation, and the
+reason for each. It uses a native `<details>` element, so it expands without JavaScript.
+
+Above the list, `src/components/AlternativeBrowser.tsx` renders the sort and filter controls. The
+state is the URL, written with `history.replaceState` and read through the shared
+`src/components/useLocationSearch.ts` store, so a reload or a shared link restores the same view.
+
+- `src/lib/browse.ts` is pure and imports no catalog or browser API. It owns the sort keys, the
+  filter state, query parsing and serialisation, and the AND filter rule.
+- Filters are `?platform=`, `?license=`, `?self-hosted=`, and `?pricing=`. Platforms and pricing
+  accept comma-separated values, which are ORed inside the group; groups combine with AND. Licence
+  filters use the ranking licence groups.
+- The sort is `?sort=overall|activity|popularity|license`; `overall` is the default and is omitted
+  from the URL. Activity and popularity sort on their ranking factor ratios and fall back to the
+  overall score when repository metadata is missing. The licence sort groups by licence type and
+  then licence name, so equivalent licences sit together.
+- A combination with no matches renders a reset action that clears every filter while keeping the
+  chosen sort.
 
 ## Category browse pages
 

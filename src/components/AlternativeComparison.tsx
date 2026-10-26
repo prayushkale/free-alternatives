@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo, useState, useSyncExternalStore } from 'react';
+import { useMemo, useState } from 'react';
 import type { ReactNode } from 'react';
 import {
   buildCompareRows,
@@ -12,6 +12,7 @@ import {
   toggleCompare,
   type CompareTool,
 } from '@/lib/compare';
+import { replaceLocation, useLocationSearch } from './useLocationSearch';
 import styles from './AlternativeComparison.module.css';
 
 type AlternativeComparisonProps = {
@@ -19,41 +20,9 @@ type AlternativeComparisonProps = {
   children: ReactNode;
 };
 
-const locationListeners = new Set<() => void>();
-
-function subscribeToLocation(onChange: () => void): () => void {
-  locationListeners.add(onChange);
-  window.addEventListener('popstate', onChange);
-
-  return () => {
-    locationListeners.delete(onChange);
-    window.removeEventListener('popstate', onChange);
-  };
-}
-
-function readLocationSearch(): string {
-  return window.location.search;
-}
-
-function readServerLocationSearch(): string {
-  return '';
-}
-
-function replaceCompareUrl(selected: readonly string[]): void {
-  window.history.replaceState(null, '', compareUrl(window.location.href, selected));
-
-  for (const listener of locationListeners) {
-    listener();
-  }
-}
-
 export default function AlternativeComparison({ tools, children }: AlternativeComparisonProps) {
   const [rejections, setRejections] = useState(0);
-  const search = useSyncExternalStore(
-    subscribeToLocation,
-    readLocationSearch,
-    readServerLocationSearch,
-  );
+  const search = useLocationSearch();
 
   const order = useMemo(() => tools.map((tool) => tool.slug), [tools]);
   const bySlug = useMemo(() => new Map(tools.map((tool) => [tool.slug, tool])), [tools]);
@@ -71,12 +40,12 @@ export default function AlternativeComparison({ tools, children }: AlternativeCo
     }
 
     setRejections(0);
-    replaceCompareUrl(next.selected);
+    replaceLocation(compareUrl(window.location.href, next.selected));
   }
 
   function clearSelection() {
     setRejections(0);
-    replaceCompareUrl([]);
+    replaceLocation(compareUrl(window.location.href, []));
   }
 
   const selectedTools = selected.flatMap((slug) => {

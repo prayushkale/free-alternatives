@@ -125,7 +125,7 @@ function compareByScoreThenName(left: RankingResult, right: RankingResult): numb
 }
 
 function scoreOpenness(input: RankingInput, config: RankingConfig): FactorScore {
-  const group = classifyLicense(input.license, config);
+  const group = licenseGroupFor(input.license, config);
 
   if (group === 'unknown') {
     return {
@@ -237,7 +237,10 @@ function scoreCost(input: RankingInput, config: RankingConfig): FactorScore {
   };
 }
 
-function classifyLicense(license: string, config: RankingConfig): LicenseGroup {
+export function licenseGroupFor(
+  license: string,
+  config: RankingConfig = RANKING_CONFIG,
+): LicenseGroup {
   const normalized = normalizeLicense(license);
 
   for (const group of ['open', 'source-available', 'free-tier', 'proprietary'] as const) {

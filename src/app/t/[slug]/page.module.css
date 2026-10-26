@@ -55,15 +55,13 @@
   border-bottom: var(--border-hairline);
 }
 
-.meta dt,
-.cardMeta dt {
+.meta dt {
   color: var(--color-text-muted);
   font-family: var(--font-mono);
   font-size: var(--text-2xs);
 }
 
-.meta dd,
-.cardMeta dd {
+.meta dd {
   margin-top: var(--space-1);
   overflow-wrap: anywhere;
   font-size: var(--text-sm);
@@ -95,72 +93,9 @@
   text-align: right;
 }
 
-.cards,
 .links,
 .replaces {
   list-style: none;
-}
-
-.card {
-  display: grid;
-  gap: var(--space-3);
-  padding-block: var(--space-6);
-  border-bottom: var(--border-hairline);
-}
-
-.cardHead {
-  display: grid;
-  grid-template-columns: 2.5rem minmax(0, 1fr) auto;
-  align-items: baseline;
-  gap: var(--space-3);
-}
-
-.rank {
-  color: var(--color-text-muted);
-  font-family: var(--font-mono);
-  font-size: var(--text-2xs);
-  font-variant-numeric: tabular-nums;
-}
-
-.cardName {
-  min-width: 0;
-  font-size: var(--text-lg);
-}
-
-.cardName a {
-  text-decoration: none;
-}
-
-.cardName a:hover {
-  text-decoration: underline;
-}
-
-.score {
-  justify-self: end;
-  color: var(--color-text);
-  font-family: var(--font-mono);
-  font-size: var(--text-sm);
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-}
-
-.scoreMax {
-  color: var(--color-text-muted);
-  font-size: var(--text-2xs);
-}
-
-.cardDescription {
-  max-width: var(--measure);
-  color: var(--color-text-muted);
-  font-size: var(--text-sm);
-}
-
-.cardMeta {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr));
-  gap: var(--space-3) var(--space-6);
-  padding-top: var(--space-4);
-  border-top: var(--border-hairline);
 }
 
 .links {
@@ -169,7 +104,6 @@
   gap: 0 var(--space-5);
 }
 
-.cardMeta + .links,
 .meta + .links {
   margin-top: var(--space-2);
 }
@@ -229,14 +163,5 @@
 
   .summary {
     font-size: var(--text-base);
-  }
-
-  .cardHead {
-    grid-template-columns: 2rem minmax(0, 1fr);
-  }
-
-  .score {
-    grid-column: 2;
-    justify-self: start;
   }
 }
