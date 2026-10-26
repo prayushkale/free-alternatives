@@ -61,6 +61,7 @@ npm install --include=dev
 | `npm run lint`          | Lint with ESLint and `eslint-config-next`          |
 | `npm test`              | Run the Vitest suite                               |
 | `npm run test:watch`    | Run Vitest in watch mode                           |
+| `npm run test:e2e`      | Build the site, serve it, run Playwright headless  |
 | `npm run data:validate` | Validate `data/alternatives.json` only             |
 | `npm run format`        | Format the repository with Prettier                |
 | `npm run format:check`  | Check formatting without writing                   |
@@ -68,6 +69,25 @@ npm install --include=dev
 
 Run `npm run verify` before opening a review. It is the same sequence the project treats as the
 definition of done.
+
+## Testing
+
+Unit tests live in `tests/` and run with Vitest:
+
+```bash
+npm test
+```
+
+Browser smoke tests live in `e2e/` and run with Playwright over the built static site:
+
+```bash
+npx playwright install --with-deps chromium   # once per machine and in CI
+npm run test:e2e
+```
+
+`npm run test:e2e` builds the site, serves `out/` on port 4173, and runs the smoke spec in headless
+Chromium. No display server is needed. Set `CI=1` locally to use the CI configuration (one worker,
+retries, GitHub reporter).
 
 ## Editing the catalog
 
@@ -134,6 +154,7 @@ no runtime dependency.
 ## Project layout
 
 ```text
+playwright.config.ts       Headless Playwright config; serves out/ on port 4173
 data/
   alternatives.json        Curated catalog, the only hand-edited data file
 docs/
@@ -144,6 +165,7 @@ src/
   lib/                     Zod schema, catalog loader, route helpers
   styles/                  tokens.css and base.css
 tests/                     Vitest suites and guardrails
+e2e/                       Playwright browser smoke tests
 AGENTS.md                  Working rules for human and AI contributors
 DESIGN.md                  Palette, typography, spacing, component states
 PLAN.md                    Milestones and testable exit criteria
