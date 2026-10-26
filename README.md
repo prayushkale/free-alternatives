@@ -160,17 +160,102 @@ to the curated data only.
 
 ## Deployment
 
-The build produces a static `out/` directory that can be served by any free static host. The target
-for milestone M6 is Cloudflare Pages' free tier, with a production deploy from `main` and preview
-deploys for pull requests. `next.config.ts` keeps `output: 'export'`; there is no server runtime and
-no runtime dependency.
+The build produces a static `out/` directory that can be served by any free static host. Production
+runs on Cloudflare Pages' free tier at
+[freealternatives.prayush.dev](https://freealternatives.prayush.dev). `next.config.ts` keeps
+`output: 'export'`; there is no server runtime and no runtime dependency.
+
+| Setting           | Value                                  |
+| ----------------- | -------------------------------------- |
+| Pages project     | `free-alternatives`                    |
+| Production URL    | `https://freealternatives.prayush.dev` |
+| Build command     | `npm run verify`                       |
+| Output directory  | `out`                                  |
+| Production branch | `main`                                 |
+
+### How deploys run
+
+`.github/workflows/deploy.yml` runs on every pull request and on every push to `main`:
+
+1. Installs from the lockfile with `npm ci --include=dev`.
+2. Runs `npm run verify`. A failing gate stops the workflow before anything is uploaded.
+3. Uploads `out/` with `wrangler pages deploy`.
+   - A push to `main` deploys to production.
+   - A pull request deploys a preview on its branch alias and comments the URL on the pull request.
+     Preview deploys are skipped for pull requests from forks, which do not receive repository
+     secrets.
+
+The gate and the upload run in the same job, so a lint error, type error, failing test, or broken
+build can never reach production.
+
+### Required secrets
+
+Set these under **Settings → Secrets and variables → Actions**. Never commit them to the repository.
+
+| Secret                  | Where to get it                                                                                                  |
+| ----------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| `CLOUDFLARE_API_TOKEN`  | Cloudflare dashboard → **My Profile → API Tokens → Create Token**, using the **Cloudflare Pages: Edit** template |
+| `CLOUDFLARE_ACCOUNT_ID` | Cloudflare dashboard → **Workers & Pages**, in the account sidebar                                               |
+
+The token only needs Pages edit rights for this account. Rotate it if it leaks; nothing else in the
+build reads it.
+
+### One-time project setup
+
+The project, its domain, and the DNS record were created once per account. To reproduce them:
+
+```bash
+cf pages create --name free-alternatives --production-branch main \
+  --build-config-build-command "npm run verify" \
+  --build-config-destination-dir out
+cf pages domains create free-alternatives --name freealternatives.prayush.dev
+```
+
+The build command is recorded on the project for reference. Deploys run from GitHub Actions, which
+uploads the already-built `out/` directory; Cloudflare does not rebuild it. `wrangler.toml` records
+the project name and output directory so a local `wrangler pages deploy` needs no extra flags.
+
+### DNS and TLS
+
+`prayush.dev` is a Cloudflare zone on the same account, so attaching the custom domain creates a
+proxied `CNAME` from `freealternatives` to `free-alternatives.pages.dev` automatically. Cloudflare
+issues and renews the certificate, and HTTPS is served at the edge.
+
+If the domain is ever moved to another DNS provider, add the record manually:
+
+| Type  | Name               | Target                        | Proxy            |
+| ----- | ------------------ | ----------------------------- | ---------------- |
+| CNAME | `freealternatives` | `free-alternatives.pages.dev` | Proxied (orange) |
+
+Do not point DNS at Pages without first adding the domain to the project; that produces a 522. Wait
+for the domain to show **Active** on the project's **Custom domains** page before testing HTTPS.
+
+### Free-tier budget
+
+Cloudflare Pages Free plan, checked 2026-10-26:
+
+- 500 builds per month, one build at a time, 20-minute timeout.
+- 20,000 files per deployment, 25 MiB per file.
+- 100 custom domains per project and unlimited preview deployments.
+
+This site deploys a few dozen files and only deploys on merges and pull-request updates, so it stays
+well inside every limit. Static asset hosting on Pages has no metered request or bandwidth line in
+the Free plan; the project uses no Pages Functions or other paid add-on.
+
+### Rollback
+
+Cloudflare keeps every deployment. Open **Workers & Pages → free-alternatives → Deployments**,
+select the last known-good one, and choose **Rollback**. Alternatively, revert the offending commit
+on `main`; the resulting push deploys the reverted tree through the normal workflow.
 
 ## Project layout
 
 ```text
 playwright.config.ts       Headless Playwright config; serves out/ on port 4173
+wrangler.toml              Cloudflare Pages project name and output directory
 .github/
   workflows/ci.yml         Pull request gate: verify and e2e jobs
+  workflows/deploy.yml     Verify, then deploy to Cloudflare Pages
 data/
   alternatives.json        Curated catalog, the only hand-edited data file
 docs/
