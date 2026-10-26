@@ -9,22 +9,35 @@ import '@fontsource/ibm-plex-mono/500.css';
 import SiteFooter from '@/components/SiteFooter';
 import SiteHeader from '@/components/SiteHeader';
 import ThemeScript from '@/components/ThemeScript';
+import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from '@/lib/site';
 import './globals.css';
 
-const description =
-  'A cross-referenced index of free and open-source software that replaces paid tools. No trials, no seats, no card.';
-
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: 'Free Alternatives',
-    template: '%s — Free Alternatives',
+    default: SITE_NAME,
+    template: `%s — ${SITE_NAME}`,
   },
-  description,
-  applicationName: 'Free Alternatives',
+  description: SITE_DESCRIPTION,
+  applicationName: SITE_NAME,
+  alternates: {
+    canonical: '/',
+  },
   openGraph: {
     type: 'website',
-    title: 'Free Alternatives',
-    description,
+    siteName: SITE_NAME,
+    title: SITE_NAME,
+    description: SITE_DESCRIPTION,
+    url: '/',
+  },
+  twitter: {
+    card: 'summary',
+    title: SITE_NAME,
+    description: SITE_DESCRIPTION,
+  },
+  robots: {
+    index: true,
+    follow: true,
   },
 };
 

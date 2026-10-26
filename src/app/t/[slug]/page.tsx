@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import JsonLd from '@/components/JsonLd';
 import type { CatalogEntry } from '@/lib/catalog';
 import { categoryLabel } from '@/lib/categories';
 import {
@@ -12,6 +13,8 @@ import {
 } from '@/lib/detail';
 import { findAlternative, findPaidTool, toolStaticParams } from '@/lib/routes';
 import type { PaidTool } from '@/lib/schema';
+import { alternativeSeo, metadataFor, paidToolSeo } from '@/lib/seo';
+import { itemListSchema, softwareApplicationSchema } from '@/lib/structured-data';
 import styles from './page.module.css';
 
 export const dynamicParams = false;
@@ -29,22 +32,16 @@ export async function generateMetadata({ params }: ToolPageProps): Promise<Metad
   const paidTool = findPaidTool(slug);
 
   if (paidTool) {
-    return {
-      title: `${paidTool.name} alternatives`,
-      description: `Free and open-source alternatives to ${paidTool.name}, ranked by licence openness, project activity, traction, coverage, and cost.`,
-    };
+    return metadataFor(paidToolSeo(paidTool));
   }
 
   const alternative = findAlternative(slug);
 
   if (!alternative) {
-    return { title: 'Tool not found' };
+    return { title: 'Tool not found', robots: { index: false, follow: false } };
   }
 
-  return {
-    title: alternative.name,
-    description: alternative.description,
-  };
+  return metadataFor(alternativeSeo(alternative));
 }
 
 export default async function ToolPage({ params }: ToolPageProps) {
@@ -116,6 +113,12 @@ function PaidToolDetail({
 }) {
   return (
     <article className={styles.page}>
+      <JsonLd
+        data={itemListSchema(
+          `${paidTool.name} alternatives`,
+          alternatives.map((item) => ({ name: item.entry.name, path: `/t/${item.entry.slug}` })),
+        )}
+      />
       <div className="shell">
         <BackLink />
 
@@ -235,6 +238,7 @@ function AlternativeDetail({ alternative }: { alternative: CatalogEntry }) {
 
   return (
     <article className={styles.page}>
+      <JsonLd data={softwareApplicationSchema(alternative)} />
       <div className="shell">
         <BackLink />
 

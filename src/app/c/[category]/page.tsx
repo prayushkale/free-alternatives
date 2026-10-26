@@ -1,12 +1,15 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import JsonLd from '@/components/JsonLd';
 import {
   categoryStaticParams,
   findCategory,
   siblingCategories,
   type CategoryListing,
 } from '@/lib/categories';
+import { categorySeo, metadataFor } from '@/lib/seo';
+import { itemListSchema } from '@/lib/structured-data';
 import styles from './page.module.css';
 
 export const dynamicParams = false;
@@ -24,13 +27,10 @@ export async function generateMetadata({ params }: CategoryPageProps): Promise<M
   const listing = findCategory(category);
 
   if (!listing) {
-    return { title: 'Category not found' };
+    return { title: 'Category not found', robots: { index: false, follow: false } };
   }
 
-  return {
-    title: `${listing.label} alternatives`,
-    description: `Free and open-source alternatives to ${listing.toolCount} paid ${listing.label.toLowerCase()} tools in the Free Alternatives index.`,
-  };
+  return metadataFor(categorySeo(listing));
 }
 
 export default async function CategoryPage({ params }: CategoryPageProps) {
@@ -49,6 +49,12 @@ function CategoryDetail({ listing }: { listing: CategoryListing }) {
 
   return (
     <article className={styles.page}>
+      <JsonLd
+        data={itemListSchema(
+          `${listing.label} paid tools`,
+          listing.tools.map((item) => ({ name: item.tool.name, path: `/t/${item.tool.slug}` })),
+        )}
+      />
       <div className="shell">
         <Link className={styles.back} href="/#catalog">
           Back to the index
