@@ -105,6 +105,7 @@ Cloudflare Pages with Wrangler.
 | Event                       | Result                                                         |
 | --------------------------- | -------------------------------------------------------------- |
 | Push to `main`              | Production deploy at `https://freealternatives.prayush.dev`    |
+| Manual dispatch on `main`   | Production deploy; the refresh workflow uses this path         |
 | Pull request from this repo | Preview alias on the branch plus a comment on the pull request |
 | Pull request from a fork    | No deploy; fork runs do not receive repository secrets         |
 
@@ -115,14 +116,16 @@ uploading if `npm run verify` fails.
 ## Refresh workflow
 
 `.github/workflows/refresh.yml` keeps `data/stats.json` current. It runs daily at 06:00 UTC and on
-`workflow_dispatch`, has `contents: write`, and uses only the repository-scoped `GITHUB_TOKEN`.
+`workflow_dispatch`, has `contents: write` and `actions: write`, and uses only the repository-scoped
+`GITHUB_TOKEN`.
 
-| Step     | What it does                                                                      |
-| -------- | --------------------------------------------------------------------------------- |
-| Install  | `npm ci --include=dev`                                                            |
-| Refresh  | `npm run refresh` fetches GitHub metadata, with backoff for rate limits           |
-| Validate | `npm run data:validate` checks the catalog and the generated stats file           |
-| Commit   | Stages only `data/stats.json`, commits when it changed, and pushes; no-op exits 0 |
+| Step     | What it does                                                                        |
+| -------- | ----------------------------------------------------------------------------------- |
+| Install  | `npm ci --include=dev`                                                              |
+| Refresh  | `npm run refresh` fetches GitHub metadata, with backoff for rate limits             |
+| Validate | `npm run data:validate` checks the catalog and the generated stats file             |
+| Commit   | Stages only `data/stats.json`, commits when it changed, and pushes; no-op exits 0   |
+| Deploy   | Dispatches `deploy.yml` on `main` when the file changed; a no-op dispatches nothing |
 
 A validation failure stops the workflow before the commit step, so invalid output never reaches the
 branch. A failed refresh writes nothing and leaves the previous stats file intact: that covers a
@@ -131,9 +134,13 @@ in which every repository request fails. The workflow fails loudly instead of co
 stats file.
 
 The commit is pushed with `GITHUB_TOKEN`, and GitHub does not start `push`-triggered workflows for
-such commits, so neither `ci.yml` nor `deploy.yml` runs for it. The refreshed data reaches the
-deployed site on the next push to `main`. The job does not run `npm run verify`: pull requests and
-the deploy workflow own the full gate, and the refresh only writes one validated data file.
+such commits, so neither `ci.yml` nor `deploy.yml` runs for the push itself. When the commit step
+reports that it changed the file on `main`, the workflow therefore runs `gh workflow run deploy.yml
+--ref main`, which needs `actions: write` in addition to `contents: write`. `workflow_dispatch` is
+exempt from the token recursion rule, so the deploy starts against the new `main` head and publishes
+the refreshed stats. A no-op run, or a manual refresh on a branch other than `main`, dispatches
+nothing. The job does not run `npm run verify`: pull requests and the deploy workflow own the full
+gate, and the refresh only writes one validated data file.
 
 ## Cost and secrets
 
@@ -141,8 +148,8 @@ the deploy workflow own the full gate, and the refresh only writes one validated
 - `ci.yml` uses no secret; it only reads the repository and sets `permissions: contents: read`.
 - `deploy.yml` reads `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` from repository secrets.
   Neither value is committed; both are documented in `README.md`.
-- `refresh.yml` uses only the built-in `GITHUB_TOKEN` and needs `contents: write` to push the
-  refreshed `data/stats.json`. No custom secret is created.
+- `refresh.yml` uses only the built-in `GITHUB_TOKEN`: `contents: write` to push the refreshed
+  `data/stats.json` and `actions: write` to dispatch `deploy.yml`. No custom secret is created.
 - `NEXT_TELEMETRY_DISABLED=1` keeps the build quiet and free of telemetry.
 - Concurrent runs for the same pull request are cancelled, so a superseded push does not hold a
   runner.

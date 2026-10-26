@@ -1,11 +1,11 @@
 import {
   RANKING_CONFIG,
   RANKING_FACTORS,
-  type LicenseGroup,
   type RankingConfig,
   type RankingFactor,
 } from './ranking.config';
-import type { PricingModel } from './schema';
+import type { PricingModel } from './filter-values';
+import { licenseGroupFor } from './license-groups';
 import type { RepositoryStats } from './stats';
 
 const MILLISECONDS_PER_DAY = 86_400_000;
@@ -17,13 +17,15 @@ export type RankingInput = {
   selfHostable: boolean;
   pricingModel: PricingModel;
   /**
-   * Curated capability tags for the alternative. Mirrors the optional schema
-   * field added in T-21. Undefined means the tags have not been curated yet.
+   * Capability tags declared by the paid tools this alternative replaces.
+   * Present for every committed catalog entry; optional so the engine still
+   * handles partially tagged input.
    */
   capabilities?: readonly string[];
   /**
-   * Curated capability tags for every paid tool this alternative replaces.
-   * Mirrors the optional `covers` field added in T-21.
+   * Curated capability tags the alternative covers. Present for every committed
+   * catalog entry; undefined means the tags are missing and coverage is
+   * unavailable.
    */
   covers?: readonly string[];
   repo?: RepositoryStats;
@@ -123,7 +125,7 @@ function compareByScoreThenName(left: RankingResult, right: RankingResult): numb
 }
 
 function scoreOpenness(input: RankingInput, config: RankingConfig): FactorScore {
-  const group = classifyLicense(input.license, config);
+  const group = licenseGroupFor(input.license, config.openness.licenseGroups);
 
   if (group === 'unknown') {
     return {
@@ -201,7 +203,7 @@ function scoreTraction(input: RankingInput, config: RankingConfig): FactorScore 
 }
 
 function scoreCoverage(input: RankingInput, config: RankingConfig): FactorScore {
-  const required = uniqueTags(input.covers ?? []);
+  const required = uniqueTags(input.capabilities ?? []);
 
   if (required.length === 0) {
     return {
@@ -210,14 +212,14 @@ function scoreCoverage(input: RankingInput, config: RankingConfig): FactorScore 
     };
   }
 
-  if (input.capabilities === undefined) {
+  if (input.covers === undefined) {
     return {
       available: false,
       reason: 'No curated alternative capabilities; coverage unavailable (not enough data)',
     };
   }
 
-  const owned = new Set(uniqueTags(input.capabilities));
+  const owned = new Set(uniqueTags(input.covers));
   const covered = required.filter((tag) => owned.has(tag));
 
   return {
@@ -233,27 +235,6 @@ function scoreCost(input: RankingInput, config: RankingConfig): FactorScore {
     ratio: config.cost.pricingModelScores[input.pricingModel],
     reason: `${input.pricingModel} pricing model`,
   };
-}
-
-function classifyLicense(license: string, config: RankingConfig): LicenseGroup {
-  const normalized = normalizeLicense(license);
-
-  for (const group of ['open', 'source-available', 'free-tier', 'proprietary'] as const) {
-    if (config.openness.licenseGroups[group].includes(normalized)) {
-      return group;
-    }
-  }
-
-  return 'unknown';
-}
-
-function normalizeLicense(license: string): string {
-  return license
-    .trim()
-    .toLowerCase()
-    .replace(/\+$/, '')
-    .replace(/-(?:only|or-later)$/, '')
-    .replace(/\s+/g, ' ');
 }
 
 function uniqueTags(tags: readonly string[]): string[] {

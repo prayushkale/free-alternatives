@@ -6,8 +6,8 @@
 - Keep one reviewed source of truth for catalog data.
 - Make the build reproducible: the same commit produces the same static files, with no network
   dependency.
-- Keep the client small. The shell adds one small client component, the theme toggle; later features
-  must justify every kilobyte they add on top of the Next.js runtime.
+- Keep the client small. The shell adds the theme toggle; search and the comparison picker are
+  page-level. Every feature must justify each kilobyte it adds on top of the Next.js runtime.
 - Make every architectural exception visible in this document and in `PLAN.md`.
 
 ## Runtime model
@@ -37,8 +37,9 @@ script. It receives no cookies, analytics, or third-party requests.
 
 - Next.js 16 App Router with `output: 'export'`. There is no server adapter and there must not be
   one; `next build` writes static HTML to `out/`.
-- Pages are rendered at build time. Every route is a server component except the header's theme
-  toggle, which is the shell's only client component.
+- Pages are rendered at build time. Every route is a server component; the only client components
+  are the header's theme toggle, the home search combobox, and the paid tool page's comparison
+  picker and sort/filter browser.
 - `src/app/layout.tsx` owns the document, metadata, font imports, the global stylesheet import, and
   the blocking theme initialisation script.
 - `src/styles/tokens.css` declares the design tokens. Non-colour tokens live in a Tailwind `@theme`
@@ -46,8 +47,8 @@ script. It receives no cookies, analytics, or third-party requests.
   exposed to Tailwind through `@theme`, so colour, type, spacing, and radius are both custom
   properties and Tailwind utilities (`bg-surface`, `text-text`).
 - Next.js ships a React runtime with every page, so the shell is not zero-JS. The theme toggle is
-  its only client component. The search combobox is page-level. Search must leave the static catalog
-  readable without JavaScript.
+  its only shell client component; search and comparison are page-level. Search and the comparison
+  picker must leave the static catalog readable without JavaScript.
 - Fonts are bundled from `@fontsource*` packages at build time. No font CDN is contacted at runtime.
 
 ## Theming
@@ -77,6 +78,13 @@ The site follows the OS colour scheme by default and remembers an explicit choic
 collections, `paidTools` and `alternatives`, and its shape is defined once in `src/lib/schema.ts`
 with Zod and reused by tests and the build. The schema also enforces the cross-references and the
 required `sourceUrl` and `verifiedAt` provenance fields on every alternative.
+
+Capability tags are curated editorial fields. Every paid tool declares 2–8 unique kebab-case
+`capabilities`, and every alternative declares the `covers` tags it implements. Every `covers` value
+must be declared by at least one paid tool in that alternative's `replaces`, so the schema rejects an
+orphan tag. The schema keeps both fields optional so the catalog can validate while tags are being
+curated, but the committed catalog populates them on every entry: coverage is therefore a live
+signal for the full catalog rather than a missing one.
 
 `src/lib/catalog.ts` imports the JSON, parses it at module initialisation, and exports typed
 helpers plus a resolved view in which each alternative carries its derived category and full
@@ -191,8 +199,10 @@ No search query leaves the browser. There is no analytics event, no server reque
 `src/app/t/[slug]/page.tsx` generates one route per paid tool and one per alternative via
 `generateStaticParams`, which reads the parsed catalog through `src/lib/routes.ts`. Both slugs are
 permanent URL contracts documented in `AGENTS.md`; unknown slugs are not generated
-(`dynamicParams = false`) and fall through to the static 404 page. The route adds no client
-components.
+(`dynamicParams = false`) and fall through to the static 404 page. The paid tool page adds two
+page-level client components: `AlternativeComparison` for the comparison picker and table, and
+`AlternativeBrowser` for sorting, filtering, and the per-card score breakdown. The page and every
+card are still prerendered HTML and remain readable without JavaScript.
 
 - **Paid tool page.** Shows the product summary, vendor, and public list price, then every
   alternative that replaces it. Alternatives are ordered by `src/lib/ranking.ts` through
@@ -208,6 +218,48 @@ components.
 build still succeeds, activity and traction are unavailable, the ranking engine renormalises over
 the remaining factors, and a card reads "Not available" instead of inventing a date. The build reads
 only local files and makes no network request.
+
+### Comparison
+
+The picker on a paid tool page holds at most three alternatives and the table below it aligns the
+same attributes in rows. The state is the URL: `?compare=<slug>,<slug>`, written with
+`history.replaceState` and read through `useSyncExternalStore`, so a reload restores the selection
+and the table.
+
+- `src/lib/compare.ts` is pure and imports no catalog or browser API. It owns the limit, the URL
+  parsing, the toggle, the row model, and the best-value rule.
+- `src/lib/compare-data.ts` maps the ranked alternatives into the small serialisable shape the
+  client component receives, so the full catalog is not duplicated into the client bundle.
+- A row is marked best only when every selected tool has a comparable number for it and the values
+  are not all equal. Missing repository metadata renders as "Unknown" rather than an empty cell.
+- `src/components/AlternativeComparison.tsx` is the page-level client component. The cards are
+  passed through as prerendered children, so the static page and the alternative list do not depend
+  on JavaScript.
+
+### Sorting and filtering
+
+Each ranked alternative card carries an expandable "Why this rank" panel built from the ranking
+breakdown: the five factor scores in points, their effective weights after renormalisation, and the
+reason for each. It uses a native `<details>` element, so it expands without JavaScript.
+
+Above the list, `src/components/AlternativeBrowser.tsx` renders the sort and filter controls. The
+state is the URL, written with `history.replaceState` and read through the shared
+`src/components/useLocationSearch.ts` store, so a reload or a shared link restores the same view.
+
+- `src/lib/browse.ts` is pure and imports no catalog or browser API. It owns the sort keys, the
+  filter state, query parsing and serialisation, and the AND filter rule. The platform and pricing
+  lists come from `src/lib/filter-values.ts` and the licence groups from
+  `src/lib/license-groups.ts`; both modules have no runtime dependency, so the client bundle never
+  pulls Zod or the ranking engine in through this path.
+- Filters are `?platform=`, `?license=`, `?self-hosted=`, and `?pricing=`. Platforms and pricing
+  accept comma-separated values, which are ORed inside the group; groups combine with AND. Licence
+  filters use the ranking licence groups.
+- The sort is `?sort=overall|activity|popularity|license`; `overall` is the default and is omitted
+  from the URL. Activity and popularity sort on their ranking factor ratios and fall back to the
+  overall score when repository metadata is missing. The licence sort groups by licence type and
+  then licence name, so equivalent licences sit together.
+- A combination with no matches renders a reset action that clears every filter while keeping the
+  chosen sort.
 
 ## Category browse pages
 
@@ -229,13 +281,13 @@ produces the same score and the same ordering.
 
 Five factors make up the 0–100 score:
 
-| Factor   | Weight | Signal                                                                                     |
-| -------- | ------ | ------------------------------------------------------------------------------------------ |
-| Openness | 25     | Licence class (open, source-available, free tier, proprietary, unknown) and self-hosting   |
-| Activity | 25     | Days since the latest push or release in `data/stats.json`; full credit at 90, zero at 730 |
-| Traction | 20     | GitHub stars, log-scaled against a 50,000-star cap                                         |
-| Coverage | 20     | Share of the paid tool's curated capability tags the alternative also carries              |
-| Cost     | 10     | Pricing model: free, open-core, paid-support, freemium                                     |
+| Factor   | Weight | Signal                                                                                          |
+| -------- | ------ | ----------------------------------------------------------------------------------------------- |
+| Openness | 25     | Licence class (open, source-available, free tier, proprietary, unknown) and self-hosting        |
+| Activity | 25     | Days since the latest push or release in `data/stats.json`; full credit at 90, zero at 730      |
+| Traction | 20     | GitHub stars, log-scaled against a 50,000-star cap                                              |
+| Coverage | 20     | Share of the replaced paid tools' declared `capabilities` that the alternative's `covers` lists |
+| Cost     | 10     | Pricing model: free, open-core, paid-support, freemium                                          |
 
 Every weight and tuning value lives in `src/lib/ranking.config.ts`; changing a weight changes the
 score and the order without touching the engine or any component. `scoreAlternative` returns the
@@ -243,6 +295,19 @@ total plus a `breakdown` array with the factor, an `available` flag, the effecti
 clamped ratio, the earned points, and a human-readable reason. The total is the sum of the emitted
 factor points with no further rounding, so a consumer that adds up the breakdown gets exactly the
 reported score.
+
+Coverage comes from the curated tags rather than a feature checklist:
+
+```text
+coverage = |covers ∩ capabilities| / |capabilities|
+```
+
+`capabilities` is the deduplicated union of the capabilities declared by every paid tool the
+alternative replaces. The ratio is clamped to 0–1, so an alternative that covers every declared
+capability earns the full 20 points and a narrower lookalike earns proportionally fewer. The
+committed catalog declares 2–8 capabilities on every paid tool and a non-empty `covers` subset on
+every alternative, so coverage is available for all 122 alternatives; a difference in coverage
+alone changes the total and therefore the order.
 
 Missing data is tracked, not neutralised. When a factor has no data — no `data/stats.json` record
 for activity and traction, or no curated `covers`/`capabilities` tags for coverage — it is returned
@@ -260,14 +325,16 @@ invents a mid-scale value for input it does not have.
 Archived repositories are capped at 25% of activity and 50% of traction. Ties break by name and then
 by slug, so the order is stable.
 
-The order is provisional until `data/stats.json` and the curated `capabilities`/`covers` tags land.
-Until then activity, traction, and coverage are unavailable for most entries and the score reduces
-to the curated signals that do exist. That is expected, not a bug: a ranking that shows only what it
-measured beats one padded with a constant.
+Coverage is live in the committed catalog. Activity and traction are live for the GitHub-hosted
+entries in the committed `data/stats.json`; they stay unavailable for entries whose repository is not
+on GitHub or that have no repository URL, and those scores reduce to the curated signals that do
+exist. That is expected, not a bug: a ranking that shows only what it measured beats one padded with
+a constant.
 
 Stars are a traction signal, not a fitness signal: the cap and the other four factors keep a popular
-but closed or stale project from outranking an open, maintained one. `data/stats.json` and the
-curated tags are both optional; the build and the engine work without them.
+but closed or stale project from outranking an open, maintained one. `data/stats.json` is optional;
+the build and the engine work without it. The curated `capabilities` and `covers` tags are part of
+the committed catalog, so coverage does not depend on an external file.
 
 ## Refresh pipeline (M4)
 
@@ -287,9 +354,10 @@ validation logic, and `src/lib/stats.ts` defines the stats shape. The scheduled 
 6. Runs `npm run data:validate`, then commits `data/stats.json` only when it changed, using the
    workflow bot identity.
 7. GitHub does not start `push`-triggered workflows for a commit pushed with the workflow's
-   `GITHUB_TOKEN`, so `ci.yml` and `deploy.yml` do not run for this commit. The refreshed stats
-   reach the deployed site on the next human push to `main` or a manual deploy. Wiring an explicit
-   deploy trigger belongs to the milestone that renders the stats (M5).
+   `GITHUB_TOKEN`, so `ci.yml` and `deploy.yml` do not run for the push itself. When the commit
+   changed the file on `main`, the workflow dispatches `deploy.yml` with `gh workflow run` using the
+   same token; `workflow_dispatch` is exempt from that recursion rule, so the deploy starts against
+   the new `main` head and publishes the refreshed stats. A no-op run dispatches nothing.
 
 Failure rules:
 
@@ -322,6 +390,8 @@ Cloudflare Pages free tier hosts the static export at
   the same command built, so the gate and the published artifact cannot diverge.
 - Production deploys from `main`; pull requests get branch-alias preview URLs and a comment on the
   pull request. Fork pull requests skip the deploy because they do not receive repository secrets.
+- Production also deploys on a `workflow_dispatch` on `main`, which is how the refresh workflow
+  publishes a stats commit that its own `GITHUB_TOKEN` cannot turn into a `push` run.
 - `wrangler.toml` records the Pages project name and output directory. Credentials come from the
   `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` repository secrets and are never committed.
 - HTTPS is terminated at Cloudflare's edge with an automatically managed certificate. The custom
@@ -329,35 +399,59 @@ Cloudflare Pages free tier hosts the static export at
   the project.
 - Rollback is a dashboard rollback to a previous deployment, or a revert commit on `main`; no
   database migration is involved.
-- Still outstanding for M6: `robots.txt` and `sitemap.xml` from the production domain, immutable
-  caching rules for hashed assets, and the post-deploy smoke check.
+- Still outstanding for M6: immutable caching rules for hashed assets and the post-deploy smoke
+  check.
+
+## Discoverability
+
+`src/lib/site.ts` holds the production origin. Every canonical URL, OpenGraph URL, sitemap entry,
+and JSON-LD URL is composed from it, so preview deployments still point search engines at
+production. The site stays host-agnostic apart from that one constant.
+
+- Each tool and category page returns metadata from `src/lib/seo.ts`: a unique title and
+  description, a canonical path, OpenGraph (`website`) tags, and a Twitter summary card.
+  `metadataBase` in the root layout turns those relative paths into absolute URLs.
+- `src/app/sitemap.ts` writes `out/sitemap.xml` at build time from the same route params the pages
+  use, so a published page cannot be missing from the sitemap. `src/app/robots.ts` writes
+  `out/robots.txt` and points at it.
+- `src/lib/structured-data.ts` builds the JSON-LD: `SoftwareApplication` for an alternative page and
+  `ItemList` for a paid tool or category page. The `JsonLd` component serialises it with `<` escaped
+  so no catalog value can close the script element. The JSON-LD URLs are absolute.
 
 ## Security and privacy
 
 - No user input is stored or executed. Search parameters are rendered as text, never as HTML.
 - React escapes interpolated content. Do not introduce `dangerouslySetInnerHTML` with catalog or
-  stats values.
+  stats values. The one exception is JSON-LD, which must be raw JSON inside a script element;
+  `serializeJsonLd` escapes `<` so a catalog value cannot close the script.
 - `GITHUB_TOKEN` exists only inside the refresh workflow. It is never exposed to the client.
 - No analytics, cookies, pixels, session replay, or third-party scripts. The only browser storage is
   the theme preference in `localStorage`, read and written locally.
 - Outbound links are ordinary links; there is no affiliate redirect layer.
 - Dependencies are installed from the lockfile and audited. The production surface is static HTML,
-  CSS, fonts, the theme toggle, and one small search module.
+  CSS, fonts, the theme toggle, the search module, and the comparison picker.
 - A future Content Security Policy can be added at the host. It must allow the self-hosted assets
   and nothing external.
 
 ## Performance budgets
 
-| Surface                       | Budget                                                              |
-| ----------------------------- | ------------------------------------------------------------------- |
-| Shell client JavaScript       | One theme toggle; otherwise only the Next.js framework runtime      |
-| Search client JavaScript (M2) | 15KB gzip maximum                                                   |
-| App-owned client JavaScript   | 20KB gzip maximum, excluding the Next.js framework runtime (M6)     |
-| Home HTML + CSS               | Keep under 50KB gzip                                                |
-| Fonts                         | Self-hosted, `font-display: swap`, latin subsets first              |
-| Images                        | No decorative raster images in the shell; optimise any future media |
+| Surface                       | Budget                                                                                                             |
+| ----------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| Shell client JavaScript       | One theme toggle; otherwise only the Next.js framework runtime                                                     |
+| Search client JavaScript (M2) | 15KB gzip maximum                                                                                                  |
+| App-owned client JavaScript   | 20KB gzip maximum (theme toggle, search, comparison, sort/filter browser), excluding the Next.js framework runtime |
+| Home HTML + CSS               | Keep under 50KB gzip                                                                                               |
+| Fonts                         | Self-hosted, `font-display: swap`, latin subsets first                                                             |
+| Images                        | No decorative raster images in the shell; optimise any future media                                                |
 
 The shell uses fluid type and a single-column layout, so it needs no responsive JavaScript.
+
+Measured on the production build, a paid tool page and the home page load the same framework
+chunks. `AlternativeBrowser` adds one chunk of about 5.4KB gzip, for a tool-page total of about
+184.3KB gzip against about 182.0KB on home, so the app-owned delta stays inside the 20KB budget.
+Keep the platform and pricing lists in `src/lib/filter-values.ts` and the licence groups in
+`src/lib/license-groups.ts`: importing `src/lib/schema.ts` from a client component would ship Zod,
+and importing `src/lib/ranking.ts` would ship the ranking engine and its config.
 
 ## Decisions
 

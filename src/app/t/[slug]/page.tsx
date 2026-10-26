@@ -1,17 +1,18 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import AlternativeBrowser from '@/components/AlternativeBrowser';
+import AlternativeComparison from '@/components/AlternativeComparison';
+import JsonLd from '@/components/JsonLd';
 import type { CatalogEntry } from '@/lib/catalog';
 import { categoryLabel } from '@/lib/categories';
-import {
-  formatDate,
-  formatScore,
-  rankedAlternativesFor,
-  summarizeAlternative,
-  type RankedAlternative,
-} from '@/lib/detail';
+import { toCompareTool } from '@/lib/compare-data';
+import { rankedAlternativesFor, summarizeAlternative, type RankedAlternative } from '@/lib/detail';
+import { formatDate } from '@/lib/format';
 import { findAlternative, findPaidTool, toolStaticParams } from '@/lib/routes';
 import type { PaidTool } from '@/lib/schema';
+import { alternativeSeo, metadataFor, paidToolSeo } from '@/lib/seo';
+import { itemListSchema, softwareApplicationSchema } from '@/lib/structured-data';
 import styles from './page.module.css';
 
 export const dynamicParams = false;
@@ -29,22 +30,16 @@ export async function generateMetadata({ params }: ToolPageProps): Promise<Metad
   const paidTool = findPaidTool(slug);
 
   if (paidTool) {
-    return {
-      title: `${paidTool.name} alternatives`,
-      description: `Free and open-source alternatives to ${paidTool.name}, ranked by licence openness, project activity, traction, coverage, and cost.`,
-    };
+    return metadataFor(paidToolSeo(paidTool));
   }
 
   const alternative = findAlternative(slug);
 
   if (!alternative) {
-    return { title: 'Tool not found' };
+    return { title: 'Tool not found', robots: { index: false, follow: false } };
   }
 
-  return {
-    title: alternative.name,
-    description: alternative.description,
-  };
+  return metadataFor(alternativeSeo(alternative));
 }
 
 export default async function ToolPage({ params }: ToolPageProps) {
@@ -114,8 +109,16 @@ function PaidToolDetail({
   paidTool: PaidTool;
   alternatives: RankedAlternative[];
 }) {
+  const compareTools = alternatives.map(toCompareTool);
+
   return (
     <article className={styles.page}>
+      <JsonLd
+        data={itemListSchema(
+          `${paidTool.name} alternatives`,
+          alternatives.map((item) => ({ name: item.entry.name, path: `/t/${item.entry.slug}` })),
+        )}
+      />
       <div className="shell">
         <BackLink />
 
@@ -159,74 +162,12 @@ function PaidToolDetail({
             </p>
           </div>
 
-          <ol className={styles.cards} role="list">
-            {alternatives.map((item, index) => (
-              <AlternativeCard key={item.entry.slug} alternative={item} rank={index + 1} />
-            ))}
-          </ol>
+          <AlternativeComparison tools={compareTools}>
+            <AlternativeBrowser alternatives={alternatives} />
+          </AlternativeComparison>
         </section>
       </div>
     </article>
-  );
-}
-
-function AlternativeCard({ alternative, rank }: { alternative: RankedAlternative; rank: number }) {
-  const { entry, ranking, activity, stars, issueUrl } = alternative;
-
-  return (
-    <li className={styles.card} data-score={ranking.score}>
-      <div className={styles.cardHead}>
-        <p className={styles.rank} aria-hidden="true">
-          {String(rank).padStart(2, '0')}
-        </p>
-        <h3 className={styles.cardName}>
-          <a href={entry.website}>{entry.name}</a>
-        </h3>
-        <p className={styles.score}>
-          <span className="visually-hidden">Ranking score </span>
-          {formatScore(ranking.score)}
-          <span className={styles.scoreMax}>/100</span>
-        </p>
-      </div>
-
-      <p className={styles.cardDescription}>{entry.description}</p>
-
-      <dl className={styles.cardMeta}>
-        <div>
-          <dt>Licence</dt>
-          <dd>{entry.license}</dd>
-        </div>
-        <div>
-          <dt>Platforms</dt>
-          <dd>{entry.platforms.join(', ')}</dd>
-        </div>
-        <div>
-          <dt>Self-hostable</dt>
-          <dd>{entry.selfHostable ? 'Yes' : 'No'}</dd>
-        </div>
-        <div>
-          <dt>Repo activity</dt>
-          <dd>{activity}</dd>
-        </div>
-        {stars ? (
-          <div>
-            <dt>GitHub stars</dt>
-            <dd>{stars}</dd>
-          </div>
-        ) : null}
-        <div>
-          <dt>Last verified</dt>
-          <dd>{formatDate(entry.verifiedAt)}</dd>
-        </div>
-      </dl>
-
-      <OutboundLinks
-        website={entry.website}
-        repo={entry.repo}
-        sourceUrl={entry.sourceUrl}
-        issueUrl={issueUrl}
-      />
-    </li>
   );
 }
 
@@ -235,6 +176,7 @@ function AlternativeDetail({ alternative }: { alternative: CatalogEntry }) {
 
   return (
     <article className={styles.page}>
+      <JsonLd data={softwareApplicationSchema(alternative)} />
       <div className="shell">
         <BackLink />
 

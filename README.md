@@ -143,7 +143,7 @@ A minimal pair:
 
 ```json
 {
-  "schemaVersion": 2,
+  "schemaVersion": 3,
   "updatedAt": "2026-10-26",
   "paidTools": [
     {
@@ -153,7 +153,8 @@ A minimal pair:
       "category": "design",
       "vendor": "Figma",
       "pricing": { "amount": "$16/mo", "currency": "USD" },
-      "description": "Collaborative interface design and prototyping for product teams."
+      "description": "Collaborative interface design and prototyping for product teams.",
+      "capabilities": ["interface-design", "prototyping", "real-time-collaboration"]
     }
   ],
   "alternatives": [
@@ -171,6 +172,7 @@ A minimal pair:
       "sourceUrl": "https://github.com/penpot/penpot",
       "verifiedAt": "2026-10-24",
       "replaces": ["figma-professional"],
+      "covers": ["interface-design", "prototyping"],
       "featured": true
     }
   ]
@@ -186,6 +188,9 @@ Rules:
   by at least one alternative.
 - `selfHostable`, `pricingModel`, and `language` describe the free tool itself.
 - `sourceUrl` and `verifiedAt` are required provenance on every alternative.
+- `capabilities` on a paid tool and `covers` on an alternative are optional. When present,
+  `capabilities` holds 2–8 unique kebab-case tags and every `covers` value must be declared by at
+  least one paid tool in that alternative's `replaces`.
 - `category` and `platforms` come from the closed lists in `src/lib/schema.ts`.
 - Set `updatedAt` to the date of the edit, then run `npm run data:validate` and
   `npm run data:check`.
@@ -231,9 +236,9 @@ Machine-checkable repository metadata is refreshed on a schedule by
 4. The workflow validates the generated file, then commits only when `data/stats.json` changed. A
    run that finds identical metadata leaves the file untouched, so there is no daily no-op commit.
 5. The build and the deployed site read the committed JSON files only; they never fetch metadata
-   from the network. Merging the stats into pages arrives with ranking in M5. GitHub does not start
-   `push`-triggered workflows for a commit pushed with the workflow's `GITHUB_TOKEN`, so refreshed
-   stats reach the deployed site on the next push to `main`.
+   from the network. GitHub does not start `push`-triggered workflows for a commit pushed with the
+   workflow's `GITHUB_TOKEN`, so after a changed commit the workflow dispatches `deploy.yml`
+   explicitly; `workflow_dispatch` is exempt from that rule and publishes the refreshed stats.
 
 The refresh only reads `data/alternatives.json`; it never writes an editorial description, price,
 or licence label. If a rate limit, authentication failure, malformed payload, or a run in which every

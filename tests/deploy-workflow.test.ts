@@ -16,6 +16,12 @@ describe('deploy workflow', () => {
     expect(workflow).toMatch(/^\s{2}pull_request:\s*$/m);
   });
 
+  it('accepts the refresh workflow dispatch and deploys production from main', () => {
+    expect(workflow).toMatch(/^\s{2}workflow_dispatch:\s*$/m);
+    expect(workflow).toContain("github.event_name == 'workflow_dispatch'");
+    expect(workflow).toContain("github.ref == 'refs/heads/main'");
+  });
+
   it('runs the verify gate before any deploy step', () => {
     expect(runCommands).toContain('npm ci --include=dev');
     expect(runCommands).toContain('npm run verify');

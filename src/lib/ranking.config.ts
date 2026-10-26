@@ -1,4 +1,5 @@
-import type { PricingModel } from './schema';
+import type { PricingModel } from './filter-values';
+import { LICENSE_GROUP_LICENSES, type ClassifiedLicenseGroup } from './license-groups';
 
 export const RANKING_FACTORS = ['openness', 'activity', 'traction', 'coverage', 'cost'] as const;
 
@@ -6,15 +7,13 @@ export type RankingFactor = (typeof RANKING_FACTORS)[number];
 
 export type RankingWeights = Record<RankingFactor, number>;
 
-export type LicenseGroup = 'open' | 'source-available' | 'free-tier' | 'proprietary' | 'unknown';
-
 export type RankingConfig = {
   weights: RankingWeights;
   openness: {
     licenseShare: number;
     selfHostShare: number;
-    licenseScores: Record<Exclude<LicenseGroup, 'unknown'>, number>;
-    licenseGroups: Record<Exclude<LicenseGroup, 'unknown'>, readonly string[]>;
+    licenseScores: Record<ClassifiedLicenseGroup, number>;
+    licenseGroups: Record<ClassifiedLicenseGroup, readonly string[]>;
   };
   activity: {
     fullCreditWithinDays: number;
@@ -47,40 +46,7 @@ export const RANKING_CONFIG: RankingConfig = {
       'free-tier': 0.2,
       proprietary: 0.1,
     },
-    licenseGroups: {
-      open: [
-        '0bsd',
-        'agpl-3.0',
-        'apache-2.0',
-        'artistic-2.0',
-        'bsd-2-clause',
-        'bsd-3-clause',
-        'cc0-1.0',
-        'epl-2.0',
-        'eupl-1.2',
-        'gpl-2.0',
-        'gpl-3.0',
-        'isc',
-        'lgpl-2.0',
-        'lgpl-2.1',
-        'lgpl-3.0',
-        'mit',
-        'mpl-2.0',
-        'unlicense',
-        'wtfpl',
-        'zlib',
-      ],
-      'source-available': [
-        'business source license',
-        'commons clause',
-        'elastic license',
-        'fair use',
-        'sspl-1.0',
-        'sustainable use',
-      ],
-      'free-tier': ['free tier'],
-      proprietary: ['proprietary'],
-    },
+    licenseGroups: LICENSE_GROUP_LICENSES,
   },
   activity: {
     fullCreditWithinDays: 90,

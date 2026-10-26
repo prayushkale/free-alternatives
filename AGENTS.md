@@ -93,7 +93,9 @@ smoke spec in headless Chromium. Install the browser once per machine (and in CI
 
 `.github/workflows/refresh.yml` runs the refresh daily at 06:00 UTC and on `workflow_dispatch`,
 using only the workflow's `GITHUB_TOKEN`. It validates the result before committing and commits
-`data/stats.json` only when it changed.
+`data/stats.json` only when it changed. A changed commit on `main` then dispatches `deploy.yml`,
+because a push made with the workflow token cannot start a `push`-triggered workflow; the
+`workflow_dispatch` trigger is exempt from that rule.
 
 `.github/workflows/ci.yml` runs the gate on every pull request and on pushes to `main` and `dev`: a
 `verify` job (lint, typecheck, catalog validation, catalog quality, unit tests, build) and an `e2e`
@@ -130,13 +132,20 @@ src/app/page.tsx           Home route
 src/app/c/[category]/page.tsx  Category browse route: paid tools alphabetically with alternative counts
 src/app/t/[slug]/page.tsx  Tool detail route: paid tool with ranked alternatives, or alternative detail
 src/app/not-found.tsx      404 page
-src/components/            SiteHeader, SiteFooter, SearchCombobox, ThemeToggle and their CSS modules
+src/components/            SiteHeader, SiteFooter, SearchCombobox, ThemeToggle, AlternativeComparison, AlternativeBrowser and their CSS modules
 src/components/ThemeScript.tsx  Blocking first-paint theme script for the document head
-src/lib/schema.ts          Zod schema and closed category/platform lists
+src/components/useLocationSearch.ts  Shared URL search-state store for client components
+src/lib/schema.ts          Zod schema built on the filter lists
+src/lib/filter-values.ts   Closed category, platform, and pricing lists (no imports)
+src/lib/license-groups.ts  Licence group lists, normaliser, and classifier (no imports)
 src/lib/catalog.ts         Parsed catalog, sorting, formatting, category summaries
 src/lib/categories.ts      Category listings, static params, labels, and sibling links
 src/lib/catalog-check.ts   Catalog quality report and Markdown rendering
+src/lib/browse.ts          Sort/filter state, URL serialisation, and ordering (pure)
+src/lib/compare.ts         Comparison selection, URL state, and the best-value row model (pure)
+src/lib/compare-data.ts    Maps ranked alternatives into the comparison payload
 src/lib/detail.ts          Ranked alternatives, activity labels, and detail-page summaries
+src/lib/format.ts          Shared date and score formatters (client-safe)
 src/lib/repository-stats.ts  Optional loader for data/stats.json
 src/lib/link-check.ts      Outbound link checker with timeout, allowlist, and threshold
 src/lib/ranking.config.ts  Ranking weights and tuning values; the only source of weights
@@ -164,7 +173,7 @@ Root shape:
 
 ```json
 {
-  "schemaVersion": 2,
+  "schemaVersion": 3,
   "updatedAt": "2026-10-26",
   "paidTools": [],
   "alternatives": []
@@ -175,15 +184,16 @@ Root shape:
 
 One record per paid product. Reuse the record when several alternatives replace the same product.
 
-| Field         | Type     | Rules                                               |
-| ------------- | -------- | --------------------------------------------------- |
-| `slug`        | string   | Kebab-case, unique among paid tools                 |
-| `name`        | string   | 1–80 characters, unique among paid tools            |
-| `aliases`     | string[] | Short names people search for; may be empty         |
-| `category`    | enum     | One of the closed list below                        |
-| `vendor`      | string   | 1–80 characters; the company that sells the product |
-| `pricing`     | object   | `{ "amount": "<list price>", "currency": "USD" }`   |
-| `description` | string   | 20–200 characters; what the paid product does       |
+| Field          | Type     | Rules                                               |
+| -------------- | -------- | --------------------------------------------------- |
+| `slug`         | string   | Kebab-case, unique among paid tools                 |
+| `name`         | string   | 1–80 characters, unique among paid tools            |
+| `aliases`      | string[] | Short names people search for; may be empty         |
+| `category`     | enum     | One of the closed list below                        |
+| `vendor`       | string   | 1–80 characters; the company that sells the product |
+| `pricing`      | object   | `{ "amount": "<list price>", "currency": "USD" }`   |
+| `description`  | string   | 20–200 characters; what the paid product does       |
+| `capabilities` | string[] | 2–8 unique kebab-case capability tags               |
 
 ### Alternatives
 
@@ -204,10 +214,16 @@ The free or open-source tool. Its slug also becomes a static route at `/t/<slug>
 | `sourceUrl`    | string            | Absolute https URL where the entry was verified                         |
 | `verifiedAt`   | string            | ISO date (`YYYY-MM-DD`) the source was last checked                     |
 | `replaces`     | string[]          | At least one paid-tool slug; no duplicates                              |
+| `covers`       | string[]          | Non-empty subset of the capabilities its replaced tools declare         |
 | `featured`     | boolean, optional | Defaults to `false`; the hero uses the first four featured alternatives |
 
 The alternative's displayed category is derived from the paid tools it replaces, so all entries in
 `replaces` must share one category.
+
+`capabilities` lists the 2–8 kebab-case features that actually drive a swap for that paid product,
+and `covers` lists the capabilities the alternative implements. Every `covers` value must be a
+capability declared by at least one paid tool in that alternative's `replaces`. Both fields are
+present on every committed entry because the coverage factor in ranking depends on them.
 
 Categories (closed list in `src/lib/schema.ts`):
 
@@ -226,10 +242,13 @@ Pricing models (closed list): `free`, `freemium`, `open-core`, `paid-support`.
    the catalog; edit its price only when the vendor's public list price changed.
 2. Add the alternative in `alternatives`. Set `replaces` to the paid tool's slug, and list every
    product it replaces.
-3. Set `sourceUrl` to the page where you checked the licence, platforms, and self-hosting facts.
+3. Declare 2–8 `capabilities` on the paid tool: the kebab-case features that actually drive a
+   swap. Add `covers` to the alternative for the capabilities it implements; every value must be
+   declared by one of its replaced paid tools. Do not leave either field empty or guess a tag.
+4. Set `sourceUrl` to the page where you checked the licence, platforms, and self-hosting facts.
    Set `verifiedAt` to the date you checked them.
-4. Set `updatedAt` to the date of the edit (`YYYY-MM-DD`).
-5. Run `npm run data:validate`, `npm run data:check`, then `npm test` (or the full
+5. Set `updatedAt` to the date of the edit (`YYYY-MM-DD`).
+6. Run `npm run data:validate`, `npm run data:check`, then `npm test` (or the full
    `npm run verify`). Run `npm run data:links` when the change adds or edits a URL.
 
 When you edit an existing entry, update `verifiedAt` only after re-checking its source. Do not bump
@@ -253,6 +272,13 @@ Data rules:
   canonical product name in `name`.
 - **Every reference resolves.** Every `replaces` slug must exist in `paidTools`, and every paid tool
   must be replaced by at least one alternative.
+- **Capability tags are curated.** `paidTool.capabilities` holds 2–8 unique kebab-case tags naming
+  the features that drive a swap for that product. No duplicates, no spaces, no uppercase. Every
+  paid tool declares them.
+- **`covers` must resolve to a declared capability.** Every `alternative.covers` value must be
+  declared by at least one paid tool in that alternative's `replaces`; the schema rejects an orphan
+  tag. Every alternative declares at least one. Use the same tag for the same feature across
+  products.
 - **One category per alternative.** Every paid tool an alternative replaces must share one category.
 - **Provenance is required.** Every alternative needs `sourceUrl` and `verifiedAt`; the schema
   rejects an entry without them.

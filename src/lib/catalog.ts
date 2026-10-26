@@ -1,11 +1,6 @@
 import catalogData from '../../data/alternatives.json';
-import {
-  catalogSchema,
-  type Alternative,
-  type Catalog,
-  type Category,
-  type PaidTool,
-} from './schema';
+import type { Category } from './filter-values';
+import { catalogSchema, type Alternative, type Catalog, type PaidTool } from './schema';
 
 export function loadCatalog(): Catalog {
   return catalogSchema.parse(catalogData);

@@ -9,7 +9,8 @@ import {
   siblingCategories,
   staticParamsFor,
 } from '../src/lib/categories';
-import { CATEGORIES, type Category, type PaidTool } from '../src/lib/schema';
+import { CATEGORIES, type Category } from '../src/lib/filter-values';
+import type { PaidTool } from '../src/lib/schema';
 
 const listings = categoryListings();
 

@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import SearchCombobox from '@/components/SearchCombobox';
 import {
@@ -10,7 +11,10 @@ import {
 } from '@/lib/catalog';
 import { categoryListings } from '@/lib/categories';
 import { buildSearchIndex } from '@/lib/search';
+import { homeSeo, metadataFor } from '@/lib/seo';
 import styles from './page.module.css';
+
+export const metadata: Metadata = metadataFor(homeSeo);
 
 const searchIndex = buildSearchIndex(alternativeEntries);
 
