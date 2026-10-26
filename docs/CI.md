@@ -70,12 +70,31 @@ The deploy job has `contents: read` and `pull-requests: write`. Its concurrency 
 superseded preview run and queues production runs, so the newest `main` commit wins. It stops before
 uploading if `npm run verify` fails.
 
+## Refresh workflow
+
+`.github/workflows/refresh.yml` keeps `data/stats.json` current. It runs daily at 06:00 UTC and on
+`workflow_dispatch`, has `contents: write`, and uses only the repository-scoped `GITHUB_TOKEN`.
+
+| Step     | What it does                                                                      |
+| -------- | --------------------------------------------------------------------------------- |
+| Install  | `npm ci --include=dev`                                                            |
+| Refresh  | `npm run refresh` fetches GitHub metadata, with backoff for rate limits           |
+| Validate | `npm run data:validate` checks the catalog and the generated stats file           |
+| Commit   | Stages only `data/stats.json`, commits when it changed, and pushes; no-op exits 0 |
+
+A validation failure stops the workflow before the commit step, so invalid output never reaches the
+branch. A failed or rate-limited refresh writes nothing and leaves the previous stats file intact.
+The job does not run `npm run verify`: pull requests and the deploy workflow own the full gate, and
+the refresh only writes one validated data file.
+
 ## Cost and secrets
 
 - GitHub-hosted `ubuntu-latest` runners on the repository's free Actions allowance.
 - `ci.yml` uses no secret; it only reads the repository and sets `permissions: contents: read`.
 - `deploy.yml` reads `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` from repository secrets.
   Neither value is committed; both are documented in `README.md`.
+- `refresh.yml` uses only the built-in `GITHUB_TOKEN` and needs `contents: write` to push the
+  refreshed `data/stats.json`. No custom secret is created.
 - `NEXT_TELEMETRY_DISABLED=1` keeps the build quiet and free of telemetry.
 - Concurrent runs for the same pull request are cancelled, so a superseded push does not hold a
   runner.

@@ -1,18 +1,29 @@
 # Changelog
 
+## Unreleased
+
+### Features
+
+**Daily refresh pipeline**
+
+- T-11 Build daily catalog refresh pipeline
+
 ## v0.2.0 — 2026-10-26
 
 ### Features
 
 **Core discovery: search, alternatives, browse**
+
 - T-6 Build home page with centered search and empty state
 - T-7 Search tools with fuzzy matching, aliases, and no-result recovery
 
 **Content and daily refresh pipeline**
+
 - T-9 Define the catalog schema for paid tools and alternatives
 - T-10 Curate seed catalog of 60+ paid tools with 3+ alternatives each
 
 **Light and dark mode theming**
+
 - T-18 Define light and dark theme tokens in the design system
 - T-19 Add theme toggle that follows the OS preference and persists the choice
 

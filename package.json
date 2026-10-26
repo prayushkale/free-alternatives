@@ -16,7 +16,8 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:e2e": "npm run build && playwright test",
-    "data:validate": "vitest run tests/catalog.test.ts",
+    "data:validate": "vitest run tests/catalog.test.ts tests/stats.test.ts",
+    "refresh": "node scripts/refresh.ts",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "verify": "npm run typecheck && npm run lint && npm test && npm run build"
