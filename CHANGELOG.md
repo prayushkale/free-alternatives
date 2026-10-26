@@ -1,5 +1,24 @@
 # Changelog
 
+## v0.4.0 — 2026-10-26
+
+### Features
+
+**Core discovery: search, alternatives, browse**
+- T-15 Add SEO metadata and sitemap for tool pages
+
+**Ranking, analysis, and comparison**
+- T-16 Show score breakdown with sort and filter controls
+- T-17 Add side-by-side comparison of alternatives
+- T-21 Add capability tags to the catalog schema
+- T-22 Curate capability tags and rank on feature coverage
+
+### Chores
+
+- T-23 Commit the first real data/stats.json and wire refresh to deploy
+
+_QA round 23: 1 of 1 tickets passed._
+
 ## v0.3.0 — 2026-10-26
 
 ### Features
