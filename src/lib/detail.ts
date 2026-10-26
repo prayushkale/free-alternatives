@@ -1,10 +1,8 @@
 import { alternativeEntries, catalog, type CatalogEntry } from './catalog';
-import { formatDate, formatScore } from './format';
+import { formatDate } from './format';
 import { rankAlternatives, type RankingInput, type RankingResult } from './ranking';
 import { findRepositoryStats } from './repository-stats';
 import type { RepositoryStats, Stats } from './stats';
-
-export { formatDate, formatScore };
 
 const countFormatter = new Intl.NumberFormat('en');
 

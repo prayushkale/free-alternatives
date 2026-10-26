@@ -1,31 +1,5 @@
 import { z } from 'zod';
-
-export const CATEGORIES = [
-  'design',
-  'media',
-  'office',
-  'productivity',
-  'security',
-  'storage',
-  'analytics',
-  'automation',
-  'development',
-  'engineering',
-  'communication',
-  'education',
-] as const;
-
-export const PLATFORMS = [
-  'web',
-  'macos',
-  'windows',
-  'linux',
-  'ios',
-  'android',
-  'self-hosted',
-] as const;
-
-export const PRICING_MODELS = ['free', 'freemium', 'open-core', 'paid-support'] as const;
+import { CATEGORIES, PLATFORMS, PRICING_MODELS } from './filter-values.ts';
 
 export const slugSchema = z
   .string()
@@ -243,9 +217,6 @@ export const catalogSchema = z
     });
   });
 
-export type Category = (typeof CATEGORIES)[number];
-export type Platform = (typeof PLATFORMS)[number];
-export type PricingModel = (typeof PRICING_MODELS)[number];
 export type Pricing = z.infer<typeof pricingSchema>;
 export type PaidTool = z.infer<typeof paidToolSchema>;
 export type Alternative = z.infer<typeof alternativeSchema>;

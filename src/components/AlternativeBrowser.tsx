@@ -5,16 +5,16 @@ import {
   activeFilterCount,
   applyBrowseState,
   browseUrl,
-  LICENSE_GROUPS,
   parseBrowseState,
   SORT_KEYS,
   type BrowseState,
   type SortKey,
 } from '@/lib/browse';
-import { formatDate, formatScore } from '@/lib/format';
 import type { RankedAlternative } from '@/lib/detail';
-import type { LicenseGroup, RankingFactor } from '@/lib/ranking.config';
-import { PLATFORMS, PRICING_MODELS, type Platform, type PricingModel } from '@/lib/schema';
+import { PLATFORMS, PRICING_MODELS, type Platform, type PricingModel } from '@/lib/filter-values';
+import { formatDate, formatScore } from '@/lib/format';
+import { LICENSE_GROUPS, type LicenseGroup } from '@/lib/license-groups';
+import type { RankingFactor } from '@/lib/ranking.config';
 import { replaceLocation, useLocationSearch } from './useLocationSearch';
 import styles from './AlternativeBrowser.module.css';
 

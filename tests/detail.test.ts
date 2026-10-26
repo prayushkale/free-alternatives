@@ -2,14 +2,13 @@ import { describe, expect, it } from 'vitest';
 import { alternativeEntries, catalog } from '../src/lib/catalog';
 import {
   activityLabel,
-  formatDate,
-  formatScore,
   rankedAlternativesFor,
   rankingInputFor,
   reportIssueUrl,
   starsLabel,
   summarizeAlternative,
 } from '../src/lib/detail';
+import { formatDate, formatScore } from '../src/lib/format';
 import { scoreAlternative } from '../src/lib/ranking';
 import type { RepositoryStats, Stats } from '../src/lib/stats';
 

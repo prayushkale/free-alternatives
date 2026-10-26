@@ -1,5 +1,5 @@
 import type { CatalogEntry } from './catalog';
-import type { Category, Platform } from './schema';
+import type { Category, Platform } from './filter-values';
 import { absoluteUrl } from './site';
 
 export type JsonLdNode = Record<string, unknown>;

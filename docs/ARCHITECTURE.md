@@ -39,7 +39,7 @@ script. It receives no cookies, analytics, or third-party requests.
   one; `next build` writes static HTML to `out/`.
 - Pages are rendered at build time. Every route is a server component; the only client components
   are the header's theme toggle, the home search combobox, and the paid tool page's comparison
-  picker.
+  picker and sort/filter browser.
 - `src/app/layout.tsx` owns the document, metadata, font imports, the global stylesheet import, and
   the blocking theme initialisation script.
 - `src/styles/tokens.css` declares the design tokens. Non-colour tokens live in a Tailwind `@theme`
@@ -247,7 +247,10 @@ state is the URL, written with `history.replaceState` and read through the share
 `src/components/useLocationSearch.ts` store, so a reload or a shared link restores the same view.
 
 - `src/lib/browse.ts` is pure and imports no catalog or browser API. It owns the sort keys, the
-  filter state, query parsing and serialisation, and the AND filter rule.
+  filter state, query parsing and serialisation, and the AND filter rule. The platform and pricing
+  lists come from `src/lib/filter-values.ts` and the licence groups from
+  `src/lib/license-groups.ts`; both modules have no runtime dependency, so the client bundle never
+  pulls Zod or the ranking engine in through this path.
 - Filters are `?platform=`, `?license=`, `?self-hosted=`, and `?pricing=`. Platforms and pricing
   accept comma-separated values, which are ORed inside the group; groups combine with AND. Licence
   filters use the ranking licence groups.
@@ -428,16 +431,23 @@ production. The site stays host-agnostic apart from that one constant.
 
 ## Performance budgets
 
-| Surface                       | Budget                                                                                        |
-| ----------------------------- | --------------------------------------------------------------------------------------------- |
-| Shell client JavaScript       | One theme toggle; otherwise only the Next.js framework runtime                                |
-| Search client JavaScript (M2) | 15KB gzip maximum                                                                             |
-| App-owned client JavaScript   | 20KB gzip maximum (theme toggle, search, comparison), excluding the Next.js framework runtime |
-| Home HTML + CSS               | Keep under 50KB gzip                                                                          |
-| Fonts                         | Self-hosted, `font-display: swap`, latin subsets first                                        |
-| Images                        | No decorative raster images in the shell; optimise any future media                           |
+| Surface                       | Budget                                                                                                             |
+| ----------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| Shell client JavaScript       | One theme toggle; otherwise only the Next.js framework runtime                                                     |
+| Search client JavaScript (M2) | 15KB gzip maximum                                                                                                  |
+| App-owned client JavaScript   | 20KB gzip maximum (theme toggle, search, comparison, sort/filter browser), excluding the Next.js framework runtime |
+| Home HTML + CSS               | Keep under 50KB gzip                                                                                               |
+| Fonts                         | Self-hosted, `font-display: swap`, latin subsets first                                                             |
+| Images                        | No decorative raster images in the shell; optimise any future media                                                |
 
 The shell uses fluid type and a single-column layout, so it needs no responsive JavaScript.
+
+Measured on the production build, a paid tool page and the home page load the same framework
+chunks. `AlternativeBrowser` adds one chunk of about 5.4KB gzip, for a tool-page total of about
+184.3KB gzip against about 182.0KB on home, so the app-owned delta stays inside the 20KB budget.
+Keep the platform and pricing lists in `src/lib/filter-values.ts` and the licence groups in
+`src/lib/license-groups.ts`: importing `src/lib/schema.ts` from a client component would ship Zod,
+and importing `src/lib/ranking.ts` would ship the ranking engine and its config.
 
 ## Decisions
 

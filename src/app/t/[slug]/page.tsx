@@ -7,12 +7,8 @@ import JsonLd from '@/components/JsonLd';
 import type { CatalogEntry } from '@/lib/catalog';
 import { categoryLabel } from '@/lib/categories';
 import { toCompareTool } from '@/lib/compare-data';
-import {
-  formatDate,
-  rankedAlternativesFor,
-  summarizeAlternative,
-  type RankedAlternative,
-} from '@/lib/detail';
+import { rankedAlternativesFor, summarizeAlternative, type RankedAlternative } from '@/lib/detail';
+import { formatDate } from '@/lib/format';
 import { findAlternative, findPaidTool, toolStaticParams } from '@/lib/routes';
 import type { PaidTool } from '@/lib/schema';
 import { alternativeSeo, metadataFor, paidToolSeo } from '@/lib/seo';

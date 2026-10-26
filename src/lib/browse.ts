@@ -1,19 +1,11 @@
+import { PLATFORMS, PRICING_MODELS, type Platform, type PricingModel } from './filter-values';
+import { LICENSE_GROUPS, licenseGroupFor, type LicenseGroup } from './license-groups';
 import type { RankingResult } from './ranking';
-import { licenseGroupFor } from './ranking';
-import type { LicenseGroup, RankingFactor } from './ranking.config';
-import { PLATFORMS, PRICING_MODELS, type Platform, type PricingModel } from './schema';
+import type { RankingFactor } from './ranking.config';
 
 export const SORT_KEYS = ['overall', 'activity', 'popularity', 'license'] as const;
 
 export type SortKey = (typeof SORT_KEYS)[number];
-
-export const LICENSE_GROUPS = [
-  'open',
-  'source-available',
-  'free-tier',
-  'proprietary',
-  'unknown',
-] as const;
 
 export type BrowseState = {
   sort: SortKey;

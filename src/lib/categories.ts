@@ -1,5 +1,6 @@
 import { alternativeEntries, catalog } from './catalog';
-import { CATEGORIES, type Category, type PaidTool } from './schema';
+import { CATEGORIES, type Category } from './filter-values';
+import type { PaidTool } from './schema';
 
 export type CategoryTool = {
   tool: PaidTool;

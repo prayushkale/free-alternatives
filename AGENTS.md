@@ -133,7 +133,9 @@ src/app/not-found.tsx      404 page
 src/components/            SiteHeader, SiteFooter, SearchCombobox, ThemeToggle, AlternativeComparison, AlternativeBrowser and their CSS modules
 src/components/ThemeScript.tsx  Blocking first-paint theme script for the document head
 src/components/useLocationSearch.ts  Shared URL search-state store for client components
-src/lib/schema.ts          Zod schema and closed category/platform lists
+src/lib/schema.ts          Zod schema built on the filter lists
+src/lib/filter-values.ts   Closed category, platform, and pricing lists (no imports)
+src/lib/license-groups.ts  Licence group lists, normaliser, and classifier (no imports)
 src/lib/catalog.ts         Parsed catalog, sorting, formatting, category summaries
 src/lib/categories.ts      Category listings, static params, labels, and sibling links
 src/lib/catalog-check.ts   Catalog quality report and Markdown rendering
