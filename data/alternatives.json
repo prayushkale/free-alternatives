@@ -77,7 +77,7 @@
     {
       "slug": "adobe-premiere-pro",
       "name": "Adobe Premiere Pro",
-      "aliases": ["Premiere Pro"],
+      "aliases": ["Premiere Pro", "Premiere"],
       "category": "media",
       "vendor": "Adobe",
       "pricing": { "amount": "$22.99/mo", "currency": "USD" },
@@ -104,7 +104,7 @@
     {
       "slug": "adobe-photoshop",
       "name": "Adobe Photoshop",
-      "aliases": ["Photoshop"],
+      "aliases": ["Photoshop", "PS"],
       "category": "design",
       "vendor": "Adobe",
       "pricing": { "amount": "$22.99/mo", "currency": "USD" },

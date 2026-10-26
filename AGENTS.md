@@ -210,6 +210,9 @@ Data rules:
   Create slugs from the name (`DaVinci Resolve` → `davinci-resolve`).
 - **No duplicates.** Slugs, names, and alternative websites are unique within their collection; the
   schema enforces it.
+- **Aliases are searchable.** Put the brand variants and abbreviations people actually type in a
+  paid tool's `aliases`, such as `PS` for Photoshop or `Premiere` for Premiere Pro. Keep the
+  canonical product name in `name`.
 - **Every reference resolves.** Every `replaces` slug must exist in `paidTools`, and every paid tool
   must be replaced by at least one alternative.
 - **One category per alternative.** Every paid tool an alternative replaces must share one category.

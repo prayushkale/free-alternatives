@@ -76,9 +76,25 @@
   font-size: var(--text-2xs);
 }
 
+.recoveryPanel {
+  padding-bottom: var(--space-2);
+}
+
 .noResults {
   padding: var(--space-4) var(--space-4) 0;
   font-size: var(--text-sm);
+}
+
+.noResultsHint {
+  padding: var(--space-1) var(--space-4) 0;
+  color: var(--color-ink-muted);
+  font-size: var(--text-sm);
+}
+
+.recoveryGroup {
+  margin-top: var(--space-3);
+  padding: var(--space-3) var(--space-4) 0;
+  border-top: var(--border-hairline);
 }
 
 .clear {
