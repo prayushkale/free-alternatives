@@ -104,7 +104,8 @@ blocks the merge. The workflow caches `node_modules` keyed by `package.json`, `p
 and `.nvmrc`; an exact cache hit skips `npm ci --include=dev`. Playwright browsers are cached
 separately. `docs/CI.md` records the job layout, cache keys, and branch protection setup.
 
-Deployment (M6) runs only after the gate passes.
+Deployment (M6) runs only after the gate passes: `.github/workflows/deploy.yml` runs
+`npm run verify` and then uploads the resulting `out/` to Cloudflare Pages.
 
 ## Free-tier architecture
 
@@ -184,14 +185,22 @@ Offline mode (`--offline`) reads committed fixtures so tests and local runs neve
 
 ## Deployment (M6)
 
-Target: Cloudflare Pages free tier, though the build stays host-agnostic.
+Cloudflare Pages free tier hosts the static export at
+`https://freealternatives.prayush.dev`; the build stays host-agnostic.
 
-- Build command: `npm run build`; output directory: `out/`.
-- Production deploys from `main`; pull requests get preview URLs.
-- HTTPS, immutable caching for hashed assets, and a short cache for HTML.
-- `robots.txt` and `sitemap.xml` are generated at build time from the production domain.
-- A post-deploy smoke check asserts HTTP 200, the expected page title, and the catalog count.
-- Rollback is a redeploy of the previous successful commit; no database migration is involved.
+- Build command: `npm run verify`; output directory: `out/`. The deploy uploads the directory that
+  the same command built, so the gate and the published artifact cannot diverge.
+- Production deploys from `main`; pull requests get branch-alias preview URLs and a comment on the
+  pull request. Fork pull requests skip the deploy because they do not receive repository secrets.
+- `wrangler.toml` records the Pages project name and output directory. Credentials come from the
+  `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` repository secrets and are never committed.
+- HTTPS is terminated at Cloudflare's edge with an automatically managed certificate. The custom
+  domain is a proxied CNAME to `free-alternatives.pages.dev`, created when the domain is attached to
+  the project.
+- Rollback is a dashboard rollback to a previous deployment, or a revert commit on `main`; no
+  database migration is involved.
+- Still outstanding for M6: `robots.txt` and `sitemap.xml` from the production domain, immutable
+  caching rules for hashed assets, and the post-deploy smoke check.
 
 ## Security and privacy
 

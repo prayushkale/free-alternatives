@@ -11,6 +11,9 @@ out/
 *.tsbuildinfo
 next-env.d.ts
 
+# Cloudflare Wrangler state
+.wrangler/
+
 # Test output
 coverage/
 .vitest/

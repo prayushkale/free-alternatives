@@ -54,10 +54,28 @@ days. That directory holds the trace from `trace: 'on-first-retry'` and any othe
 CI uses the `github` reporter, which writes annotations instead of an HTML report, so no
 `playwright-report/` directory is produced and the upload must target `test-results/`.
 
+## Deployment workflow
+
+`.github/workflows/deploy.yml` is separate from the merge gate. It runs on every pull request and
+on pushes to `main`, repeats `npm run verify`, and only then uploads the built `out/` directory to
+Cloudflare Pages with Wrangler.
+
+| Event                       | Result                                                         |
+| --------------------------- | -------------------------------------------------------------- |
+| Push to `main`              | Production deploy at `https://freealternatives.prayush.dev`    |
+| Pull request from this repo | Preview alias on the branch plus a comment on the pull request |
+| Pull request from a fork    | No deploy; fork runs do not receive repository secrets         |
+
+The deploy job has `contents: read` and `pull-requests: write`. Its concurrency group cancels a
+superseded preview run and queues production runs, so the newest `main` commit wins. It stops before
+uploading if `npm run verify` fails.
+
 ## Cost and secrets
 
 - GitHub-hosted `ubuntu-latest` runners on the repository's free Actions allowance.
-- No secret is used. The workflow only reads the repository; `permissions` is `contents: read`.
+- `ci.yml` uses no secret; it only reads the repository and sets `permissions: contents: read`.
+- `deploy.yml` reads `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` from repository secrets.
+  Neither value is committed; both are documented in `README.md`.
 - `NEXT_TELEMETRY_DISABLED=1` keeps the build quiet and free of telemetry.
 - Concurrent runs for the same pull request are cancelled, so a superseded push does not hold a
   runner.
