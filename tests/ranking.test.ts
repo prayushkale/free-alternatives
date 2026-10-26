@@ -298,6 +298,33 @@ describe('ranking engine', () => {
     expect(factor(result, 'coverage').reason).toContain('3 of 4');
   });
 
+  it('ranks a full-coverage alternative above a lookalike that covers less', () => {
+    const shared = {
+      name: 'Same tool',
+      license: 'MIT' as const,
+      selfHostable: true,
+      pricingModel: 'free' as const,
+      capabilities: ['sync', 'offline', 'export'],
+      repo: okRepo(),
+    };
+    const full = rankingInput({
+      ...shared,
+      slug: 'full-coverage',
+      covers: ['sync', 'offline', 'export'],
+    });
+    const partial = rankingInput({ ...shared, slug: 'partial-coverage', covers: ['sync'] });
+    const fullResult = scoreAlternative(full);
+    const partialResult = scoreAlternative(partial);
+
+    expect(factor(fullResult, 'coverage').ratio).toBe(1);
+    expect(factor(partialResult, 'coverage').ratio).toBeCloseTo(1 / 3, 4);
+    expect(fullResult.score).toBeGreaterThan(partialResult.score);
+    expect(rankAlternatives([partial, full]).map((item) => item.slug)).toEqual([
+      'full-coverage',
+      'partial-coverage',
+    ]);
+  });
+
   it('marks coverage unavailable when capabilities are not curated', () => {
     const noAlternativeTags = scoreAlternative(rankingInput({ covers: undefined }));
     const noPaidTags = scoreAlternative(rankingInput({ capabilities: undefined }));

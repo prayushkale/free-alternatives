@@ -12,7 +12,15 @@
         "amount": "$22.99/mo",
         "currency": "USD"
       },
-      "description": "Raster image editor for photo retouching and digital compositing."
+      "description": "Raster image editor for photo retouching and digital compositing.",
+      "capabilities": [
+        "raster-editing",
+        "layer-editing",
+        "photo-retouching",
+        "digital-painting",
+        "compositing",
+        "psd-support"
+      ]
     },
     {
       "slug": "adobe-illustrator",
@@ -24,7 +32,15 @@
         "amount": "$22.99/mo",
         "currency": "USD"
       },
-      "description": "Vector graphics editor for logos, icons, and illustration work."
+      "description": "Vector graphics editor for logos, icons, and illustration work.",
+      "capabilities": [
+        "vector-editing",
+        "bezier-paths",
+        "svg-editing",
+        "typography",
+        "print-ready-output",
+        "illustration"
+      ]
     },
     {
       "slug": "figma-professional",
@@ -36,7 +52,15 @@
         "amount": "$16/mo",
         "currency": "USD"
       },
-      "description": "Collaborative interface design and prototyping for product teams."
+      "description": "Collaborative interface design and prototyping for product teams.",
+      "capabilities": [
+        "real-time-collaboration",
+        "interface-design",
+        "interface-prototyping",
+        "vector-editing",
+        "component-library",
+        "design-handoff"
+      ]
     },
     {
       "slug": "sketch",
@@ -48,7 +72,15 @@
         "amount": "$10/mo",
         "currency": "USD"
       },
-      "description": "Mac design app for interfaces, icons, and interactive prototypes."
+      "description": "Mac design app for interfaces, icons, and interactive prototypes.",
+      "capabilities": [
+        "interface-design",
+        "interface-prototyping",
+        "vector-editing",
+        "component-library",
+        "macos-native",
+        "plugins"
+      ]
     },
     {
       "slug": "coreldraw-graphics-suite",
@@ -60,7 +92,15 @@
         "amount": "$55/mo",
         "currency": "USD"
       },
-      "description": "Vector illustration and layout suite for graphics professionals."
+      "description": "Vector illustration and layout suite for graphics professionals.",
+      "capabilities": [
+        "vector-editing",
+        "page-layout",
+        "print-ready-output",
+        "raster-editing",
+        "typography",
+        "illustration"
+      ]
     },
     {
       "slug": "adobe-lightroom",
@@ -72,7 +112,15 @@
         "amount": "$11.99/mo",
         "currency": "USD"
       },
-      "description": "Photo workflow app for organising, editing, and syncing raw images."
+      "description": "Photo workflow app for organising, editing, and syncing raw images.",
+      "capabilities": [
+        "raw-processing",
+        "photo-library",
+        "non-destructive-editing",
+        "batch-editing",
+        "cloud-sync",
+        "presets"
+      ]
     },
     {
       "slug": "adobe-audition",
@@ -84,7 +132,15 @@
         "amount": "$22.99/mo",
         "currency": "USD"
       },
-      "description": "Audio workstation for recording, mixing, and restoring podcasts."
+      "description": "Audio workstation for recording, mixing, and restoring podcasts.",
+      "capabilities": [
+        "multi-track-editing",
+        "audio-recording",
+        "audio-restoration",
+        "audio-mixing",
+        "podcast-workflow",
+        "spectral-analysis"
+      ]
     },
     {
       "slug": "cinema-4d",
@@ -96,7 +152,15 @@
         "amount": "from $109/mo",
         "currency": "USD"
       },
-      "description": "3D modelling, animation, and motion graphics application."
+      "description": "3D modelling, animation, and motion graphics application.",
+      "capabilities": [
+        "3d-modelling",
+        "3d-animation",
+        "motion-graphics",
+        "rendering",
+        "procedural-modelling",
+        "simulation"
+      ]
     },
     {
       "slug": "autodesk-maya",
@@ -108,7 +172,15 @@
         "amount": "from $235/mo",
         "currency": "USD"
       },
-      "description": "3D animation, modelling, simulation, and rendering software."
+      "description": "3D animation, modelling, simulation, and rendering software.",
+      "capabilities": [
+        "3d-modelling",
+        "3d-animation",
+        "rigging",
+        "simulation",
+        "rendering",
+        "scripting"
+      ]
     },
     {
       "slug": "adobe-premiere-pro",
@@ -120,7 +192,15 @@
         "amount": "$22.99/mo",
         "currency": "USD"
       },
-      "description": "Non-linear video editor for film, broadcast, and online video."
+      "description": "Non-linear video editor for film, broadcast, and online video.",
+      "capabilities": [
+        "non-linear-editing",
+        "multi-track-timeline",
+        "video-effects",
+        "colour-grading",
+        "audio-mixing",
+        "broadcast-formats"
+      ]
     },
     {
       "slug": "adobe-after-effects",
@@ -132,7 +212,15 @@
         "amount": "$22.99/mo",
         "currency": "USD"
       },
-      "description": "Motion graphics and visual effects compositing for video."
+      "description": "Motion graphics and visual effects compositing for video.",
+      "capabilities": [
+        "motion-graphics",
+        "visual-effects",
+        "compositing",
+        "keyframe-animation",
+        "video-editing",
+        "3d-integration"
+      ]
     },
     {
       "slug": "camtasia",
@@ -144,7 +232,15 @@
         "amount": "from $299.99",
         "currency": "USD"
       },
-      "description": "Screen recorder and video editor for tutorials and presentations."
+      "description": "Screen recorder and video editor for tutorials and presentations.",
+      "capabilities": [
+        "screen-recording",
+        "video-editing",
+        "screen-annotations",
+        "webcam-capture",
+        "video-tutorials",
+        "interactive-quizzes"
+      ]
     },
     {
       "slug": "microsoft-365",
@@ -156,7 +252,15 @@
         "amount": "$12.50/user/mo",
         "currency": "USD"
       },
-      "description": "Suite of office apps, cloud storage, and email for teams and families."
+      "description": "Suite of office apps, cloud storage, and email for teams and families.",
+      "capabilities": [
+        "documents",
+        "spreadsheets",
+        "presentations",
+        "email",
+        "cloud-storage",
+        "real-time-collaboration"
+      ]
     },
     {
       "slug": "google-workspace",
@@ -168,7 +272,15 @@
         "amount": "$7.20/user/mo",
         "currency": "USD"
       },
-      "description": "Business suite of email, documents, meetings, and cloud storage."
+      "description": "Business suite of email, documents, meetings, and cloud storage.",
+      "capabilities": [
+        "documents",
+        "spreadsheets",
+        "presentations",
+        "email",
+        "cloud-storage",
+        "real-time-collaboration"
+      ]
     },
     {
       "slug": "adobe-acrobat-pro",
@@ -180,7 +292,15 @@
         "amount": "$19.99/mo",
         "currency": "USD"
       },
-      "description": "PDF editor for forms, signatures, and document conversion."
+      "description": "PDF editor for forms, signatures, and document conversion.",
+      "capabilities": [
+        "pdf-editing",
+        "pdf-forms",
+        "e-signatures",
+        "pdf-conversion",
+        "ocr",
+        "pdf-annotation"
+      ]
     },
     {
       "slug": "microsoft-visio",
@@ -192,7 +312,15 @@
         "amount": "$5/user/mo",
         "currency": "USD"
       },
-      "description": "Diagramming tool for flowcharts, org charts, and process maps."
+      "description": "Diagramming tool for flowcharts, org charts, and process maps.",
+      "capabilities": [
+        "diagramming",
+        "flowcharts",
+        "org-charts",
+        "process-mapping",
+        "stencils",
+        "team-collaboration"
+      ]
     },
     {
       "slug": "grammarly-premium",
@@ -204,7 +332,15 @@
         "amount": "$12/mo",
         "currency": "USD"
       },
-      "description": "Writing assistant for grammar, clarity, and tone suggestions."
+      "description": "Writing assistant for grammar, clarity, and tone suggestions.",
+      "capabilities": [
+        "grammar-checking",
+        "style-suggestions",
+        "tone-detection",
+        "plagiarism-detection",
+        "browser-extension",
+        "editor-integration"
+      ]
     },
     {
       "slug": "notion",
@@ -216,7 +352,15 @@
         "amount": "$10/user/mo",
         "currency": "USD"
       },
-      "description": "All-in-one workspace for notes, docs, databases, and project planning."
+      "description": "All-in-one workspace for notes, docs, databases, and project planning.",
+      "capabilities": [
+        "notes",
+        "documents",
+        "databases",
+        "project-boards",
+        "wikis",
+        "real-time-collaboration"
+      ]
     },
     {
       "slug": "trello",
@@ -228,7 +372,15 @@
         "amount": "$5/user/mo",
         "currency": "USD"
       },
-      "description": "Kanban-style boards for organising tasks and team projects."
+      "description": "Kanban-style boards for organising tasks and team projects.",
+      "capabilities": [
+        "kanban-boards",
+        "task-management",
+        "team-collaboration",
+        "automation",
+        "checklists",
+        "file-attachments"
+      ]
     },
     {
       "slug": "calendly-standard",
@@ -240,7 +392,14 @@
         "amount": "$10/seat/mo",
         "currency": "USD"
       },
-      "description": "Scheduling automation for meetings and team booking links."
+      "description": "Scheduling automation for meetings and team booking links.",
+      "capabilities": [
+        "booking-links",
+        "calendar-sync",
+        "appointment-reminders",
+        "team-scheduling",
+        "custom-availability"
+      ]
     },
     {
       "slug": "evernote-personal",
@@ -252,7 +411,15 @@
         "amount": "$10.83/mo",
         "currency": "USD"
       },
-      "description": "Note-taking app for capturing, organising, and syncing notes."
+      "description": "Note-taking app for capturing, organising, and syncing notes.",
+      "capabilities": [
+        "note-capture",
+        "note-organising",
+        "cross-device-sync",
+        "web-clipping",
+        "full-text-search",
+        "file-attachments"
+      ]
     },
     {
       "slug": "asana-premium",
@@ -264,7 +431,15 @@
         "amount": "$10.99/user/mo",
         "currency": "USD"
       },
-      "description": "Project and task management for teams with timelines and goals."
+      "description": "Project and task management for teams with timelines and goals.",
+      "capabilities": [
+        "task-management",
+        "project-timelines",
+        "kanban-boards",
+        "team-collaboration",
+        "goals-tracking",
+        "workflow-automation"
+      ]
     },
     {
       "slug": "salesforce-sales-cloud",
@@ -276,7 +451,15 @@
         "amount": "$25/user/mo",
         "currency": "USD"
       },
-      "description": "Customer relationship management for sales pipelines and accounts."
+      "description": "Customer relationship management for sales pipelines and accounts.",
+      "capabilities": [
+        "contact-management",
+        "sales-pipeline",
+        "deal-tracking",
+        "reporting",
+        "workflow-automation",
+        "email-integration"
+      ]
     },
     {
       "slug": "1password-families",
@@ -288,7 +471,15 @@
         "amount": "$4.99/mo",
         "currency": "USD"
       },
-      "description": "Password manager for up to five family members with shared vaults."
+      "description": "Password manager for up to five family members with shared vaults.",
+      "capabilities": [
+        "password-vault",
+        "autofill",
+        "cross-device-sync",
+        "shared-vaults",
+        "password-generator",
+        "breach-monitoring"
+      ]
     },
     {
       "slug": "lastpass-premium",
@@ -300,7 +491,15 @@
         "amount": "$3/mo",
         "currency": "USD"
       },
-      "description": "Cloud password manager with cross-device sync and sharing."
+      "description": "Cloud password manager with cross-device sync and sharing.",
+      "capabilities": [
+        "password-vault",
+        "autofill",
+        "cross-device-sync",
+        "shared-vaults",
+        "password-generator",
+        "breach-monitoring"
+      ]
     },
     {
       "slug": "dashlane-premium",
@@ -312,7 +511,15 @@
         "amount": "$4.99/mo",
         "currency": "USD"
       },
-      "description": "Password manager with autofill, breach alerts, and VPN features."
+      "description": "Password manager with autofill, breach alerts, and VPN features.",
+      "capabilities": [
+        "password-vault",
+        "autofill",
+        "cross-device-sync",
+        "shared-vaults",
+        "breach-monitoring",
+        "vpn"
+      ]
     },
     {
       "slug": "nordvpn",
@@ -324,7 +531,15 @@
         "amount": "$12.99/mo",
         "currency": "USD"
       },
-      "description": "Virtual private network for encrypted browsing and geo-unblocking."
+      "description": "Virtual private network for encrypted browsing and geo-unblocking.",
+      "capabilities": [
+        "encrypted-tunnel",
+        "vpn-protocols",
+        "kill-switch",
+        "server-network",
+        "geo-unblocking",
+        "cross-platform-clients"
+      ]
     },
     {
       "slug": "malwarebytes-premium",
@@ -336,7 +551,15 @@
         "amount": "$4.99/mo",
         "currency": "USD"
       },
-      "description": "Anti-malware protection for devices with real-time scanning."
+      "description": "Anti-malware protection for devices with real-time scanning.",
+      "capabilities": [
+        "real-time-scanning",
+        "malware-detection",
+        "ransomware-protection",
+        "web-protection",
+        "scheduled-scans",
+        "quarantine"
+      ]
     },
     {
       "slug": "google-photos",
@@ -348,7 +571,15 @@
         "amount": "$9.99/mo",
         "currency": "USD"
       },
-      "description": "Cloud photo library with backup, search, and sharing features."
+      "description": "Cloud photo library with backup, search, and sharing features.",
+      "capabilities": [
+        "photo-backup",
+        "photo-search",
+        "face-grouping",
+        "sharing-albums",
+        "mobile-apps",
+        "video-support"
+      ]
     },
     {
       "slug": "icloud-plus-2-tb",
@@ -360,7 +591,15 @@
         "amount": "$9.99/mo",
         "currency": "USD"
       },
-      "description": "Cloud storage and backup for Apple devices, photos, and files."
+      "description": "Cloud storage and backup for Apple devices, photos, and files.",
+      "capabilities": [
+        "cloud-storage",
+        "file-sync",
+        "photo-backup",
+        "device-backup",
+        "sharing",
+        "end-to-end-encryption"
+      ]
     },
     {
       "slug": "dropbox-plus",
@@ -372,7 +611,15 @@
         "amount": "$11.99/mo",
         "currency": "USD"
       },
-      "description": "Cloud file storage, sync, and sharing for individuals and teams."
+      "description": "Cloud file storage, sync, and sharing for individuals and teams.",
+      "capabilities": [
+        "cloud-storage",
+        "file-sync",
+        "file-sharing",
+        "version-history",
+        "desktop-client",
+        "mobile-apps"
+      ]
     },
     {
       "slug": "google-one-2-tb",
@@ -384,7 +631,15 @@
         "amount": "$9.99/mo",
         "currency": "USD"
       },
-      "description": "Cloud storage plan shared across Google services and devices."
+      "description": "Cloud storage plan shared across Google services and devices.",
+      "capabilities": [
+        "cloud-storage",
+        "file-sync",
+        "file-sharing",
+        "version-history",
+        "photo-backup",
+        "mobile-apps"
+      ]
     },
     {
       "slug": "microsoft-onedrive",
@@ -396,7 +651,15 @@
         "amount": "$6.99/mo",
         "currency": "USD"
       },
-      "description": "Cloud file storage and sync built into Microsoft accounts."
+      "description": "Cloud file storage and sync built into Microsoft accounts.",
+      "capabilities": [
+        "cloud-storage",
+        "file-sync",
+        "file-sharing",
+        "version-history",
+        "microsoft-365-integration",
+        "mobile-apps"
+      ]
     },
     {
       "slug": "fathom-analytics",
@@ -408,7 +671,15 @@
         "amount": "$15/mo",
         "currency": "USD"
       },
-      "description": "Privacy-focused website analytics with simple, readable reports."
+      "description": "Privacy-focused website analytics with simple, readable reports.",
+      "capabilities": [
+        "pageview-analytics",
+        "privacy-first",
+        "cookie-free",
+        "custom-events",
+        "referrer-tracking",
+        "public-dashboards"
+      ]
     },
     {
       "slug": "plausible-business",
@@ -420,7 +691,15 @@
         "amount": "$9/mo",
         "currency": "USD"
       },
-      "description": "Lightweight, privacy-friendly website analytics without cookies."
+      "description": "Lightweight, privacy-friendly website analytics without cookies.",
+      "capabilities": [
+        "pageview-analytics",
+        "privacy-first",
+        "cookie-free",
+        "custom-events",
+        "funnels",
+        "team-dashboards"
+      ]
     },
     {
       "slug": "google-analytics-360",
@@ -432,7 +711,15 @@
         "amount": "from $50,000",
         "currency": "USD"
       },
-      "description": "Enterprise web analytics with advanced attribution and reporting."
+      "description": "Enterprise web analytics with advanced attribution and reporting.",
+      "capabilities": [
+        "pageview-analytics",
+        "custom-events",
+        "attribution",
+        "audience-segmentation",
+        "reporting",
+        "bigquery-export"
+      ]
     },
     {
       "slug": "mixpanel",
@@ -444,7 +731,15 @@
         "amount": "$28/mo",
         "currency": "USD"
       },
-      "description": "Product analytics for tracking user events, funnels, and retention."
+      "description": "Product analytics for tracking user events, funnels, and retention.",
+      "capabilities": [
+        "event-tracking",
+        "funnels",
+        "retention-analysis",
+        "user-profiles",
+        "cohort-analysis",
+        "data-export"
+      ]
     },
     {
       "slug": "hotjar",
@@ -456,7 +751,15 @@
         "amount": "$39/mo",
         "currency": "USD"
       },
-      "description": "Heatmaps, session recordings, and surveys for website behaviour."
+      "description": "Heatmaps, session recordings, and surveys for website behaviour.",
+      "capabilities": [
+        "heatmaps",
+        "session-recordings",
+        "surveys",
+        "feedback-widgets",
+        "funnel-analysis",
+        "user-feedback"
+      ]
     },
     {
       "slug": "zapier-professional",
@@ -468,7 +771,15 @@
         "amount": "$29.99/mo",
         "currency": "USD"
       },
-      "description": "Workflow automation connecting apps without writing code."
+      "description": "Workflow automation connecting apps without writing code.",
+      "capabilities": [
+        "app-integrations",
+        "multi-step-workflows",
+        "triggers-and-actions",
+        "scheduled-workflows",
+        "conditional-logic",
+        "webhooks"
+      ]
     },
     {
       "slug": "make-core",
@@ -480,7 +791,15 @@
         "amount": "$10.59/mo",
         "currency": "USD"
       },
-      "description": "Visual automation platform for multi-step app workflows."
+      "description": "Visual automation platform for multi-step app workflows.",
+      "capabilities": [
+        "app-integrations",
+        "visual-builder",
+        "multi-step-workflows",
+        "triggers-and-actions",
+        "scheduled-workflows",
+        "conditional-logic"
+      ]
     },
     {
       "slug": "ifttt-pro",
@@ -492,7 +811,15 @@
         "amount": "$3.99/mo",
         "currency": "USD"
       },
-      "description": "Consumer automation that links apps, devices, and web services."
+      "description": "Consumer automation that links apps, devices, and web services.",
+      "capabilities": [
+        "app-integrations",
+        "triggers-and-actions",
+        "consumer-devices",
+        "scheduled-workflows",
+        "webhooks",
+        "mobile-app"
+      ]
     },
     {
       "slug": "microsoft-power-automate",
@@ -504,7 +831,15 @@
         "amount": "$15/user/mo",
         "currency": "USD"
       },
-      "description": "Workflow automation across Microsoft and third-party services."
+      "description": "Workflow automation across Microsoft and third-party services.",
+      "capabilities": [
+        "app-integrations",
+        "multi-step-workflows",
+        "conditional-logic",
+        "approval-flows",
+        "microsoft-365-integration",
+        "webhooks"
+      ]
     },
     {
       "slug": "pipedream",
@@ -516,7 +851,15 @@
         "amount": "$29/mo",
         "currency": "USD"
       },
-      "description": "Developer automation platform for event-driven workflows and APIs."
+      "description": "Developer automation platform for event-driven workflows and APIs.",
+      "capabilities": [
+        "app-integrations",
+        "event-driven-workflows",
+        "code-steps",
+        "webhooks",
+        "scheduled-workflows",
+        "api-integration"
+      ]
     },
     {
       "slug": "unity-pro",
@@ -528,7 +871,15 @@
         "amount": "$183/mo",
         "currency": "USD"
       },
-      "description": "Game engine and editor for 2D, 3D, and interactive experiences."
+      "description": "Game engine and editor for 2D, 3D, and interactive experiences.",
+      "capabilities": [
+        "2d-game-engine",
+        "3d-game-engine",
+        "visual-editor",
+        "scripting",
+        "asset-pipeline",
+        "console-export"
+      ]
     },
     {
       "slug": "github-copilot",
@@ -540,7 +891,15 @@
         "amount": "$10/mo",
         "currency": "USD"
       },
-      "description": "AI code completion and chat assistance inside the editor."
+      "description": "AI code completion and chat assistance inside the editor.",
+      "capabilities": [
+        "code-completion",
+        "ai-chat",
+        "editor-integration",
+        "multi-language-support",
+        "context-awareness",
+        "code-generation"
+      ]
     },
     {
       "slug": "intellij-idea-ultimate",
@@ -552,7 +911,15 @@
         "amount": "$16.90/mo",
         "currency": "USD"
       },
-      "description": "Full-featured IDE for Java, Kotlin, and enterprise development."
+      "description": "Full-featured IDE for Java, Kotlin, and enterprise development.",
+      "capabilities": [
+        "code-editor",
+        "refactoring",
+        "debugger",
+        "version-control-integration",
+        "plugin-ecosystem",
+        "database-tools"
+      ]
     },
     {
       "slug": "postman-pro",
@@ -564,7 +931,15 @@
         "amount": "$14/user/mo",
         "currency": "USD"
       },
-      "description": "API client and collaboration platform for requests and testing."
+      "description": "API client and collaboration platform for requests and testing.",
+      "capabilities": [
+        "api-requests",
+        "api-testing",
+        "collections",
+        "team-collaboration",
+        "mock-servers",
+        "environment-variables"
+      ]
     },
     {
       "slug": "sentry-team",
@@ -576,7 +951,15 @@
         "amount": "$26/mo",
         "currency": "USD"
       },
-      "description": "Error monitoring and performance tracing for production applications."
+      "description": "Error monitoring and performance tracing for production applications.",
+      "capabilities": [
+        "error-tracking",
+        "performance-tracing",
+        "stack-traces",
+        "alerting",
+        "release-tracking",
+        "session-replay"
+      ]
     },
     {
       "slug": "autocad-lt",
@@ -588,7 +971,15 @@
         "amount": "$60/mo",
         "currency": "USD"
       },
-      "description": "2D drafting and documentation software for CAD drawings."
+      "description": "2D drafting and documentation software for CAD drawings.",
+      "capabilities": [
+        "2d-drafting",
+        "cad-drawings",
+        "layers-and-blocks",
+        "dimensioning",
+        "dwg-support",
+        "technical-documentation"
+      ]
     },
     {
       "slug": "solidworks",
@@ -600,7 +991,15 @@
         "amount": "from $4,000",
         "currency": "USD"
       },
-      "description": "Parametric 3D CAD for mechanical design and product development."
+      "description": "Parametric 3D CAD for mechanical design and product development.",
+      "capabilities": [
+        "parametric-3d-cad",
+        "mechanical-design",
+        "assemblies",
+        "constraint-modelling",
+        "drawings",
+        "simulation"
+      ]
     },
     {
       "slug": "matlab",
@@ -612,7 +1011,15 @@
         "amount": "$110/mo",
         "currency": "USD"
       },
-      "description": "Numerical computing environment for modelling, analysis, and simulation."
+      "description": "Numerical computing environment for modelling, analysis, and simulation.",
+      "capabilities": [
+        "numerical-computing",
+        "matrix-operations",
+        "plotting",
+        "simulation",
+        "scripting",
+        "toolboxes"
+      ]
     },
     {
       "slug": "ansys",
@@ -624,7 +1031,15 @@
         "amount": "from $4,000",
         "currency": "USD"
       },
-      "description": "Finite element analysis and simulation suite for engineering design."
+      "description": "Finite element analysis and simulation suite for engineering design.",
+      "capabilities": [
+        "finite-element-analysis",
+        "structural-analysis",
+        "thermal-analysis",
+        "fluid-dynamics",
+        "multiphysics",
+        "simulation"
+      ]
     },
     {
       "slug": "altium-designer",
@@ -636,7 +1051,15 @@
         "amount": "from $9,000",
         "currency": "USD"
       },
-      "description": "PCB design software for schematic capture and board layout."
+      "description": "PCB design software for schematic capture and board layout.",
+      "capabilities": [
+        "schematic-capture",
+        "pcb-layout",
+        "component-libraries",
+        "design-rules",
+        "bom-generation",
+        "circuit-simulation"
+      ]
     },
     {
       "slug": "microsoft-outlook",
@@ -648,7 +1071,15 @@
         "amount": "$12.50/user/mo",
         "currency": "USD"
       },
-      "description": "Email, calendar, and contacts client for Microsoft accounts."
+      "description": "Email, calendar, and contacts client for Microsoft accounts.",
+      "capabilities": [
+        "email-client",
+        "calendar",
+        "contacts",
+        "email-search",
+        "offline-access",
+        "exchange-support"
+      ]
     },
     {
       "slug": "slack",
@@ -660,7 +1091,15 @@
         "amount": "$7.25/user/mo",
         "currency": "USD"
       },
-      "description": "Team chat with channels, calls, and app integrations."
+      "description": "Team chat with channels, calls, and app integrations.",
+      "capabilities": [
+        "team-chat",
+        "channels",
+        "direct-messages",
+        "video-calls",
+        "app-integrations",
+        "file-sharing"
+      ]
     },
     {
       "slug": "zoom-pro",
@@ -672,7 +1111,15 @@
         "amount": "$13.33/mo",
         "currency": "USD"
       },
-      "description": "Video meetings, webinars, and screen sharing for teams."
+      "description": "Video meetings, webinars, and screen sharing for teams.",
+      "capabilities": [
+        "video-meetings",
+        "screen-sharing",
+        "webinars",
+        "meeting-recording",
+        "virtual-backgrounds",
+        "calendar-integration"
+      ]
     },
     {
       "slug": "microsoft-teams",
@@ -684,7 +1131,15 @@
         "amount": "$4/user/mo",
         "currency": "USD"
       },
-      "description": "Team chat, meetings, and file collaboration in Microsoft 365."
+      "description": "Team chat, meetings, and file collaboration in Microsoft 365.",
+      "capabilities": [
+        "team-chat",
+        "channels",
+        "video-meetings",
+        "file-collaboration",
+        "microsoft-365-integration",
+        "app-integrations"
+      ]
     },
     {
       "slug": "discord-nitro",
@@ -696,7 +1151,15 @@
         "amount": "$9.99/mo",
         "currency": "USD"
       },
-      "description": "Community chat and voice with enhanced uploads and streaming."
+      "description": "Community chat and voice with enhanced uploads and streaming.",
+      "capabilities": [
+        "community-chat",
+        "voice-channels",
+        "video-streaming",
+        "file-sharing",
+        "screen-sharing",
+        "bots-and-integrations"
+      ]
     },
     {
       "slug": "endnote",
@@ -708,7 +1171,15 @@
         "amount": "from $249.95",
         "currency": "USD"
       },
-      "description": "Reference management software for citations and bibliographies."
+      "description": "Reference management software for citations and bibliographies.",
+      "capabilities": [
+        "reference-library",
+        "citation-insertion",
+        "bibliography-generation",
+        "pdf-annotation",
+        "word-integration",
+        "cloud-sync"
+      ]
     },
     {
       "slug": "mendeley",
@@ -720,7 +1191,15 @@
         "amount": "$4.99/mo",
         "currency": "USD"
       },
-      "description": "Reference manager with citation tools and a research paper library."
+      "description": "Reference manager with citation tools and a research paper library.",
+      "capabilities": [
+        "reference-library",
+        "citation-insertion",
+        "bibliography-generation",
+        "pdf-annotation",
+        "word-integration",
+        "cloud-sync"
+      ]
     },
     {
       "slug": "notability",
@@ -732,7 +1211,15 @@
         "amount": "$2.99/mo",
         "currency": "USD"
       },
-      "description": "Note-taking and annotation app for classes and meetings."
+      "description": "Note-taking and annotation app for classes and meetings.",
+      "capabilities": [
+        "handwriting-notes",
+        "pdf-annotation",
+        "audio-recording",
+        "cloud-sync",
+        "stylus-support",
+        "note-organising"
+      ]
     },
     {
       "slug": "adobe-captivate",
@@ -744,7 +1231,15 @@
         "amount": "$33.99/mo",
         "currency": "USD"
       },
-      "description": "Authoring tool for interactive e-learning modules and quizzes."
+      "description": "Authoring tool for interactive e-learning modules and quizzes.",
+      "capabilities": [
+        "interactive-quizzes",
+        "e-learning-authoring",
+        "screen-recording",
+        "scorm-export",
+        "responsive-content",
+        "video-integration"
+      ]
     }
   ],
   "alternatives": [
@@ -762,7 +1257,15 @@
       "sourceUrl": "https://gitlab.gnome.org/GNOME/gimp",
       "verifiedAt": "2026-10-24",
       "replaces": ["adobe-photoshop"],
-      "featured": true
+      "featured": true,
+      "covers": [
+        "raster-editing",
+        "layer-editing",
+        "photo-retouching",
+        "digital-painting",
+        "compositing",
+        "psd-support"
+      ]
     },
     {
       "slug": "krita",
@@ -778,7 +1281,8 @@
       "sourceUrl": "https://invent.kde.org/graphics/krita",
       "verifiedAt": "2026-10-24",
       "replaces": ["adobe-photoshop"],
-      "featured": false
+      "featured": false,
+      "covers": ["raster-editing", "layer-editing", "digital-painting", "compositing"]
     },
     {
       "slug": "photopea",
@@ -793,7 +1297,15 @@
       "sourceUrl": "https://www.photopea.com",
       "verifiedAt": "2026-10-24",
       "replaces": ["adobe-photoshop"],
-      "featured": false
+      "featured": false,
+      "covers": [
+        "raster-editing",
+        "layer-editing",
+        "photo-retouching",
+        "digital-painting",
+        "compositing",
+        "psd-support"
+      ]
     },
     {
       "slug": "inkscape",
@@ -809,7 +1321,16 @@
       "sourceUrl": "https://gitlab.com/inkscape/inkscape",
       "verifiedAt": "2026-10-24",
       "replaces": ["adobe-illustrator", "coreldraw-graphics-suite"],
-      "featured": false
+      "featured": false,
+      "covers": [
+        "vector-editing",
+        "bezier-paths",
+        "svg-editing",
+        "typography",
+        "print-ready-output",
+        "illustration",
+        "page-layout"
+      ]
     },
     {
       "slug": "graphite",
@@ -825,7 +1346,16 @@
       "sourceUrl": "https://github.com/GraphiteEditor/Graphite",
       "verifiedAt": "2026-10-24",
       "replaces": ["adobe-illustrator", "coreldraw-graphics-suite"],
-      "featured": false
+      "featured": false,
+      "covers": [
+        "vector-editing",
+        "bezier-paths",
+        "svg-editing",
+        "illustration",
+        "typography",
+        "page-layout",
+        "raster-editing"
+      ]
     },
     {
       "slug": "penpot",
@@ -841,7 +1371,19 @@
       "sourceUrl": "https://github.com/penpot/penpot",
       "verifiedAt": "2026-10-24",
       "replaces": ["figma-professional", "sketch", "adobe-illustrator", "coreldraw-graphics-suite"],
-      "featured": true
+      "featured": true,
+      "covers": [
+        "vector-editing",
+        "bezier-paths",
+        "svg-editing",
+        "typography",
+        "illustration",
+        "real-time-collaboration",
+        "interface-design",
+        "interface-prototyping",
+        "component-library",
+        "design-handoff"
+      ]
     },
     {
       "slug": "plasmic",
@@ -857,7 +1399,15 @@
       "sourceUrl": "https://github.com/plasmicapp/plasmic",
       "verifiedAt": "2026-10-24",
       "replaces": ["figma-professional", "sketch"],
-      "featured": false
+      "featured": false,
+      "covers": [
+        "interface-design",
+        "interface-prototyping",
+        "vector-editing",
+        "component-library",
+        "real-time-collaboration",
+        "design-handoff"
+      ]
     },
     {
       "slug": "quant-ux",
@@ -873,7 +1423,13 @@
       "sourceUrl": "https://github.com/KlausSchaefers/quant-ux",
       "verifiedAt": "2026-10-24",
       "replaces": ["figma-professional", "sketch"],
-      "featured": false
+      "featured": false,
+      "covers": [
+        "interface-design",
+        "interface-prototyping",
+        "real-time-collaboration",
+        "component-library"
+      ]
     },
     {
       "slug": "darktable",
@@ -889,7 +1445,14 @@
       "sourceUrl": "https://github.com/darktable-org/darktable",
       "verifiedAt": "2026-10-24",
       "replaces": ["adobe-lightroom"],
-      "featured": false
+      "featured": false,
+      "covers": [
+        "raw-processing",
+        "photo-library",
+        "non-destructive-editing",
+        "batch-editing",
+        "presets"
+      ]
     },
     {
       "slug": "rawtherapee",
@@ -905,7 +1468,8 @@
       "sourceUrl": "https://github.com/RawTherapee/RawTherapee",
       "verifiedAt": "2026-10-24",
       "replaces": ["adobe-lightroom"],
-      "featured": false
+      "featured": false,
+      "covers": ["raw-processing", "non-destructive-editing", "batch-editing", "presets"]
     },
     {
       "slug": "digikam",
@@ -921,7 +1485,8 @@
       "sourceUrl": "https://invent.kde.org/graphics/digikam",
       "verifiedAt": "2026-10-24",
       "replaces": ["adobe-lightroom"],
-      "featured": false
+      "featured": false,
+      "covers": ["raw-processing", "photo-library", "batch-editing"]
     },
     {
       "slug": "audacity",
@@ -937,7 +1502,15 @@
       "sourceUrl": "https://github.com/audacity/audacity",
       "verifiedAt": "2026-10-24",
       "replaces": ["adobe-audition"],
-      "featured": false
+      "featured": false,
+      "covers": [
+        "multi-track-editing",
+        "audio-recording",
+        "audio-restoration",
+        "audio-mixing",
+        "podcast-workflow",
+        "spectral-analysis"
+      ]
     },
     {
       "slug": "ardour",
@@ -953,7 +1526,14 @@
       "sourceUrl": "https://github.com/Ardour/ardour",
       "verifiedAt": "2026-10-24",
       "replaces": ["adobe-audition"],
-      "featured": false
+      "featured": false,
+      "covers": [
+        "multi-track-editing",
+        "audio-recording",
+        "audio-mixing",
+        "podcast-workflow",
+        "spectral-analysis"
+      ]
     },
     {
       "slug": "qtractor",
@@ -969,7 +1549,8 @@
       "sourceUrl": "https://github.com/rncbc/qtractor",
       "verifiedAt": "2026-10-24",
       "replaces": ["adobe-audition"],
-      "featured": false
+      "featured": false,
+      "covers": ["multi-track-editing", "audio-recording", "audio-mixing"]
     },
     {
       "slug": "blender",
@@ -985,7 +1566,22 @@
       "sourceUrl": "https://projects.blender.org/blender/blender",
       "verifiedAt": "2026-10-24",
       "replaces": ["cinema-4d", "autodesk-maya", "adobe-after-effects"],
-      "featured": true
+      "featured": true,
+      "covers": [
+        "3d-modelling",
+        "3d-animation",
+        "motion-graphics",
+        "rendering",
+        "procedural-modelling",
+        "simulation",
+        "rigging",
+        "scripting",
+        "visual-effects",
+        "compositing",
+        "keyframe-animation",
+        "video-editing",
+        "3d-integration"
+      ]
     },
     {
       "slug": "bforartists",
@@ -1001,7 +1597,22 @@
       "sourceUrl": "https://github.com/Bforartists/Bforartists",
       "verifiedAt": "2026-10-24",
       "replaces": ["cinema-4d", "autodesk-maya", "adobe-after-effects"],
-      "featured": false
+      "featured": false,
+      "covers": [
+        "3d-modelling",
+        "3d-animation",
+        "motion-graphics",
+        "rendering",
+        "procedural-modelling",
+        "simulation",
+        "rigging",
+        "scripting",
+        "visual-effects",
+        "compositing",
+        "keyframe-animation",
+        "video-editing",
+        "3d-integration"
+      ]
     },
     {
       "slug": "houdini-apprentice",
@@ -1016,7 +1627,21 @@
       "sourceUrl": "https://www.sidefx.com/products/houdini-apprentice/",
       "verifiedAt": "2026-10-24",
       "replaces": ["cinema-4d", "autodesk-maya", "adobe-after-effects"],
-      "featured": false
+      "featured": false,
+      "covers": [
+        "3d-modelling",
+        "3d-animation",
+        "motion-graphics",
+        "rendering",
+        "procedural-modelling",
+        "simulation",
+        "rigging",
+        "scripting",
+        "visual-effects",
+        "compositing",
+        "keyframe-animation",
+        "3d-integration"
+      ]
     },
     {
       "slug": "davinci-resolve",
@@ -1031,7 +1656,20 @@
       "sourceUrl": "https://www.blackmagicdesign.com/products/davinciresolve",
       "verifiedAt": "2026-10-24",
       "replaces": ["adobe-premiere-pro", "adobe-after-effects"],
-      "featured": false
+      "featured": false,
+      "covers": [
+        "non-linear-editing",
+        "multi-track-timeline",
+        "video-effects",
+        "colour-grading",
+        "audio-mixing",
+        "broadcast-formats",
+        "motion-graphics",
+        "visual-effects",
+        "compositing",
+        "keyframe-animation",
+        "video-editing"
+      ]
     },
     {
       "slug": "kdenlive",
@@ -1047,7 +1685,16 @@
       "sourceUrl": "https://invent.kde.org/multimedia/kdenlive",
       "verifiedAt": "2026-10-24",
       "replaces": ["adobe-premiere-pro", "camtasia"],
-      "featured": false
+      "featured": false,
+      "covers": [
+        "non-linear-editing",
+        "multi-track-timeline",
+        "video-effects",
+        "colour-grading",
+        "audio-mixing",
+        "broadcast-formats",
+        "video-editing"
+      ]
     },
     {
       "slug": "shotcut",
@@ -1063,7 +1710,14 @@
       "sourceUrl": "https://github.com/mltframework/shotcut",
       "verifiedAt": "2026-10-24",
       "replaces": ["adobe-premiere-pro", "camtasia"],
-      "featured": false
+      "featured": false,
+      "covers": [
+        "non-linear-editing",
+        "multi-track-timeline",
+        "video-effects",
+        "video-editing",
+        "colour-grading"
+      ]
     },
     {
       "slug": "obs-studio",
@@ -1079,7 +1733,8 @@
       "sourceUrl": "https://github.com/obsproject/obs-studio",
       "verifiedAt": "2026-10-24",
       "replaces": ["camtasia"],
-      "featured": false
+      "featured": false,
+      "covers": ["screen-recording", "webcam-capture", "video-tutorials"]
     },
     {
       "slug": "libreoffice",
@@ -1095,7 +1750,8 @@
       "sourceUrl": "https://git.libreoffice.org/core",
       "verifiedAt": "2026-10-24",
       "replaces": ["microsoft-365", "google-workspace"],
-      "featured": true
+      "featured": true,
+      "covers": ["documents", "spreadsheets", "presentations"]
     },
     {
       "slug": "onlyoffice",
@@ -1111,7 +1767,14 @@
       "sourceUrl": "https://github.com/ONLYOFFICE/DocumentServer",
       "verifiedAt": "2026-10-24",
       "replaces": ["microsoft-365", "google-workspace"],
-      "featured": false
+      "featured": false,
+      "covers": [
+        "documents",
+        "spreadsheets",
+        "presentations",
+        "real-time-collaboration",
+        "cloud-storage"
+      ]
     },
     {
       "slug": "cryptpad",
@@ -1127,7 +1790,14 @@
       "sourceUrl": "https://github.com/cryptpad/cryptpad",
       "verifiedAt": "2026-10-24",
       "replaces": ["microsoft-365", "google-workspace"],
-      "featured": false
+      "featured": false,
+      "covers": [
+        "documents",
+        "spreadsheets",
+        "presentations",
+        "real-time-collaboration",
+        "cloud-storage"
+      ]
     },
     {
       "slug": "stirling-pdf",
@@ -1143,7 +1813,8 @@
       "sourceUrl": "https://github.com/Stirling-Tools/Stirling-PDF",
       "verifiedAt": "2026-10-24",
       "replaces": ["adobe-acrobat-pro"],
-      "featured": false
+      "featured": false,
+      "covers": ["pdf-editing", "pdf-forms", "pdf-annotation", "pdf-conversion", "ocr"]
     },
     {
       "slug": "pdf-arranger",
@@ -1159,7 +1830,8 @@
       "sourceUrl": "https://github.com/pdfarranger/pdfarranger",
       "verifiedAt": "2026-10-24",
       "replaces": ["adobe-acrobat-pro"],
-      "featured": false
+      "featured": false,
+      "covers": ["pdf-editing", "pdf-conversion"]
     },
     {
       "slug": "libreoffice-draw",
@@ -1175,7 +1847,17 @@
       "sourceUrl": "https://git.libreoffice.org/core",
       "verifiedAt": "2026-10-24",
       "replaces": ["adobe-acrobat-pro", "microsoft-visio"],
-      "featured": false
+      "featured": false,
+      "covers": [
+        "pdf-editing",
+        "pdf-annotation",
+        "pdf-conversion",
+        "diagramming",
+        "flowcharts",
+        "org-charts",
+        "process-mapping",
+        "stencils"
+      ]
     },
     {
       "slug": "diagrams-net",
@@ -1191,7 +1873,15 @@
       "sourceUrl": "https://github.com/jgraph/drawio",
       "verifiedAt": "2026-10-24",
       "replaces": ["microsoft-visio"],
-      "featured": false
+      "featured": false,
+      "covers": [
+        "diagramming",
+        "flowcharts",
+        "org-charts",
+        "process-mapping",
+        "stencils",
+        "team-collaboration"
+      ]
     },
     {
       "slug": "excalidraw",
@@ -1207,7 +1897,8 @@
       "sourceUrl": "https://github.com/excalidraw/excalidraw",
       "verifiedAt": "2026-10-24",
       "replaces": ["microsoft-visio"],
-      "featured": false
+      "featured": false,
+      "covers": ["diagramming", "flowcharts", "process-mapping", "team-collaboration"]
     },
     {
       "slug": "languagetool",
@@ -1223,7 +1914,8 @@
       "sourceUrl": "https://github.com/languagetool-org/languagetool",
       "verifiedAt": "2026-10-24",
       "replaces": ["grammarly-premium"],
-      "featured": false
+      "featured": false,
+      "covers": ["grammar-checking", "style-suggestions", "browser-extension", "editor-integration"]
     },
     {
       "slug": "vale",
@@ -1239,7 +1931,8 @@
       "sourceUrl": "https://github.com/errata-ai/vale",
       "verifiedAt": "2026-10-24",
       "replaces": ["grammarly-premium"],
-      "featured": false
+      "featured": false,
+      "covers": ["grammar-checking", "style-suggestions", "editor-integration"]
     },
     {
       "slug": "harper",
@@ -1255,7 +1948,8 @@
       "sourceUrl": "https://github.com/Automattic/harper",
       "verifiedAt": "2026-10-24",
       "replaces": ["grammarly-premium"],
-      "featured": false
+      "featured": false,
+      "covers": ["grammar-checking", "style-suggestions", "editor-integration"]
     },
     {
       "slug": "appflowy",
@@ -1271,7 +1965,20 @@
       "sourceUrl": "https://github.com/AppFlowy-IO/AppFlowy",
       "verifiedAt": "2026-10-24",
       "replaces": ["notion", "trello"],
-      "featured": false
+      "featured": false,
+      "covers": [
+        "notes",
+        "documents",
+        "databases",
+        "project-boards",
+        "wikis",
+        "real-time-collaboration",
+        "kanban-boards",
+        "task-management",
+        "team-collaboration",
+        "checklists",
+        "file-attachments"
+      ]
     },
     {
       "slug": "joplin",
@@ -1287,7 +1994,18 @@
       "sourceUrl": "https://github.com/laurent22/joplin",
       "verifiedAt": "2026-10-24",
       "replaces": ["evernote-personal", "notion"],
-      "featured": false
+      "featured": false,
+      "covers": [
+        "notes",
+        "documents",
+        "note-capture",
+        "note-organising",
+        "cross-device-sync",
+        "web-clipping",
+        "full-text-search",
+        "file-attachments",
+        "real-time-collaboration"
+      ]
     },
     {
       "slug": "logseq",
@@ -1303,7 +2021,18 @@
       "sourceUrl": "https://github.com/logseq/logseq",
       "verifiedAt": "2026-10-24",
       "replaces": ["notion", "evernote-personal"],
-      "featured": false
+      "featured": false,
+      "covers": [
+        "notes",
+        "documents",
+        "project-boards",
+        "wikis",
+        "note-capture",
+        "note-organising",
+        "cross-device-sync",
+        "full-text-search",
+        "file-attachments"
+      ]
     },
     {
       "slug": "siyuan",
@@ -1319,7 +2048,15 @@
       "sourceUrl": "https://github.com/siyuan-note/siyuan",
       "verifiedAt": "2026-10-24",
       "replaces": ["evernote-personal"],
-      "featured": false
+      "featured": false,
+      "covers": [
+        "note-capture",
+        "note-organising",
+        "cross-device-sync",
+        "web-clipping",
+        "full-text-search",
+        "file-attachments"
+      ]
     },
     {
       "slug": "planka",
@@ -1335,7 +2072,14 @@
       "sourceUrl": "https://github.com/plankanban/planka",
       "verifiedAt": "2026-10-24",
       "replaces": ["trello"],
-      "featured": false
+      "featured": false,
+      "covers": [
+        "kanban-boards",
+        "task-management",
+        "team-collaboration",
+        "checklists",
+        "file-attachments"
+      ]
     },
     {
       "slug": "kanboard",
@@ -1351,7 +2095,15 @@
       "sourceUrl": "https://github.com/kanboard/kanboard",
       "verifiedAt": "2026-10-24",
       "replaces": ["trello"],
-      "featured": false
+      "featured": false,
+      "covers": [
+        "kanban-boards",
+        "task-management",
+        "team-collaboration",
+        "checklists",
+        "file-attachments",
+        "automation"
+      ]
     },
     {
       "slug": "cal-com",
@@ -1367,7 +2119,14 @@
       "sourceUrl": "https://github.com/calcom/cal.com",
       "verifiedAt": "2026-10-24",
       "replaces": ["calendly-standard"],
-      "featured": false
+      "featured": false,
+      "covers": [
+        "booking-links",
+        "calendar-sync",
+        "appointment-reminders",
+        "team-scheduling",
+        "custom-availability"
+      ]
     },
     {
       "slug": "easy-appointments",
@@ -1383,7 +2142,14 @@
       "sourceUrl": "https://github.com/alextselegidis/easyappointments",
       "verifiedAt": "2026-10-24",
       "replaces": ["calendly-standard"],
-      "featured": false
+      "featured": false,
+      "covers": [
+        "booking-links",
+        "calendar-sync",
+        "appointment-reminders",
+        "team-scheduling",
+        "custom-availability"
+      ]
     },
     {
       "slug": "rallly",
@@ -1399,7 +2165,8 @@
       "sourceUrl": "https://github.com/lukevella/rallly",
       "verifiedAt": "2026-10-24",
       "replaces": ["calendly-standard"],
-      "featured": false
+      "featured": false,
+      "covers": ["calendar-sync", "team-scheduling", "custom-availability"]
     },
     {
       "slug": "openproject",
@@ -1415,7 +2182,14 @@
       "sourceUrl": "https://github.com/opf/openproject",
       "verifiedAt": "2026-10-24",
       "replaces": ["asana-premium"],
-      "featured": false
+      "featured": false,
+      "covers": [
+        "task-management",
+        "project-timelines",
+        "kanban-boards",
+        "team-collaboration",
+        "workflow-automation"
+      ]
     },
     {
       "slug": "taiga",
@@ -1431,7 +2205,8 @@
       "sourceUrl": "https://github.com/taigaio/taiga-back",
       "verifiedAt": "2026-10-24",
       "replaces": ["asana-premium"],
-      "featured": false
+      "featured": false,
+      "covers": ["task-management", "kanban-boards", "team-collaboration", "workflow-automation"]
     },
     {
       "slug": "plane",
@@ -1447,7 +2222,14 @@
       "sourceUrl": "https://github.com/makeplane/plane",
       "verifiedAt": "2026-10-24",
       "replaces": ["asana-premium"],
-      "featured": false
+      "featured": false,
+      "covers": [
+        "task-management",
+        "project-timelines",
+        "kanban-boards",
+        "team-collaboration",
+        "goals-tracking"
+      ]
     },
     {
       "slug": "espocrm",
@@ -1463,7 +2245,15 @@
       "sourceUrl": "https://github.com/espocrm/espocrm",
       "verifiedAt": "2026-10-24",
       "replaces": ["salesforce-sales-cloud"],
-      "featured": false
+      "featured": false,
+      "covers": [
+        "contact-management",
+        "sales-pipeline",
+        "deal-tracking",
+        "reporting",
+        "workflow-automation",
+        "email-integration"
+      ]
     },
     {
       "slug": "twenty",
@@ -1479,7 +2269,14 @@
       "sourceUrl": "https://github.com/twentyhq/twenty",
       "verifiedAt": "2026-10-24",
       "replaces": ["salesforce-sales-cloud"],
-      "featured": false
+      "featured": false,
+      "covers": [
+        "contact-management",
+        "sales-pipeline",
+        "deal-tracking",
+        "email-integration",
+        "workflow-automation"
+      ]
     },
     {
       "slug": "odoo-community",
@@ -1495,7 +2292,15 @@
       "sourceUrl": "https://github.com/odoo/odoo",
       "verifiedAt": "2026-10-24",
       "replaces": ["salesforce-sales-cloud"],
-      "featured": false
+      "featured": false,
+      "covers": [
+        "contact-management",
+        "sales-pipeline",
+        "deal-tracking",
+        "reporting",
+        "workflow-automation",
+        "email-integration"
+      ]
     },
     {
       "slug": "bitwarden",
@@ -1511,7 +2316,15 @@
       "sourceUrl": "https://github.com/bitwarden/server",
       "verifiedAt": "2026-10-24",
       "replaces": ["1password-families", "lastpass-premium", "dashlane-premium"],
-      "featured": false
+      "featured": false,
+      "covers": [
+        "password-vault",
+        "autofill",
+        "cross-device-sync",
+        "shared-vaults",
+        "password-generator",
+        "breach-monitoring"
+      ]
     },
     {
       "slug": "keepassxc",
@@ -1527,7 +2340,8 @@
       "sourceUrl": "https://github.com/keepassxreboot/keepassxc",
       "verifiedAt": "2026-10-24",
       "replaces": ["1password-families", "lastpass-premium", "dashlane-premium"],
-      "featured": false
+      "featured": false,
+      "covers": ["password-vault", "autofill", "password-generator", "breach-monitoring"]
     },
     {
       "slug": "vaultwarden",
@@ -1543,7 +2357,15 @@
       "sourceUrl": "https://github.com/dani-garcia/vaultwarden",
       "verifiedAt": "2026-10-24",
       "replaces": ["1password-families", "lastpass-premium", "dashlane-premium"],
-      "featured": false
+      "featured": false,
+      "covers": [
+        "password-vault",
+        "autofill",
+        "cross-device-sync",
+        "shared-vaults",
+        "password-generator",
+        "breach-monitoring"
+      ]
     },
     {
       "slug": "wireguard",
@@ -1559,7 +2381,8 @@
       "sourceUrl": "https://github.com/WireGuard/wireguard-linux",
       "verifiedAt": "2026-10-24",
       "replaces": ["nordvpn"],
-      "featured": false
+      "featured": false,
+      "covers": ["encrypted-tunnel", "vpn-protocols", "cross-platform-clients"]
     },
     {
       "slug": "openvpn",
@@ -1575,7 +2398,8 @@
       "sourceUrl": "https://github.com/OpenVPN/openvpn",
       "verifiedAt": "2026-10-24",
       "replaces": ["nordvpn"],
-      "featured": false
+      "featured": false,
+      "covers": ["encrypted-tunnel", "vpn-protocols", "server-network", "cross-platform-clients"]
     },
     {
       "slug": "tailscale",
@@ -1591,7 +2415,8 @@
       "sourceUrl": "https://github.com/tailscale/tailscale",
       "verifiedAt": "2026-10-24",
       "replaces": ["nordvpn"],
-      "featured": false
+      "featured": false,
+      "covers": ["encrypted-tunnel", "vpn-protocols", "server-network", "cross-platform-clients"]
     },
     {
       "slug": "clamav",
@@ -1607,7 +2432,8 @@
       "sourceUrl": "https://github.com/Cisco-Talos/clamav",
       "verifiedAt": "2026-10-24",
       "replaces": ["malwarebytes-premium"],
-      "featured": false
+      "featured": false,
+      "covers": ["real-time-scanning", "malware-detection", "scheduled-scans", "quarantine"]
     },
     {
       "slug": "yara",
@@ -1623,7 +2449,8 @@
       "sourceUrl": "https://github.com/VirusTotal/yara",
       "verifiedAt": "2026-10-24",
       "replaces": ["malwarebytes-premium"],
-      "featured": false
+      "featured": false,
+      "covers": ["malware-detection"]
     },
     {
       "slug": "lynis",
@@ -1639,7 +2466,8 @@
       "sourceUrl": "https://github.com/CISOfy/lynis",
       "verifiedAt": "2026-10-24",
       "replaces": ["malwarebytes-premium"],
-      "featured": false
+      "featured": false,
+      "covers": ["scheduled-scans"]
     },
     {
       "slug": "immich",
@@ -1655,7 +2483,15 @@
       "sourceUrl": "https://github.com/immich-app/immich",
       "verifiedAt": "2026-10-24",
       "replaces": ["google-photos", "icloud-plus-2-tb"],
-      "featured": false
+      "featured": false,
+      "covers": [
+        "photo-backup",
+        "photo-search",
+        "face-grouping",
+        "sharing-albums",
+        "mobile-apps",
+        "video-support"
+      ]
     },
     {
       "slug": "photoprism",
@@ -1671,7 +2507,8 @@
       "sourceUrl": "https://github.com/photoprism/photoprism",
       "verifiedAt": "2026-10-24",
       "replaces": ["google-photos"],
-      "featured": false
+      "featured": false,
+      "covers": ["photo-backup", "photo-search", "face-grouping", "sharing-albums", "video-support"]
     },
     {
       "slug": "ente-photos",
@@ -1687,7 +2524,15 @@
       "sourceUrl": "https://github.com/ente-io/ente",
       "verifiedAt": "2026-10-24",
       "replaces": ["google-photos"],
-      "featured": false
+      "featured": false,
+      "covers": [
+        "photo-backup",
+        "photo-search",
+        "face-grouping",
+        "sharing-albums",
+        "mobile-apps",
+        "video-support"
+      ]
     },
     {
       "slug": "nextcloud",
@@ -1703,7 +2548,18 @@
       "sourceUrl": "https://github.com/nextcloud/server",
       "verifiedAt": "2026-10-24",
       "replaces": ["dropbox-plus", "google-one-2-tb", "microsoft-onedrive", "icloud-plus-2-tb"],
-      "featured": false
+      "featured": false,
+      "covers": [
+        "cloud-storage",
+        "file-sync",
+        "photo-backup",
+        "sharing",
+        "end-to-end-encryption",
+        "file-sharing",
+        "version-history",
+        "desktop-client",
+        "mobile-apps"
+      ]
     },
     {
       "slug": "owncloud",
@@ -1719,7 +2575,15 @@
       "sourceUrl": "https://github.com/owncloud/core",
       "verifiedAt": "2026-10-24",
       "replaces": ["dropbox-plus", "google-one-2-tb", "microsoft-onedrive"],
-      "featured": false
+      "featured": false,
+      "covers": [
+        "cloud-storage",
+        "file-sync",
+        "file-sharing",
+        "version-history",
+        "desktop-client",
+        "mobile-apps"
+      ]
     },
     {
       "slug": "seafile",
@@ -1735,7 +2599,15 @@
       "sourceUrl": "https://github.com/haiwen/seafile",
       "verifiedAt": "2026-10-24",
       "replaces": ["dropbox-plus", "google-one-2-tb", "microsoft-onedrive"],
-      "featured": false
+      "featured": false,
+      "covers": [
+        "cloud-storage",
+        "file-sync",
+        "file-sharing",
+        "version-history",
+        "desktop-client",
+        "mobile-apps"
+      ]
     },
     {
       "slug": "syncthing",
@@ -1751,7 +2623,8 @@
       "sourceUrl": "https://github.com/syncthing/syncthing",
       "verifiedAt": "2026-10-24",
       "replaces": ["dropbox-plus", "google-one-2-tb", "microsoft-onedrive", "icloud-plus-2-tb"],
-      "featured": false
+      "featured": false,
+      "covers": ["file-sync", "file-sharing", "version-history", "desktop-client", "mobile-apps"]
     },
     {
       "slug": "umami",
@@ -1767,7 +2640,16 @@
       "sourceUrl": "https://github.com/umami-software/umami",
       "verifiedAt": "2026-10-24",
       "replaces": ["fathom-analytics", "plausible-business", "google-analytics-360"],
-      "featured": false
+      "featured": false,
+      "covers": [
+        "pageview-analytics",
+        "privacy-first",
+        "cookie-free",
+        "custom-events",
+        "referrer-tracking",
+        "public-dashboards",
+        "team-dashboards"
+      ]
     },
     {
       "slug": "goatcounter",
@@ -1783,7 +2665,15 @@
       "sourceUrl": "https://github.com/arp242/goatcounter",
       "verifiedAt": "2026-10-24",
       "replaces": ["fathom-analytics", "plausible-business", "google-analytics-360"],
-      "featured": false
+      "featured": false,
+      "covers": [
+        "pageview-analytics",
+        "privacy-first",
+        "cookie-free",
+        "referrer-tracking",
+        "public-dashboards",
+        "custom-events"
+      ]
     },
     {
       "slug": "ackee",
@@ -1799,7 +2689,15 @@
       "sourceUrl": "https://github.com/electerious/Ackee",
       "verifiedAt": "2026-10-24",
       "replaces": ["fathom-analytics", "plausible-business", "google-analytics-360"],
-      "featured": false
+      "featured": false,
+      "covers": [
+        "pageview-analytics",
+        "privacy-first",
+        "cookie-free",
+        "custom-events",
+        "referrer-tracking",
+        "public-dashboards"
+      ]
     },
     {
       "slug": "matomo",
@@ -1815,7 +2713,24 @@
       "sourceUrl": "https://github.com/matomo-org/matomo",
       "verifiedAt": "2026-10-24",
       "replaces": ["google-analytics-360", "mixpanel", "hotjar"],
-      "featured": false
+      "featured": false,
+      "covers": [
+        "pageview-analytics",
+        "custom-events",
+        "attribution",
+        "audience-segmentation",
+        "reporting",
+        "bigquery-export",
+        "event-tracking",
+        "funnels",
+        "retention-analysis",
+        "user-profiles",
+        "cohort-analysis",
+        "data-export",
+        "heatmaps",
+        "session-recordings",
+        "funnel-analysis"
+      ]
     },
     {
       "slug": "posthog",
@@ -1831,7 +2746,21 @@
       "sourceUrl": "https://github.com/PostHog/posthog",
       "verifiedAt": "2026-10-24",
       "replaces": ["mixpanel", "hotjar"],
-      "featured": false
+      "featured": false,
+      "covers": [
+        "event-tracking",
+        "funnels",
+        "retention-analysis",
+        "user-profiles",
+        "cohort-analysis",
+        "data-export",
+        "heatmaps",
+        "session-recordings",
+        "surveys",
+        "feedback-widgets",
+        "funnel-analysis",
+        "user-feedback"
+      ]
     },
     {
       "slug": "countly",
@@ -1847,7 +2776,18 @@
       "sourceUrl": "https://github.com/Countly/countly-server",
       "verifiedAt": "2026-10-24",
       "replaces": ["mixpanel", "google-analytics-360"],
-      "featured": false
+      "featured": false,
+      "covers": [
+        "pageview-analytics",
+        "custom-events",
+        "reporting",
+        "event-tracking",
+        "funnels",
+        "retention-analysis",
+        "user-profiles",
+        "cohort-analysis",
+        "data-export"
+      ]
     },
     {
       "slug": "openreplay",
@@ -1863,7 +2803,15 @@
       "sourceUrl": "https://github.com/openreplay/openreplay",
       "verifiedAt": "2026-10-24",
       "replaces": ["hotjar", "mixpanel"],
-      "featured": false
+      "featured": false,
+      "covers": [
+        "session-recordings",
+        "heatmaps",
+        "funnels",
+        "funnel-analysis",
+        "event-tracking",
+        "user-profiles"
+      ]
     },
     {
       "slug": "n8n",
@@ -1879,7 +2827,19 @@
       "sourceUrl": "https://github.com/n8n-io/n8n",
       "verifiedAt": "2026-10-24",
       "replaces": ["zapier-professional", "make-core", "microsoft-power-automate", "pipedream"],
-      "featured": false
+      "featured": false,
+      "covers": [
+        "app-integrations",
+        "multi-step-workflows",
+        "triggers-and-actions",
+        "scheduled-workflows",
+        "conditional-logic",
+        "webhooks",
+        "visual-builder",
+        "event-driven-workflows",
+        "code-steps",
+        "api-integration"
+      ]
     },
     {
       "slug": "activepieces",
@@ -1895,7 +2855,19 @@
       "sourceUrl": "https://github.com/activepieces/activepieces",
       "verifiedAt": "2026-10-24",
       "replaces": ["zapier-professional", "make-core", "microsoft-power-automate", "pipedream"],
-      "featured": false
+      "featured": false,
+      "covers": [
+        "app-integrations",
+        "multi-step-workflows",
+        "triggers-and-actions",
+        "scheduled-workflows",
+        "conditional-logic",
+        "webhooks",
+        "visual-builder",
+        "event-driven-workflows",
+        "code-steps",
+        "api-integration"
+      ]
     },
     {
       "slug": "node-red",
@@ -1917,7 +2889,20 @@
         "pipedream",
         "ifttt-pro"
       ],
-      "featured": false
+      "featured": false,
+      "covers": [
+        "app-integrations",
+        "multi-step-workflows",
+        "triggers-and-actions",
+        "scheduled-workflows",
+        "conditional-logic",
+        "webhooks",
+        "visual-builder",
+        "event-driven-workflows",
+        "code-steps",
+        "api-integration",
+        "consumer-devices"
+      ]
     },
     {
       "slug": "huginn",
@@ -1933,7 +2918,14 @@
       "sourceUrl": "https://github.com/huginn/huginn",
       "verifiedAt": "2026-10-24",
       "replaces": ["ifttt-pro", "zapier-professional"],
-      "featured": false
+      "featured": false,
+      "covers": [
+        "app-integrations",
+        "triggers-and-actions",
+        "scheduled-workflows",
+        "conditional-logic",
+        "webhooks"
+      ]
     },
     {
       "slug": "home-assistant",
@@ -1949,7 +2941,15 @@
       "sourceUrl": "https://github.com/home-assistant/core",
       "verifiedAt": "2026-10-24",
       "replaces": ["ifttt-pro"],
-      "featured": false
+      "featured": false,
+      "covers": [
+        "app-integrations",
+        "triggers-and-actions",
+        "consumer-devices",
+        "scheduled-workflows",
+        "webhooks",
+        "mobile-app"
+      ]
     },
     {
       "slug": "godot",
@@ -1965,7 +2965,8 @@
       "sourceUrl": "https://github.com/godotengine/godot",
       "verifiedAt": "2026-10-24",
       "replaces": ["unity-pro"],
-      "featured": false
+      "featured": false,
+      "covers": ["2d-game-engine", "3d-game-engine", "visual-editor", "scripting", "asset-pipeline"]
     },
     {
       "slug": "defold",
@@ -1981,7 +2982,8 @@
       "sourceUrl": "https://github.com/defold/defold",
       "verifiedAt": "2026-10-24",
       "replaces": ["unity-pro"],
-      "featured": false
+      "featured": false,
+      "covers": ["2d-game-engine", "3d-game-engine", "visual-editor", "scripting", "console-export"]
     },
     {
       "slug": "bevy",
@@ -1997,7 +2999,8 @@
       "sourceUrl": "https://github.com/bevyengine/bevy",
       "verifiedAt": "2026-10-24",
       "replaces": ["unity-pro"],
-      "featured": false
+      "featured": false,
+      "covers": ["2d-game-engine", "3d-game-engine", "scripting", "asset-pipeline"]
     },
     {
       "slug": "continue",
@@ -2013,7 +3016,15 @@
       "sourceUrl": "https://github.com/continuedev/continue",
       "verifiedAt": "2026-10-24",
       "replaces": ["github-copilot"],
-      "featured": false
+      "featured": false,
+      "covers": [
+        "code-completion",
+        "ai-chat",
+        "editor-integration",
+        "multi-language-support",
+        "context-awareness",
+        "code-generation"
+      ]
     },
     {
       "slug": "tabby",
@@ -2029,7 +3040,14 @@
       "sourceUrl": "https://github.com/TabbyML/tabby",
       "verifiedAt": "2026-10-24",
       "replaces": ["github-copilot"],
-      "featured": false
+      "featured": false,
+      "covers": [
+        "code-completion",
+        "ai-chat",
+        "editor-integration",
+        "multi-language-support",
+        "context-awareness"
+      ]
     },
     {
       "slug": "aider",
@@ -2045,7 +3063,8 @@
       "sourceUrl": "https://github.com/Aider-AI/aider",
       "verifiedAt": "2026-10-24",
       "replaces": ["github-copilot"],
-      "featured": false
+      "featured": false,
+      "covers": ["ai-chat", "multi-language-support", "context-awareness", "code-generation"]
     },
     {
       "slug": "vscodium",
@@ -2061,7 +3080,14 @@
       "sourceUrl": "https://github.com/VSCodium/vscodium",
       "verifiedAt": "2026-10-24",
       "replaces": ["intellij-idea-ultimate"],
-      "featured": false
+      "featured": false,
+      "covers": [
+        "code-editor",
+        "refactoring",
+        "debugger",
+        "version-control-integration",
+        "plugin-ecosystem"
+      ]
     },
     {
       "slug": "eclipse",
@@ -2077,7 +3103,14 @@
       "sourceUrl": "https://github.com/eclipse-platform/eclipse.platform",
       "verifiedAt": "2026-10-24",
       "replaces": ["intellij-idea-ultimate"],
-      "featured": false
+      "featured": false,
+      "covers": [
+        "code-editor",
+        "refactoring",
+        "debugger",
+        "version-control-integration",
+        "plugin-ecosystem"
+      ]
     },
     {
       "slug": "neovim",
@@ -2093,7 +3126,14 @@
       "sourceUrl": "https://github.com/neovim/neovim",
       "verifiedAt": "2026-10-24",
       "replaces": ["intellij-idea-ultimate"],
-      "featured": false
+      "featured": false,
+      "covers": [
+        "code-editor",
+        "refactoring",
+        "debugger",
+        "version-control-integration",
+        "plugin-ecosystem"
+      ]
     },
     {
       "slug": "bruno",
@@ -2109,7 +3149,14 @@
       "sourceUrl": "https://github.com/usebruno/bruno",
       "verifiedAt": "2026-10-24",
       "replaces": ["postman-pro"],
-      "featured": false
+      "featured": false,
+      "covers": [
+        "api-requests",
+        "api-testing",
+        "collections",
+        "environment-variables",
+        "team-collaboration"
+      ]
     },
     {
       "slug": "hoppscotch",
@@ -2125,7 +3172,15 @@
       "sourceUrl": "https://github.com/hoppscotch/hoppscotch",
       "verifiedAt": "2026-10-24",
       "replaces": ["postman-pro"],
-      "featured": false
+      "featured": false,
+      "covers": [
+        "api-requests",
+        "api-testing",
+        "collections",
+        "team-collaboration",
+        "mock-servers",
+        "environment-variables"
+      ]
     },
     {
       "slug": "hurl",
@@ -2141,7 +3196,8 @@
       "sourceUrl": "https://github.com/Orange-OpenSource/hurl",
       "verifiedAt": "2026-10-24",
       "replaces": ["postman-pro"],
-      "featured": false
+      "featured": false,
+      "covers": ["api-requests", "api-testing", "collections", "environment-variables"]
     },
     {
       "slug": "glitchtip",
@@ -2157,7 +3213,14 @@
       "sourceUrl": "https://gitlab.com/glitchtip/glitchtip-backend",
       "verifiedAt": "2026-10-24",
       "replaces": ["sentry-team"],
-      "featured": false
+      "featured": false,
+      "covers": [
+        "error-tracking",
+        "stack-traces",
+        "alerting",
+        "release-tracking",
+        "performance-tracing"
+      ]
     },
     {
       "slug": "exceptionless",
@@ -2173,7 +3236,8 @@
       "sourceUrl": "https://github.com/exceptionless/Exceptionless",
       "verifiedAt": "2026-10-24",
       "replaces": ["sentry-team"],
-      "featured": false
+      "featured": false,
+      "covers": ["error-tracking", "stack-traces", "alerting", "release-tracking"]
     },
     {
       "slug": "highlight",
@@ -2189,7 +3253,8 @@
       "sourceUrl": "https://github.com/highlight/highlight",
       "verifiedAt": "2026-10-24",
       "replaces": ["sentry-team"],
-      "featured": false
+      "featured": false,
+      "covers": ["error-tracking", "stack-traces", "alerting", "session-replay"]
     },
     {
       "slug": "freecad",
@@ -2205,7 +3270,20 @@
       "sourceUrl": "https://github.com/FreeCAD/FreeCAD",
       "verifiedAt": "2026-10-24",
       "replaces": ["autocad-lt", "solidworks"],
-      "featured": false
+      "featured": false,
+      "covers": [
+        "2d-drafting",
+        "cad-drawings",
+        "layers-and-blocks",
+        "dimensioning",
+        "technical-documentation",
+        "parametric-3d-cad",
+        "mechanical-design",
+        "assemblies",
+        "constraint-modelling",
+        "drawings",
+        "simulation"
+      ]
     },
     {
       "slug": "librecad",
@@ -2221,7 +3299,14 @@
       "sourceUrl": "https://github.com/LibreCAD/LibreCAD",
       "verifiedAt": "2026-10-24",
       "replaces": ["autocad-lt"],
-      "featured": false
+      "featured": false,
+      "covers": [
+        "2d-drafting",
+        "cad-drawings",
+        "layers-and-blocks",
+        "dimensioning",
+        "technical-documentation"
+      ]
     },
     {
       "slug": "qcad",
@@ -2237,7 +3322,8 @@
       "sourceUrl": "https://github.com/qcad/qcad",
       "verifiedAt": "2026-10-24",
       "replaces": ["autocad-lt"],
-      "featured": false
+      "featured": false,
+      "covers": ["2d-drafting", "cad-drawings", "layers-and-blocks", "dimensioning"]
     },
     {
       "slug": "solvespace",
@@ -2253,7 +3339,14 @@
       "sourceUrl": "https://github.com/solvespace/solvespace",
       "verifiedAt": "2026-10-24",
       "replaces": ["solidworks"],
-      "featured": false
+      "featured": false,
+      "covers": [
+        "parametric-3d-cad",
+        "mechanical-design",
+        "assemblies",
+        "constraint-modelling",
+        "drawings"
+      ]
     },
     {
       "slug": "openscad",
@@ -2269,7 +3362,8 @@
       "sourceUrl": "https://github.com/openscad/openscad",
       "verifiedAt": "2026-10-24",
       "replaces": ["solidworks"],
-      "featured": false
+      "featured": false,
+      "covers": ["parametric-3d-cad", "mechanical-design", "constraint-modelling"]
     },
     {
       "slug": "gnu-octave",
@@ -2285,7 +3379,15 @@
       "sourceUrl": "https://github.com/gnu-octave/octave",
       "verifiedAt": "2026-10-24",
       "replaces": ["matlab"],
-      "featured": false
+      "featured": false,
+      "covers": [
+        "numerical-computing",
+        "matrix-operations",
+        "plotting",
+        "simulation",
+        "scripting",
+        "toolboxes"
+      ]
     },
     {
       "slug": "scilab",
@@ -2301,7 +3403,8 @@
       "sourceUrl": "https://github.com/scilab/scilab",
       "verifiedAt": "2026-10-24",
       "replaces": ["matlab"],
-      "featured": false
+      "featured": false,
+      "covers": ["numerical-computing", "matrix-operations", "plotting", "simulation", "scripting"]
     },
     {
       "slug": "julia",
@@ -2317,7 +3420,8 @@
       "sourceUrl": "https://github.com/JuliaLang/julia",
       "verifiedAt": "2026-10-24",
       "replaces": ["matlab"],
-      "featured": false
+      "featured": false,
+      "covers": ["numerical-computing", "matrix-operations", "plotting", "simulation", "scripting"]
     },
     {
       "slug": "calculix",
@@ -2333,7 +3437,8 @@
       "sourceUrl": "https://github.com/Dhondtguido/CalculiX",
       "verifiedAt": "2026-10-24",
       "replaces": ["ansys"],
-      "featured": false
+      "featured": false,
+      "covers": ["finite-element-analysis", "structural-analysis", "thermal-analysis", "simulation"]
     },
     {
       "slug": "elmer-fem",
@@ -2349,7 +3454,15 @@
       "sourceUrl": "https://github.com/ElmerCSC/elmerfem",
       "verifiedAt": "2026-10-24",
       "replaces": ["ansys"],
-      "featured": false
+      "featured": false,
+      "covers": [
+        "finite-element-analysis",
+        "structural-analysis",
+        "thermal-analysis",
+        "fluid-dynamics",
+        "multiphysics",
+        "simulation"
+      ]
     },
     {
       "slug": "openfoam",
@@ -2365,7 +3478,8 @@
       "sourceUrl": "https://github.com/OpenFOAM/OpenFOAM-dev",
       "verifiedAt": "2026-10-24",
       "replaces": ["ansys"],
-      "featured": false
+      "featured": false,
+      "covers": ["fluid-dynamics", "simulation", "multiphysics"]
     },
     {
       "slug": "kicad",
@@ -2381,7 +3495,15 @@
       "sourceUrl": "https://github.com/KiCad/kicad-source-mirror",
       "verifiedAt": "2026-10-24",
       "replaces": ["altium-designer"],
-      "featured": false
+      "featured": false,
+      "covers": [
+        "schematic-capture",
+        "pcb-layout",
+        "component-libraries",
+        "design-rules",
+        "bom-generation",
+        "circuit-simulation"
+      ]
     },
     {
       "slug": "librepcb",
@@ -2397,7 +3519,14 @@
       "sourceUrl": "https://github.com/LibrePCB/LibrePCB",
       "verifiedAt": "2026-10-24",
       "replaces": ["altium-designer"],
-      "featured": false
+      "featured": false,
+      "covers": [
+        "schematic-capture",
+        "pcb-layout",
+        "component-libraries",
+        "design-rules",
+        "bom-generation"
+      ]
     },
     {
       "slug": "horizon-eda",
@@ -2413,7 +3542,14 @@
       "sourceUrl": "https://github.com/horizon-eda/horizon",
       "verifiedAt": "2026-10-24",
       "replaces": ["altium-designer"],
-      "featured": false
+      "featured": false,
+      "covers": [
+        "schematic-capture",
+        "pcb-layout",
+        "component-libraries",
+        "design-rules",
+        "bom-generation"
+      ]
     },
     {
       "slug": "thunderbird",
@@ -2429,7 +3565,8 @@
       "sourceUrl": "https://github.com/mozilla/releases-comm-central",
       "verifiedAt": "2026-10-24",
       "replaces": ["microsoft-outlook"],
-      "featured": false
+      "featured": false,
+      "covers": ["email-client", "calendar", "contacts", "email-search", "offline-access"]
     },
     {
       "slug": "evolution",
@@ -2445,7 +3582,15 @@
       "sourceUrl": "https://gitlab.gnome.org/GNOME/evolution",
       "verifiedAt": "2026-10-24",
       "replaces": ["microsoft-outlook"],
-      "featured": false
+      "featured": false,
+      "covers": [
+        "email-client",
+        "calendar",
+        "contacts",
+        "email-search",
+        "offline-access",
+        "exchange-support"
+      ]
     },
     {
       "slug": "betterbird",
@@ -2461,7 +3606,8 @@
       "sourceUrl": "https://github.com/Betterbird/thunderbird-patches",
       "verifiedAt": "2026-10-24",
       "replaces": ["microsoft-outlook"],
-      "featured": false
+      "featured": false,
+      "covers": ["email-client", "calendar", "contacts", "email-search", "offline-access"]
     },
     {
       "slug": "mattermost",
@@ -2477,7 +3623,19 @@
       "sourceUrl": "https://github.com/mattermost/mattermost",
       "verifiedAt": "2026-10-24",
       "replaces": ["slack", "microsoft-teams", "discord-nitro"],
-      "featured": false
+      "featured": false,
+      "covers": [
+        "team-chat",
+        "channels",
+        "direct-messages",
+        "video-calls",
+        "app-integrations",
+        "file-sharing",
+        "video-meetings",
+        "file-collaboration",
+        "community-chat",
+        "bots-and-integrations"
+      ]
     },
     {
       "slug": "rocket-chat",
@@ -2493,7 +3651,20 @@
       "sourceUrl": "https://github.com/RocketChat/Rocket.Chat",
       "verifiedAt": "2026-10-24",
       "replaces": ["slack", "microsoft-teams", "discord-nitro"],
-      "featured": false
+      "featured": false,
+      "covers": [
+        "team-chat",
+        "channels",
+        "direct-messages",
+        "video-calls",
+        "app-integrations",
+        "file-sharing",
+        "video-meetings",
+        "file-collaboration",
+        "community-chat",
+        "screen-sharing",
+        "bots-and-integrations"
+      ]
     },
     {
       "slug": "element",
@@ -2509,7 +3680,20 @@
       "sourceUrl": "https://github.com/element-hq/element-web",
       "verifiedAt": "2026-10-24",
       "replaces": ["slack", "microsoft-teams", "discord-nitro"],
-      "featured": false
+      "featured": false,
+      "covers": [
+        "team-chat",
+        "channels",
+        "direct-messages",
+        "video-calls",
+        "file-sharing",
+        "video-meetings",
+        "file-collaboration",
+        "community-chat",
+        "voice-channels",
+        "screen-sharing",
+        "bots-and-integrations"
+      ]
     },
     {
       "slug": "jitsi-meet",
@@ -2525,7 +3709,16 @@
       "sourceUrl": "https://github.com/jitsi/jitsi-meet",
       "verifiedAt": "2026-10-24",
       "replaces": ["zoom-pro", "microsoft-teams"],
-      "featured": false
+      "featured": false,
+      "covers": [
+        "video-meetings",
+        "screen-sharing",
+        "webinars",
+        "meeting-recording",
+        "virtual-backgrounds",
+        "calendar-integration",
+        "team-chat"
+      ]
     },
     {
       "slug": "bigbluebutton",
@@ -2541,7 +3734,15 @@
       "sourceUrl": "https://github.com/bigbluebutton/bigbluebutton",
       "verifiedAt": "2026-10-24",
       "replaces": ["zoom-pro", "microsoft-teams"],
-      "featured": false
+      "featured": false,
+      "covers": [
+        "video-meetings",
+        "screen-sharing",
+        "webinars",
+        "meeting-recording",
+        "team-chat",
+        "file-collaboration"
+      ]
     },
     {
       "slug": "nextcloud-talk",
@@ -2557,7 +3758,18 @@
       "sourceUrl": "https://github.com/nextcloud/spreed",
       "verifiedAt": "2026-10-24",
       "replaces": ["zoom-pro", "microsoft-teams"],
-      "featured": false
+      "featured": false,
+      "covers": [
+        "video-meetings",
+        "screen-sharing",
+        "webinars",
+        "meeting-recording",
+        "calendar-integration",
+        "team-chat",
+        "channels",
+        "file-collaboration",
+        "app-integrations"
+      ]
     },
     {
       "slug": "zotero",
@@ -2573,7 +3785,15 @@
       "sourceUrl": "https://github.com/zotero/zotero",
       "verifiedAt": "2026-10-24",
       "replaces": ["endnote", "mendeley"],
-      "featured": false
+      "featured": false,
+      "covers": [
+        "reference-library",
+        "citation-insertion",
+        "bibliography-generation",
+        "pdf-annotation",
+        "word-integration",
+        "cloud-sync"
+      ]
     },
     {
       "slug": "jabref",
@@ -2589,7 +3809,8 @@
       "sourceUrl": "https://github.com/JabRef/jabref",
       "verifiedAt": "2026-10-24",
       "replaces": ["endnote", "mendeley"],
-      "featured": false
+      "featured": false,
+      "covers": ["reference-library", "citation-insertion", "bibliography-generation", "cloud-sync"]
     },
     {
       "slug": "kbibtex",
@@ -2605,7 +3826,8 @@
       "sourceUrl": "https://invent.kde.org/office/kbibtex",
       "verifiedAt": "2026-10-24",
       "replaces": ["endnote", "mendeley"],
-      "featured": false
+      "featured": false,
+      "covers": ["reference-library", "bibliography-generation"]
     },
     {
       "slug": "xournal",
@@ -2621,7 +3843,14 @@
       "sourceUrl": "https://github.com/xournalpp/xournalpp",
       "verifiedAt": "2026-10-24",
       "replaces": ["notability"],
-      "featured": false
+      "featured": false,
+      "covers": [
+        "handwriting-notes",
+        "pdf-annotation",
+        "audio-recording",
+        "stylus-support",
+        "note-organising"
+      ]
     },
     {
       "slug": "rnote",
@@ -2637,7 +3866,8 @@
       "sourceUrl": "https://github.com/flxzt/rnote",
       "verifiedAt": "2026-10-24",
       "replaces": ["notability"],
-      "featured": false
+      "featured": false,
+      "covers": ["handwriting-notes", "pdf-annotation", "stylus-support", "note-organising"]
     },
     {
       "slug": "saber",
@@ -2653,7 +3883,14 @@
       "sourceUrl": "https://github.com/saber-notes/saber",
       "verifiedAt": "2026-10-24",
       "replaces": ["notability"],
-      "featured": false
+      "featured": false,
+      "covers": [
+        "handwriting-notes",
+        "pdf-annotation",
+        "cloud-sync",
+        "stylus-support",
+        "note-organising"
+      ]
     },
     {
       "slug": "h5p",
@@ -2669,7 +3906,13 @@
       "sourceUrl": "https://github.com/h5p/h5p-php-library",
       "verifiedAt": "2026-10-24",
       "replaces": ["adobe-captivate"],
-      "featured": false
+      "featured": false,
+      "covers": [
+        "interactive-quizzes",
+        "e-learning-authoring",
+        "video-integration",
+        "responsive-content"
+      ]
     },
     {
       "slug": "xerte",
@@ -2685,7 +3928,14 @@
       "sourceUrl": "https://github.com/thexerteproject/xerteonlinetoolkits",
       "verifiedAt": "2026-10-24",
       "replaces": ["adobe-captivate"],
-      "featured": false
+      "featured": false,
+      "covers": [
+        "interactive-quizzes",
+        "e-learning-authoring",
+        "scorm-export",
+        "responsive-content",
+        "video-integration"
+      ]
     },
     {
       "slug": "adapt-learning",
@@ -2701,7 +3951,14 @@
       "sourceUrl": "https://github.com/adaptlearning/adapt_framework",
       "verifiedAt": "2026-10-24",
       "replaces": ["adobe-captivate"],
-      "featured": false
+      "featured": false,
+      "covers": [
+        "interactive-quizzes",
+        "e-learning-authoring",
+        "scorm-export",
+        "responsive-content",
+        "video-integration"
+      ]
     }
   ]
 }
