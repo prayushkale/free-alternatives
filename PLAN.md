@@ -195,17 +195,19 @@ without loading the whole list mentally.
 
 ## M5 — Ranking
 
-**Status:** Planned.
+**Status:** In progress.
 
 **Outcome:** The default order of the catalog and search results is useful, explainable, and stable.
 
 **Scope**
 
 - A pure ranking function with documented inputs and weights.
-- Signals: editorial `featured`, licence openness, repository maintenance recency from
-  `data/stats.json`, and platform breadth. Stars are not a signal.
+- Five weighted factors: licence openness and self-hostability (25), project activity from
+  `data/stats.json` (25), community traction from GitHub stars (20), curated feature-tag coverage
+  against the paid tool (20), and cost or free-tier completeness (10).
+- Weights live in `src/lib/ranking.config.ts`; no other file hard-codes a weight.
 - Deterministic output with an alphabetical tie-break.
-- Missing stats fall back to curated signals; ranking never fails a build.
+- Missing stats or tags fall back to a neutral factor score; ranking never fails a build.
 
 **Exit criteria**
 

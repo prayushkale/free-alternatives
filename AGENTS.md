@@ -135,6 +135,8 @@ src/lib/schema.ts          Zod schema and closed category/platform lists
 src/lib/catalog.ts         Parsed catalog, sorting, formatting, category summaries
 src/lib/catalog-check.ts   Catalog quality report and Markdown rendering
 src/lib/link-check.ts      Outbound link checker with timeout, allowlist, and threshold
+src/lib/ranking.config.ts  Ranking weights and tuning values; the only source of weights
+src/lib/ranking.ts         Pure explainable scoring over five weighted factors
 src/lib/routes.ts          Static route params and slug lookup
 src/lib/search.ts          Query normalization, matching, and suggestion ranking
 src/lib/theme.ts           Theme preference, storage key, resolution, and first-paint script

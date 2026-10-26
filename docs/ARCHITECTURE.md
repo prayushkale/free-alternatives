@@ -195,17 +195,34 @@ metadata, and outbound links, with no client components.
 
 ## Ranking (M5)
 
-Ranking is a pure function over the merged catalog. Planned signals:
+`src/lib/ranking.ts` is a pure scoring engine. It takes every input as an argument — including the
+`asOf` date — so it cannot read the clock, the network, or the environment. The same input always
+produces the same score and the same ordering.
 
-- editorial `featured`
-- licence openness
-- repository maintenance recency from `data/stats.json`
-- platform breadth
+Five factors make up the 0–100 score:
 
-Stars are deliberately excluded; popularity is not the same as fitness for the swap. Weights,
-normalisation, and the alphabetical tie-break will be documented here when the milestone lands.
-The function takes its inputs as arguments, so it cannot read the clock, the network, or the
-environment. Missing stats produce the curated-signal order rather than an error.
+| Factor   | Weight | Signal                                                                                     |
+| -------- | ------ | ------------------------------------------------------------------------------------------ |
+| Openness | 25     | Licence class (open, source-available, free tier, proprietary, unknown) and self-hosting   |
+| Activity | 25     | Days since the latest push or release in `data/stats.json`; full credit at 90, zero at 730 |
+| Traction | 20     | GitHub stars, log-scaled against a 50,000-star cap                                         |
+| Coverage | 20     | Share of the paid tool's curated capability tags the alternative also carries              |
+| Cost     | 10     | Pricing model: free, open-core, paid-support, freemium                                     |
+
+Every weight and tuning value lives in `src/lib/ranking.config.ts`; changing a weight changes the
+score and the order without touching the engine or any component. `scoreAlternative` returns the
+total plus a `breakdown` array with the factor, weight, clamped ratio, earned points, and a
+human-readable reason. The total is the sum of the rounded factor points, so the breakdown always
+adds up exactly.
+
+Missing data is neutral, not fatal. An entry with no `data/stats.json` record gets the mid-point
+ratio (0.5) for activity and traction; an entry without curated tags gets the same for coverage.
+Archived repositories are capped at 25% of activity and 50% of traction. Ties break by name and then
+by slug, so the order is stable.
+
+Stars are a traction signal, not a fitness signal: the cap and the other four factors keep a popular
+but closed or stale project from outranking an open, maintained one. `data/stats.json` and the
+curated tags are both optional; the build and the engine work without them.
 
 ## Refresh pipeline (M4)
 
