@@ -25,11 +25,12 @@ technical guardrails.
 ## Status
 
 Milestone 0 (scaffolding) is complete: the Next.js static-export shell, design tokens, catalog
-schema, 20 seed entries, and documentation exist. The home page has a client-side search over the
+schema, 60+ paid tools, and documentation exist. The home page has a client-side search over the
 catalog that tolerates typos, resolves documented brand aliases such as `PS` and `Premiere`, and
 offers nearest matches plus category links when nothing matches. The search index is built from the
-catalog at build time; no search service is contacted at runtime. The site deploys to Cloudflare
-Pages. Filters, full detail pages, ranking, and the daily refresh remain planned in `PLAN.md`.
+catalog at build time; no search service is contacted at runtime. Repository metadata is refreshed
+daily into `data/stats.json` on GitHub Actions. The site deploys to Cloudflare Pages. Filters, full
+detail pages, and ranking remain planned in `PLAN.md`.
 
 ## Local setup
 
@@ -65,7 +66,8 @@ npm install --include=dev
 | `npm test`              | Run the Vitest suite                               |
 | `npm run test:watch`    | Run Vitest in watch mode                           |
 | `npm run test:e2e`      | Build the site, serve it, run Playwright headless  |
-| `npm run data:validate` | Validate `data/alternatives.json` only             |
+| `npm run data:validate` | Validate the catalog and generated stats           |
+| `npm run refresh`       | Refresh repository metadata into `data/stats.json` |
 | `npm run format`        | Format the repository with Prettier                |
 | `npm run format:check`  | Check formatting without writing                   |
 | `npm run verify`        | Run typecheck, lint, tests, and a production build |
@@ -166,26 +168,40 @@ Full editing rules, including how to add a category, are in `AGENTS.md`.
 
 ## How the daily data refresh works
 
-The catalog's editorial fields (name, tagline, price, licence) are human-edited. Machine-checkable
-repository metadata is refreshed on a schedule.
+The catalog's editorial fields (name, description, price, licence label) are human-edited.
+Machine-checkable repository metadata is refreshed on a schedule by
+`.github/workflows/refresh.yml`.
 
-1. A daily GitHub Actions cron job runs `npm run refresh` (milestone M4).
-2. The script reads `data/alternatives.json`, then fetches public metadata for entries with a `repo`
-   URL: stars, last push, archived status, and detected licence. It uses the workflow's
-   `GITHUB_TOKEN`, so there is no paid API and no custom secret.
-3. It writes the result to `data/stats.json`, a generated file that is committed to the repository.
-   The file records `fetchedAt` and the per-slug metadata.
-4. The workflow commits only when the generated file changes. That commit triggers a new static
-   deploy.
-5. During the build, pages merge the curated catalog with the generated stats. The build and the
-   deployed site never fetch metadata from the network.
+1. The workflow runs every day at 06:00 UTC and can also be started manually from the Actions tab
+   (`workflow_dispatch`).
+2. `npm run refresh` reads `data/alternatives.json` and requests every `repo` URL hosted on
+   `github.com` from the GitHub REST API: stars, last push, archived state, detected licence, and
+   the latest release tag and publish date. Repositories on another host are recorded as skipped.
+   The workflow's `GITHUB_TOKEN` is the only credential, so there is no paid API and no custom
+   secret.
+3. The full stats object is validated with Zod and written to `data/stats.json`, a generated file
+   that is committed to the repository. Requests are retried with backoff when GitHub returns a
+   rate limit or a server error.
+4. The workflow validates the generated file, then commits only when `data/stats.json` changed. A
+   run that finds identical metadata leaves the file untouched, so there is no daily no-op commit.
+5. The build and the deployed site read the committed JSON files only; they never fetch metadata
+   from the network. Merging the stats into pages arrives with ranking in M5. GitHub does not start
+   `push`-triggered workflows for a commit pushed with the workflow's `GITHUB_TOKEN`, so refreshed
+   stats reach the deployed site on the next push to `main`.
 
-If the refresh fails or hits a rate limit, the last committed `data/stats.json` remains in place and
-the site still builds. A failed refresh never blocks a build. The script must never overwrite
-editorial fields.
+The refresh only reads `data/alternatives.json`; it never writes an editorial description, price,
+or licence label. If a rate limit, authentication failure, malformed payload, or a run in which every
+repository request fails stops a run, the job fails loudly and no file is written: the last committed
+`data/stats.json` stays in place, and the site still builds.
 
-Until M4 lands, the catalog is edited manually and `data/stats.json` does not exist; pages fall back
-to the curated data only.
+Replay the pipeline locally without network access:
+
+```bash
+npm run refresh -- --offline
+```
+
+Offline mode uses the committed fixtures in `fixtures/refresh/github.json` and marks GitHub
+repositories without a fixture as skipped. A live run needs `GITHUB_TOKEN` in the environment.
 
 ## Deployment
 
@@ -290,11 +306,17 @@ wrangler.toml              Cloudflare Pages project name and output directory
 .github/
   workflows/ci.yml         Pull request gate: verify and e2e jobs
   workflows/deploy.yml     Verify, then deploy to Cloudflare Pages
+  workflows/refresh.yml    Daily metadata refresh and stats commit
 data/
   alternatives.json        Curated catalog, the only hand-edited data file
+  stats.json               Generated repository metadata, committed by the refresh
 docs/
   ARCHITECTURE.md          Runtime model, data flow, free-tier decisions
   CI.md                    Workflow jobs, caching, and required checks
+fixtures/
+  refresh/github.json      Offline responses for `npm run refresh -- --offline`
+scripts/
+  refresh.ts               Refresh CLI; reads the catalog and writes stats
 src/
   app/                     App Router routes, root layout, global CSS
   components/              Header, footer, and search combobox components

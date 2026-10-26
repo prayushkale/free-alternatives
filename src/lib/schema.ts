@@ -27,11 +27,11 @@ export const PLATFORMS = [
 
 export const PRICING_MODELS = ['free', 'freemium', 'open-core', 'paid-support'] as const;
 
-const slugSchema = z
+export const slugSchema = z
   .string()
   .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, 'Use kebab-case, for example "davinci-resolve"');
 
-const httpsUrlSchema = z.url({ protocol: /^https$/ });
+export const httpsUrlSchema = z.url({ protocol: /^https$/ });
 
 const isoDateSchema = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'Use an ISO date (YYYY-MM-DD)');
 

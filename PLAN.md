@@ -24,7 +24,7 @@ If a milestone cannot meet the gate, it is redesigned, not shipped with an excep
 | M1        | Trustworthy dataset and validation in CI                      | Next    |
 | M2        | Client-side search and filters                                | Planned |
 | M3        | Static detail page per alternative                            | Planned |
-| M4        | Daily metadata refresh on a free schedule                     | Planned |
+| M4        | Daily metadata refresh on a free schedule                     | Done    |
 | M5        | Transparent, deterministic ranking                            | Planned |
 | M6        | Free static deployment with previews and smoke checks         | Planned |
 
@@ -155,7 +155,7 @@ without loading the whole list mentally.
 
 ## M4 — Daily metadata refresh
 
-**Status:** Planned.
+**Status:** Done.
 
 **Outcome:** Repository activity and licence metadata stay current without a server or a paid API.
 
@@ -172,16 +172,16 @@ without loading the whole list mentally.
 
 **Exit criteria**
 
-- [ ] `data/stats.json` has a schema, is validated, and records `fetchedAt` plus per-slug metadata.
-- [ ] `npm run refresh -- --offline` produces a valid stats file from committed fixtures.
-- [ ] Tests mock `fetch`; no test calls the network.
-- [ ] The workflow runs daily and on `workflow_dispatch`, and uses no secret beyond `GITHUB_TOKEN`.
-- [ ] The workflow commits only when `data/stats.json` changes.
-- [ ] A failed refresh leaves the previous stats file intact and does not fail the site build.
-- [ ] A 403/429 rate-limit response, a 404, and an archived repository are each handled and tested.
-- [ ] The production build reads only local files; it makes no network request.
-- [ ] README and `docs/ARCHITECTURE.md` describe the final pipeline accurately.
-- [ ] `npm run verify` passes.
+- [x] `data/stats.json` has a schema, is validated, and records `fetchedAt` plus per-slug metadata.
+- [x] `npm run refresh -- --offline` produces a valid stats file from committed fixtures.
+- [x] Tests mock `fetch`; no test calls the network.
+- [x] The workflow runs daily and on `workflow_dispatch`, and uses no secret beyond `GITHUB_TOKEN`.
+- [x] The workflow commits only when `data/stats.json` changes.
+- [x] A failed refresh leaves the previous stats file intact and does not fail the site build.
+- [x] A 403/429 rate-limit response, a 404, and an archived repository are each handled and tested.
+- [x] The production build reads only local files; it makes no network request.
+- [x] README and `docs/ARCHITECTURE.md` describe the final pipeline accurately.
+- [x] `npm run verify` passes.
 
 **Depends on:** M1.
 
