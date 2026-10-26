@@ -8,8 +8,9 @@ This document is normative. Every page, component, and later feature uses the to
 
 The product has one job: show a paid product next to the free tool that replaces it. The visual
 language borrows from printed cross-reference catalogs and invoices: ruled rows, a two-column swap
-table, struck-through paid names, and monospaced prices. The ledger on the home page is the one
-memorable element; everything around it stays quiet.
+table, struck-through paid names, and monospaced prices. The search field is the first action on
+the home page; the cross-reference ledger below it is the one memorable element. Everything around
+them stays quiet.
 
 The design is not a SaaS dashboard. There are no cards, gradients, soft shadows, illustrations, or
 rounded-everything surfaces. Structure comes from rules and type, not decoration.
@@ -18,8 +19,8 @@ rounded-everything surfaces. Structure comes from rules and type, not decoration
 
 1. **Show the swap.** The paid name and price stay visible next to the free replacement. Hiding the
    comparison would remove the point of the site.
-2. **Spend boldness once.** The hero ledger is loud. Navigation, catalog rows, and the footer are
-   restrained so the ledger wins.
+2. **Spend boldness once.** The search field is the primary action and the hero ledger is loud.
+   Navigation, catalog rows, and the footer are restrained so they win.
 3. **Rules carry meaning.** A horizontal rule separates one catalog entry from the next; a vertical
    rule separates what you rent from what you own. Do not add rules as filler.
 4. **Type does the identity work.** Newsreader gives the index an editorial, printed-reference
@@ -41,7 +42,7 @@ block, so `bg-paper`, `text-ink`, `font-display`, and `text-lg` are token utilit
 | ------------------------ | --------- | ----------------------------------------------------- | ----------------------- |
 | `--color-paper`          | `#f4f5f1` | Page background; the printed page                     | 15.80:1 with ink        |
 | `--color-surface`        | `#fbfbf8` | Raised quiet surfaces, hover rows, tags, ledger panel | 16.68:1 with ink        |
-| `--color-surface-raised` | `#ffffff` | Reserved for a future modal or menu layer             | —                       |
+| `--color-surface-raised` | `#ffffff` | Search input and suggestion panel layer               | —                       |
 | `--color-ink`            | `#171b20` | Body text, headings, strong borders                   | 15.80:1 on paper        |
 | `--color-ink-muted`      | `#5a6269` | Secondary copy, labels, metadata                      | 5.66:1 on paper         |
 | `--color-rule`           | `#d4d7d1` | Hairline dividers and tag borders                     | 1.33:1, structural only |
@@ -53,7 +54,7 @@ block, so `bg-paper`, `text-ink`, `font-display`, and `text-lg` are token utilit
 | --------------------- | --------- | ------------------------------------------------------------------ |
 | `--color-accent`      | `#1f45c7` | Links on hover, primary focus, the wordmark slash, ledger top rule |
 | `--color-accent-ink`  | `#ffffff` | Text on an accent background                                       |
-| `--color-accent-wash` | `#e8ecfa` | Reserved for a selected filter or active navigation item           |
+| `--color-accent-wash` | `#e8ecfa` | Selected search option, active navigation item                     |
 | `--color-focus`       | `#1f45c7` | Focus ring, 2px with 3px offset                                    |
 
 Accent is for action and focus only. It never becomes a decorative wash across a section.
@@ -141,6 +142,7 @@ Layout tokens:
 - `--gutter`: page inset, fluid from 20px to 48px.
 - `--header-height`: 4.75rem.
 - `--section-gap`: vertical rhythm between major sections, fluid from 64px to 112px.
+- `--z-popover`: 20, the search suggestion layer, above the page and below the skip link.
 
 ## Shape, border, elevation
 
@@ -232,6 +234,25 @@ The whole row is the link target. The name link stretches over the row with an a
 | Focus within | Surface background; the focused link draws the global ring                                                   |
 | Empty        | Not applicable yet. A future empty search result must state what was searched and offer a clear reset action |
 
+### Search combobox
+
+- The home hero centres a `<form role="search">`: a visually hidden `<label>`, an
+  `<input role="combobox" aria-autocomplete="list">`, and a `<div role="listbox">` holding at most
+  eight suggestions.
+- Input: surface-raised background, 2px ink border, 2px radius, at least 60px tall, with the
+  placeholder "Search a tool or the paid app it replaces".
+- Panel: absolutely positioned below the input, so opening suggestions never shifts the page. 2px
+  ink border, surface-raised background, no shadow, maximum height `min(24rem, 55vh)` with scrolling.
+- Option: tool name in the display face, tagline in body copy, and category, licence, and replaced
+  product in mono metadata. Hover and `aria-selected` use accent-wash. Focus stays in the input,
+  which points at the active option with `aria-activedescendant`.
+- Keyboard: ArrowDown and ArrowUp move through suggestions, Enter opens the active tool, Escape
+  closes the panel and returns focus to the input.
+- Empty state: popular searches, popular tools, and category shortcuts stay in the flow below the
+  field; the suggestion panel overlays them. It is `inert` while the panel is open so covered links
+  are not focusable.
+- No results: state what was searched and offer a clear search action.
+
 ### Ledger panel
 
 - A `<section aria-labelledby>` with a visible h2 and a visually hidden `<caption>` for the table; it
@@ -250,12 +271,12 @@ The whole row is the link target. The name link stretches over the row with an a
 
 ## Layout
 
-- Single column, left aligned. No centred marketing copy.
-- Home hero: 1.3fr copy / 0.7fr ledger, top-aligned so the ledger's top edge sits with the H1. The
-  ledger carries a 40px top offset on desktop to match the kicker/H1 rhythm. It collapses to one
-  column at 62rem, where the offset is removed and the panel is capped at 34rem.
-- Below 46rem the hero tightens: smaller display size, tighter lede/action spacing, and less top
-  padding so the ledger enters the first viewport on a phone.
+- Single column. The home hero is centred on the search field; the ledger and catalog stay left
+  aligned.
+- Home hero: kicker, H1, one-sentence lede, search combobox, and a mono note, capped at 52rem and
+  centred. The cross-reference ledger follows in a 52rem column.
+- Below 46rem the hero tightens: smaller lede, tighter spacing, and less top padding so the search
+  field enters the first viewport on a phone.
 - Catalog: three columns (identity, meta, replacements). At 62rem it becomes two columns with
   replacements spanning the row; at 46rem it becomes a single column.
 - Row dividers, section rules, and the catalog's closing rule all share the container edge. Do not
@@ -273,8 +294,7 @@ The whole row is the link target. The name link stretches over the row with an a
 - One `<h1>` per page; heading levels do not skip.
 - Motion respects `prefers-reduced-motion`.
 - Interactive targets are at least 44×44px where practical; buttons are 46px tall.
-- The site works without JavaScript. Search (milestone M2) must enhance the full static list, not
-  replace it.
+- The site works without JavaScript. Search enhances the full static catalog; it never replaces it.
 
 ## Content rules
 

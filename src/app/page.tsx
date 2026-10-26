@@ -1,37 +1,60 @@
-import { catalog, featuredAlternatives, formatUpdatedAt, sortedAlternatives } from '@/lib/catalog';
+import SearchCombobox from '@/components/SearchCombobox';
+import {
+  catalog,
+  categorySummary,
+  featuredAlternatives,
+  formatUpdatedAt,
+  sortedAlternatives,
+} from '@/lib/catalog';
 import styles from './page.module.css';
 
 export default function HomePage() {
   const featured = featuredAlternatives(4);
   const tools = sortedAlternatives();
-  const categories = new Set(catalog.items.map((item) => item.category)).size;
+  const categories = categorySummary();
   const updated = formatUpdatedAt(catalog.updatedAt);
+  const popularTools = featured.map((item) => ({
+    slug: item.slug,
+    name: item.name,
+    replaces: item.replaces[0]?.name ?? '',
+  }));
+  const popularSearches = [
+    ...new Set(
+      featured
+        .map((item) => item.replaces[0]?.name)
+        .filter((name): name is string => Boolean(name)),
+    ),
+  ];
 
   return (
     <>
       <section className={styles.hero}>
-        <div className={`shell ${styles.heroGrid}`}>
-          <div>
-            <p className="kicker">A public index of software you can stop renting</p>
-            <h1 className={styles.heroTitle}>The free version already exists.</h1>
-            <p className={styles.heroLede}>
-              A cross-referenced index of free and open-source tools that replace paid software. No
-              trials, no seats, no card required.
-            </p>
-            <div className={styles.heroActions}>
-              <a className="button button--primary" href="#catalog">
-                Browse the index
-              </a>
-              <a className="button button--ghost" href="#free">
-                How this stays free
-              </a>
-            </div>
-            <p className={styles.heroNote}>
-              {catalog.items.length} tools, reviewed by hand. No accounts, no tracking, no affiliate
-              links.
-            </p>
-          </div>
+        <div className={`shell ${styles.heroInner}`}>
+          <p className="kicker">A public index of software you can stop renting</p>
+          <h1 className={styles.heroTitle}>
+            Find free, open-source alternatives to paid software.
+          </h1>
+          <p className={styles.heroLede}>
+            Search by the tool you want or the paid product you are leaving behind. Every entry is
+            reviewed by hand, with no trials, seats, or card required.
+          </p>
 
+          <SearchCombobox
+            items={catalog.items}
+            popularSearches={popularSearches}
+            popularTools={popularTools}
+            categories={categories}
+          />
+
+          <p className={styles.heroNote}>
+            {catalog.items.length} tools, reviewed by hand. No accounts, no tracking, no affiliate
+            links.
+          </p>
+        </div>
+      </section>
+
+      <div className={styles.ledgerSection}>
+        <div className={`shell ${styles.ledgerWrap}`}>
           <section className={styles.ledgerPanel} aria-labelledby="ledger-title">
             <div className={styles.ledgerPanelHead}>
               <h2 className={styles.ledgerPanelTitle} id="ledger-title">
@@ -75,7 +98,7 @@ export default function HomePage() {
             </p>
           </section>
         </div>
-      </section>
+      </div>
 
       <section className={styles.section} id="catalog">
         <div className="shell">
@@ -85,7 +108,7 @@ export default function HomePage() {
               <h2 className={styles.sectionHeadTitle}>Replacements, not trials.</h2>
             </div>
             <p className={styles.sectionHeadMeta}>
-              {catalog.items.length} tools / {categories} categories
+              {catalog.items.length} tools / {categories.length} categories
             </p>
           </header>
 

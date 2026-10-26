@@ -109,10 +109,11 @@ src/app/layout.tsx         HTML document, metadata, fonts, global CSS imports
 src/app/page.tsx           Home route
 src/app/t/[slug]/page.tsx  Static placeholder route per catalog entry
 src/app/not-found.tsx      404 page
-src/components/            SiteHeader, SiteFooter with their CSS modules
+src/components/            SiteHeader, SiteFooter, SearchCombobox and their CSS modules
 src/lib/schema.ts          Zod schema and closed category/platform lists
-src/lib/catalog.ts         Parsed catalog, sorting, formatting helpers
+src/lib/catalog.ts         Parsed catalog, sorting, formatting, category summaries
 src/lib/routes.ts          Static route params and slug lookup
+src/lib/search.ts          Query normalization, matching, and suggestion ranking
 src/styles/tokens.css      The only file with literal colour values; Tailwind @theme
 src/styles/base.css        Base typography and shared utilities
 tests/                     Vitest suites and design/data guardrails
