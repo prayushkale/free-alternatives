@@ -218,14 +218,21 @@ validation logic, and `src/lib/stats.ts` defines the stats shape. The scheduled 
    repository data changed.
 6. Runs `npm run data:validate`, then commits `data/stats.json` only when it changed, using the
    workflow bot identity.
-7. The resulting commit triggers the normal verify-and-deploy path.
+7. GitHub does not start `push`-triggered workflows for a commit pushed with the workflow's
+   `GITHUB_TOKEN`, so `ci.yml` and `deploy.yml` do not run for this commit. The refreshed stats
+   reach the deployed site on the next human push to `main` or a manual deploy. Wiring an explicit
+   deploy trigger belongs to the milestone that renders the stats (M5).
 
 Failure rules:
 
 - A 403 or 429 rate limit is retried with backoff, honouring `Retry-After` and `X-RateLimit-Reset`.
   When the reset is beyond the allowed wait, or the attempts are exhausted, the run aborts without
   writing.
-- An authentication failure aborts without writing.
+- An authentication failure aborts without writing. That covers a 401 and a 403 that is not a rate
+  limit, such as a token without the permissions the request needs.
+- A run in which every repository request fails — no `ok` entry and at least one `error`, for
+  example a network failure that survives retries — aborts without writing. A systemic GitHub
+  outage cannot replace good metadata with per-slug errors on the default branch.
 - A malformed payload aborts the run without writing. Invalid fetched data never reaches `main`.
 - A 404 is recorded as a per-slug error, and a 5xx that survives retries as a per-slug failure;
   other entries still refresh. An archived repository is valid data and is recorded with
@@ -299,16 +306,17 @@ The shell uses fluid type and a single-column layout, so it needs no responsive 
 
 ## Failure modes
 
-| Failure                   | Behaviour                                                          |
-| ------------------------- | ------------------------------------------------------------------ |
-| Invalid catalog JSON      | Build fails; no invalid page is published                          |
-| Missing `data/stats.json` | Build succeeds with curated fields; ranking falls back             |
-| Refresh rate limit        | Retried with backoff; no write if still limited; stats stay intact |
-| Malformed GitHub payload  | Refresh aborts without writing; previous stats stay; job fails     |
-| One repository 404        | Per-slug error recorded; other entries refresh                     |
-| No metadata changes       | Stats file untouched; workflow makes no commit                     |
-| Static host incident      | Recovery is a redeploy of the same immutable artifact              |
-| Stale price or licence    | Editorial review catches it; the refresh never guesses             |
+| Failure                        | Behaviour                                                          |
+| ------------------------------ | ------------------------------------------------------------------ |
+| Invalid catalog JSON           | Build fails; no invalid page is published                          |
+| Missing `data/stats.json`      | Build succeeds with curated fields; ranking falls back             |
+| Refresh rate limit             | Retried with backoff; no write if still limited; stats stay intact |
+| Every repository request fails | Refresh aborts without writing; previous stats stay; job fails     |
+| Malformed GitHub payload       | Refresh aborts without writing; previous stats stay; job fails     |
+| One repository 404             | Per-slug error recorded; other entries refresh                     |
+| No metadata changes            | Stats file untouched; workflow makes no commit                     |
+| Static host incident           | Recovery is a redeploy of the same immutable artifact              |
+| Stale price or licence         | Editorial review catches it; the refresh never guesses             |
 
 ## Changing the architecture
 

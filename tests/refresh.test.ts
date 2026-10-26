@@ -267,18 +267,21 @@ describe('refreshStats', () => {
 
   it('records not-found and failed requests as per-slug errors', async () => {
     const catalog = makeCatalog([
+      makeAlternative({ slug: 'healthy', repo: 'https://github.com/acme/healthy' }),
       makeAlternative({ slug: 'missing', repo: 'https://github.com/acme/missing' }),
       makeAlternative({ slug: 'broken', repo: 'https://github.com/acme/broken' }),
     ]);
     const stats = await refreshStats({
       catalog,
       fetcher: fixedFetcher({
+        'acme/healthy': { kind: 'ok', repository: repositoryPayload, latestRelease: null },
         'acme/missing': { kind: 'not-found' },
         'acme/broken': { kind: 'failed' },
       }),
       now: fixedNow,
     });
 
+    expect(stats.repositories.healthy).toMatchObject({ status: 'ok' });
     expect(stats.repositories.missing).toEqual({
       status: 'error',
       repo: 'https://github.com/acme/missing',
@@ -289,6 +292,35 @@ describe('refreshStats', () => {
       repo: 'https://github.com/acme/broken',
       reason: 'request-failed',
     });
+  });
+
+  it('aborts without writing when every repository request fails', async () => {
+    const directory = mkdtempSync(join(tmpdir(), 'free-alternatives-systemic-'));
+    const path = join(directory, 'stats.json');
+
+    try {
+      writeStatsFile(path, sampleStats());
+      const before = readFileSync(path, 'utf8');
+      const catalog = makeCatalog([
+        makeAlternative({ slug: 'one', repo: 'https://github.com/acme/one' }),
+        makeAlternative({ slug: 'two', repo: 'https://github.com/acme/two' }),
+      ]);
+
+      await expect(
+        refreshStats({
+          catalog,
+          fetcher: fixedFetcher({
+            'acme/one': { kind: 'failed' },
+            'acme/two': { kind: 'failed' },
+          }),
+          now: fixedNow,
+        }),
+      ).rejects.toThrow(/refusing to overwrite/i);
+
+      expect(readFileSync(path, 'utf8')).toBe(before);
+    } finally {
+      rmSync(directory, { recursive: true, force: true });
+    }
   });
 
   it('never calls the GitHub fetcher for repositories on another host', async () => {
@@ -541,6 +573,19 @@ describe('createGitHubFetcher', () => {
     await expect(
       createGitHubFetcher({ token: 'workflow-token', fetchImpl })(target),
     ).rejects.toBeInstanceOf(GitHubAuthError);
+
+    expect(fetchImpl).toHaveBeenCalledTimes(1);
+  });
+
+  it('aborts when a bare 403 rejects the token permissions', async () => {
+    const fetchImpl = fetchQueue();
+    fetchImpl.mockResolvedValueOnce(
+      jsonResponse({ message: 'Resource not accessible by integration' }, { status: 403 }),
+    );
+
+    await expect(
+      createGitHubFetcher({ token: 'workflow-token', fetchImpl })(target),
+    ).rejects.toThrow(/rejected the workflow token/i);
 
     expect(fetchImpl).toHaveBeenCalledTimes(1);
   });

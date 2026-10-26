@@ -83,9 +83,15 @@ uploading if `npm run verify` fails.
 | Commit   | Stages only `data/stats.json`, commits when it changed, and pushes; no-op exits 0 |
 
 A validation failure stops the workflow before the commit step, so invalid output never reaches the
-branch. A failed or rate-limited refresh writes nothing and leaves the previous stats file intact.
-The job does not run `npm run verify`: pull requests and the deploy workflow own the full gate, and
-the refresh only writes one validated data file.
+branch. A failed refresh writes nothing and leaves the previous stats file intact: that covers a
+malformed payload, a rejected token (401 or a non-rate-limit 403), an exhausted rate limit, and a run
+in which every repository request fails. The workflow fails loudly instead of committing an all-error
+stats file.
+
+The commit is pushed with `GITHUB_TOKEN`, and GitHub does not start `push`-triggered workflows for
+such commits, so neither `ci.yml` nor `deploy.yml` runs for it. The refreshed data reaches the
+deployed site on the next push to `main`. The job does not run `npm run verify`: pull requests and
+the deploy workflow own the full gate, and the refresh only writes one validated data file.
 
 ## Cost and secrets
 

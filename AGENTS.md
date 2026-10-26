@@ -259,8 +259,9 @@ committed by `.github/workflows/refresh.yml`.
   release tag and publish date.
 - The refresh never writes `data/alternatives.json`, so descriptions, prices, and licence labels
   stay editorial.
-- A malformed payload, an authentication failure, or an exhausted rate limit aborts the run without
-  writing: the previous stats file stays intact. A rate limit is retried with backoff first.
+- A malformed payload, an authentication failure, an exhausted rate limit, or a run in which every
+  repository request fails aborts without writing: the previous stats file stays intact. A rate
+  limit is retried with backoff first.
 - A run that finds identical metadata leaves the file untouched, so it produces no empty commit.
 - `npm run refresh -- --offline` replays `fixtures/refresh/github.json` and never uses the network.
 

@@ -66,9 +66,21 @@ export class GitHubAuthError extends Error {
   readonly endpoint: string;
 
   constructor(endpoint: string) {
-    super(`GitHub rejected the workflow token for ${endpoint}.`);
+    super(`GitHub rejected the workflow token or its permissions for ${endpoint}.`);
     this.name = 'GitHubAuthError';
     this.endpoint = endpoint;
+  }
+}
+
+export class AllRepositoriesFailedError extends Error {
+  readonly failed: number;
+
+  constructor(failed: number) {
+    super(
+      `The refresh failed for all ${failed} GitHub repositories; refusing to overwrite the previous stats.`,
+    );
+    this.name = 'AllRepositoriesFailedError';
+    this.failed = failed;
   }
 }
 
@@ -214,6 +226,13 @@ export async function refreshStats(options: RefreshOptions): Promise<Stats> {
       : { status: 'skipped', repo: repoUrl, reason: 'not-github' };
   }
 
+  const entries = Object.values(repositories);
+  const failed = entries.filter((entry) => entry.status === 'error').length;
+
+  if (failed > 0 && !entries.some((entry) => entry.status === 'ok')) {
+    throw new AllRepositoriesFailedError(failed);
+  }
+
   return statsSchema.parse({
     schemaVersion: 1,
     fetchedAt: now().toISOString(),
@@ -317,6 +336,10 @@ async function requestJson(path: string, settings: RequestSettings): Promise<Jso
 
       await settings.sleep(delay);
       continue;
+    }
+
+    if (response.status === 403) {
+      throw new GitHubAuthError(path);
     }
 
     if (response.status >= 500 && attempt < settings.maxAttempts - 1) {
