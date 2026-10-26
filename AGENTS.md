@@ -84,10 +84,10 @@ smoke spec in headless Chromium. Install the browser once per machine (and in CI
 
 There is no `refresh` command yet; it arrives in milestone M4 (see `PLAN.md`).
 
-`.github/workflows/ci.yml` runs the same gate on every pull request and on `main`: a `verify` job
-(lint, typecheck, catalog validation, unit tests, build) and an `e2e` job (Playwright smoke). Both
-are required checks. Keep the workflow, the command table above, and `docs/CI.md` in sync when a
-script changes.
+`.github/workflows/ci.yml` runs the same gate on every pull request and on pushes to `main` and
+`dev`: a `verify` job (lint, typecheck, catalog validation, unit tests, build) and an `e2e` job
+(Playwright smoke). Both are required checks on `dev` and `main`. Keep the workflow, the command
+table above, and `docs/CI.md` in sync when a script changes.
 
 ## Repository map
 

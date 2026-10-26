@@ -1,7 +1,8 @@
 # Continuous integration
 
-`.github/workflows/ci.yml` is the merge gate. It runs on every pull request and on every push to
-`main`; a pull request cannot merge unless both jobs pass.
+`.github/workflows/ci.yml` is the merge gate. It runs on every pull request and on every push to a
+long-lived branch (`main` and `dev`). With the branch protection described below, a pull request
+cannot merge unless both jobs pass.
 
 ## Jobs
 
@@ -18,16 +19,19 @@ workflow: there is no `continue-on-error` and no `|| true` in the workflow.
 
 ## Required checks
 
-`main` must have branch protection enabled with `verify` and `e2e` as required status checks:
+Protect every long-lived branch. Approved work is merged into `dev`, and `main` only receives
+releases, so both branches need the same gate. Add a branch protection rule with `verify` and `e2e`
+as required status checks for each of `dev` and `main`:
 
-1. Repository **Settings → Branches → Add branch protection rule** for `main`.
+1. Repository **Settings → Branches → Add branch protection rule** for `dev`, then repeat for
+   `main`.
 2. Enable **Require status checks to pass before merging**.
 3. Select `verify` and `e2e` (they appear after the first workflow run on a pull request).
 4. Optionally enable **Require branches to be up to date before merging**.
 
 With those checks required, a pull request that introduces a type error fails `verify` at the
-Typecheck step and cannot merge. Keep the jobs unsplit: one required context covers lint,
-typecheck, unit tests, and build.
+Typecheck step and cannot merge into either branch. Keep the jobs unsplit: one required context
+covers lint, typecheck, unit tests, and build.
 
 ## Dependency caching
 
@@ -42,6 +46,13 @@ Two caches keep repeat runs short:
 The keys include the lockfile, so a dependency change always produces a cold install and never
 reuses a stale `node_modules` tree. GitHub's repository cache limit and unused-cache eviction
 apply.
+
+## Failure artifacts
+
+When the `e2e` job fails, it uploads `test-results/` as a `playwright-results` artifact for seven
+days. That directory holds the trace from `trace: 'on-first-retry'` and any other per-test output.
+CI uses the `github` reporter, which writes annotations instead of an HTML report, so no
+`playwright-report/` directory is produced and the upload must target `test-results/`.
 
 ## Cost and secrets
 

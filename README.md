@@ -91,16 +91,17 @@ retries, GitHub reporter).
 
 ## Continuous integration
 
-`.github/workflows/ci.yml` runs on every pull request and on pushes to `main`:
+`.github/workflows/ci.yml` runs on every pull request and on pushes to the long-lived branches
+(`main` and `dev`):
 
 - `verify` installs from the lockfile, then runs lint, typecheck, catalog validation, unit tests,
   and the static build.
 - `e2e` installs Chromium and runs the headless Playwright smoke test over the built site.
 
-Both jobs are required checks on `main`, so a lint error, type error, failing test, or broken build
-blocks the merge. `node_modules` and Playwright browsers are cached between runs; an exact
-dependency hit skips the cold install. See `docs/CI.md` for the caching details and the branch
-protection setup.
+Both jobs are required checks on `dev` and `main`, so a lint error, type error, failing test, or
+broken build blocks the merge into either branch. `node_modules` and Playwright browsers are cached
+between runs; an exact dependency hit skips the cold install. See `docs/CI.md` for the caching
+details and the branch protection setup.
 
 ## Editing the catalog
 

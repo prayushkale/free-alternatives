@@ -68,7 +68,7 @@ written down.
 - Expand the catalog to at least 30 entries across at least 10 categories.
 - Add tests for count, category coverage, allowed price format, and required fields.
 - Add a GitHub Actions workflow that runs `npm ci --include=dev`, the verify gate, and the e2e
-  smoke on every pull request and on `main`.
+  smoke on every pull request and on `main` and `dev`.
 - Document the editorial review checklist for a new entry.
 
 **Exit criteria**
