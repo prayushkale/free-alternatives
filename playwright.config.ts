@@ -10,6 +10,16 @@ export default defineConfig({
   retries: process.env.CI ? 2 : 0,
   workers: process.env.CI ? 1 : undefined,
   reporter: process.env.CI ? 'github' : 'list',
+  // Baselines are read on macOS and Linux, so the snapshot path drops the platform token. A theme
+  // regression repaints nearly every pixel; the tolerance only absorbs font rasterisation drift.
+  snapshotPathTemplate: '{testDir}/{testFileDir}/{testFileName}-snapshots/{arg}{ext}',
+  expect: {
+    toHaveScreenshot: {
+      animations: 'disabled',
+      caret: 'hide',
+      maxDiffPixelRatio: 0.02,
+    },
+  },
   use: {
     baseURL,
     headless: true,

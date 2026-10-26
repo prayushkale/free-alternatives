@@ -12,6 +12,10 @@
 
 - T-11 Build daily catalog refresh pipeline
 
+**Theme coverage**
+
+- T-20 Verify every route and component in light and dark mode
+
 ## v0.2.0 — 2026-10-26
 
 ### Features

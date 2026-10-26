@@ -88,16 +88,30 @@ Unit tests live in `tests/` and run with Vitest:
 npm test
 ```
 
-Browser smoke tests live in `e2e/` and run with Playwright over the built static site:
+Browser tests live in `e2e/` and run with Playwright over the built static site:
 
 ```bash
 npx playwright install --with-deps chromium   # once per machine and in CI
 npm run test:e2e
 ```
 
-`npm run test:e2e` builds the site, serves `out/` on port 4173, and runs the smoke spec in headless
-Chromium. No display server is needed. Set `CI=1` locally to use the CI configuration (one worker,
-retries, GitHub reporter).
+`npm run test:e2e` builds the site, serves `out/` on port 4173, and runs the suite in headless
+Chromium: shell and search behaviour, a theme and contrast sweep of `/`, `/t/<slug>`, and
+`/c/<category>` in light and dark, and one screenshot baseline per route and theme. No display
+server is needed. Set `CI=1` locally to use the CI configuration (one worker, retries, GitHub
+reporter).
+
+Screenshot baselines live in `e2e/*-snapshots/`. The snapshot path omits the platform token so macOS
+and Linux compare against the same files, and `maxDiffPixelRatio` in `playwright.config.ts` absorbs
+font rasterisation drift. Update them deliberately, never to make a failing run green:
+
+```bash
+npm run build
+npx playwright test --update-snapshots
+```
+
+A theme change rewrites every baseline; a layout change should only move the routes it touches.
+Review the images in the pull request.
 
 ## Continuous integration
 

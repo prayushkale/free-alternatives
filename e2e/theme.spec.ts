@@ -5,6 +5,8 @@ function themeToggle(page: Page) {
   return page.getByRole('button', { name: /^Theme:/ });
 }
 
+type ThemeFrame = { theme: string | null; background: string };
+
 test.describe('with a dark OS preference', () => {
   test.use({ colorScheme: 'dark' });
 
@@ -116,6 +118,93 @@ test('keeps the toggle usable without overflowing the phone header', async ({ pa
   );
 
   expect(overflow).toBeLessThanOrEqual(0);
+});
+
+test('keeps the dark choice after a reload and never paints the light theme', async ({ page }) => {
+  await page.goto('/');
+
+  const html = page.locator('html');
+  const toggle = themeToggle(page);
+
+  await expect(html).toHaveAttribute('data-theme', 'light');
+
+  await toggle.click();
+  await toggle.click();
+
+  await expect(html).toHaveAttribute('data-theme', 'dark');
+  expect(await page.evaluate((key) => localStorage.getItem(key), THEME_STORAGE_KEY)).toBe('dark');
+
+  // Sample the theme on every animation frame through the reload: frames run before a paint, so a
+  // light frame here is a light flash. Frames before the document exists carry no theme and are
+  // ignored.
+  await page.addInitScript(() => {
+    const frames: ThemeFrame[] = [];
+    (window as Window & { __themeFrames?: ThemeFrame[] }).__themeFrames = frames;
+    let sampling = true;
+
+    const sample = () => {
+      const root = document.documentElement;
+
+      frames.push({
+        theme: root?.getAttribute('data-theme') ?? null,
+        background: root ? getComputedStyle(root).backgroundColor : '',
+      });
+
+      if (sampling) {
+        requestAnimationFrame(sample);
+      }
+    };
+
+    requestAnimationFrame(sample);
+    window.addEventListener('load', () => {
+      window.setTimeout(() => {
+        sampling = false;
+      }, 100);
+    });
+  });
+
+  await page.reload();
+
+  await expect(html).toHaveAttribute('data-theme', 'dark');
+  await expect(toggle).toHaveAccessibleName(/Theme: dark/);
+
+  const frames = await page.evaluate(
+    () => (window as Window & { __themeFrames?: ThemeFrame[] }).__themeFrames ?? [],
+  );
+  const painted = frames.filter((frame) => frame.theme !== null);
+
+  expect(painted.length).toBeGreaterThan(0);
+
+  const lightFrames = painted.filter((frame) => frame.theme !== 'dark');
+
+  expect(lightFrames, 'the reload must not render the light theme').toEqual([]);
+  expect([...new Set(painted.map((frame) => frame.background))]).toEqual(['rgb(16, 19, 23)']);
+});
+
+test('resolves the stored theme from a blocking script in the document head', async ({ page }) => {
+  await page.goto('/');
+
+  const script = await page.evaluate(() => {
+    const inline = Array.from(document.head.querySelectorAll('script:not([src])')).find((element) =>
+      (element.textContent ?? '').includes('data-theme'),
+    );
+
+    if (!inline) {
+      return null;
+    }
+
+    return {
+      blocking:
+        !inline.hasAttribute('defer') &&
+        !inline.hasAttribute('async') &&
+        inline.getAttribute('type') !== 'module',
+      beforeBody:
+        (inline.compareDocumentPosition(document.body) & Node.DOCUMENT_POSITION_FOLLOWING) !== 0,
+      readsStorage: (inline.textContent ?? '').includes('localStorage'),
+    };
+  });
+
+  expect(script).toEqual({ blocking: true, beforeBody: true, readsStorage: true });
 });
 
 test('renders the toggle on every route and honours the stored preference', async ({ page }) => {
