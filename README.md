@@ -89,6 +89,20 @@ npm run test:e2e
 Chromium. No display server is needed. Set `CI=1` locally to use the CI configuration (one worker,
 retries, GitHub reporter).
 
+## Continuous integration
+
+`.github/workflows/ci.yml` runs on every pull request and on pushes to the long-lived branches
+(`main` and `dev`):
+
+- `verify` installs from the lockfile, then runs lint, typecheck, catalog validation, unit tests,
+  and the static build.
+- `e2e` installs Chromium and runs the headless Playwright smoke test over the built site.
+
+Both jobs are required checks on `dev` and `main`, so a lint error, type error, failing test, or
+broken build blocks the merge into either branch. `node_modules` and Playwright browsers are cached
+between runs; an exact dependency hit skips the cold install. See `docs/CI.md` for the caching
+details and the branch protection setup.
+
 ## Editing the catalog
 
 The only hand-edited data file is `data/alternatives.json`. It is validated against
@@ -155,10 +169,13 @@ no runtime dependency.
 
 ```text
 playwright.config.ts       Headless Playwright config; serves out/ on port 4173
+.github/
+  workflows/ci.yml         Pull request gate: verify and e2e jobs
 data/
   alternatives.json        Curated catalog, the only hand-edited data file
 docs/
   ARCHITECTURE.md          Runtime model, data flow, free-tier decisions
+  CI.md                    Workflow jobs, caching, and required checks
 src/
   app/                     App Router routes, root layout, global CSS
   components/              Header, footer, and shell components
@@ -177,3 +194,4 @@ PLAN.md                    Milestones and testable exit criteria
 - `PLAN.md` — milestones for the dataset, search, detail pages, ranking, refresh, and deploy.
 - `DESIGN.md` — the design system that the app shell must follow.
 - `docs/ARCHITECTURE.md` — how the static build, data flow, and refresh pipeline fit together.
+- `docs/CI.md` — the pull request gate, dependency caches, and required status checks.
