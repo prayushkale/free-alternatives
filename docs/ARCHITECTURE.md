@@ -97,6 +97,13 @@ render curated data only, and ranking (M5) falls back to curated signals.
 The build repeats schema validation even though tests already passed, so a direct `npm run build`
 cannot produce invalid output. The build makes no network requests: all inputs are local files.
 
+`.github/workflows/ci.yml` runs the gate on every pull request and on every push to `main`. It
+splits the work into a `verify` job (lint, typecheck, catalog validation, unit tests, build) and an
+`e2e` job (Playwright smoke over the built site). Both are required checks, so a failure in any step
+blocks the merge. The workflow caches `node_modules` keyed by `package.json`, `package-lock.json`,
+and `.nvmrc`; an exact cache hit skips `npm ci --include=dev`. Playwright browsers are cached
+separately. `docs/CI.md` records the job layout, cache keys, and branch protection setup.
+
 Deployment (M6) runs only after the gate passes.
 
 ## Free-tier architecture

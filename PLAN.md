@@ -59,7 +59,7 @@ written down.
 
 ## M1 — Dataset and validation
 
-**Status:** Next.
+**Status:** In progress.
 
 **Outcome:** The catalog is large enough to be useful and every entry can be trusted.
 
@@ -67,8 +67,8 @@ written down.
 
 - Expand the catalog to at least 30 entries across at least 10 categories.
 - Add tests for count, category coverage, allowed price format, and required fields.
-- Add a GitHub Actions workflow that runs `npm ci --include=dev` and `npm run verify` on every pull
-  request and on `main`.
+- Add a GitHub Actions workflow that runs `npm ci --include=dev`, the verify gate, and the e2e
+  smoke on every pull request and on `main`.
 - Document the editorial review checklist for a new entry.
 
 **Exit criteria**
@@ -79,8 +79,8 @@ written down.
 - [ ] Every `price` matches an allowed format and does not use an approximation without `from`.
 - [ ] Every entry's `url` resolves to the project's official site, and the price was checked against
       the vendor's public list price during review.
-- [ ] `npm run data:validate` passes locally and in CI.
-- [ ] CI runs on every pull request and fails when `npm run verify` fails.
+- [x] `npm run data:validate` passes locally and in CI.
+- [x] CI runs on every pull request and fails when lint, typecheck, unit tests, or build fail.
 - [ ] The README example and the `AGENTS.md` field table match the schema.
 - [ ] No generated file is committed by the workflow.
 
