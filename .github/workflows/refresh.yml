@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: refresh-catalog
@@ -38,9 +39,11 @@ jobs:
         run: npm run data:validate
 
       - name: Commit the stats file when it changed
+        id: commit
         run: |
           if [ -z "$(git status --porcelain -- data/stats.json)" ]; then
             echo "No metadata changes; nothing to commit."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
 
@@ -49,3 +52,10 @@ jobs:
           git add data/stats.json
           git commit -m "chore(data): refresh catalog metadata"
           git push
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Trigger the production deploy
+        if: steps.commit.outputs.changed == 'true' && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run deploy.yml --ref main

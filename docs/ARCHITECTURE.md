@@ -325,10 +325,11 @@ invents a mid-scale value for input it does not have.
 Archived repositories are capped at 25% of activity and 50% of traction. Ties break by name and then
 by slug, so the order is stable.
 
-Coverage is live in the committed catalog. Activity and traction stay provisional until
-`data/stats.json` covers every repository; until then those two factors are unavailable for entries
-without metadata and the score reduces to the curated signals that do exist. That is expected, not a
-bug: a ranking that shows only what it measured beats one padded with a constant.
+Coverage is live in the committed catalog. Activity and traction are live for the GitHub-hosted
+entries in the committed `data/stats.json`; they stay unavailable for entries whose repository is not
+on GitHub or that have no repository URL, and those scores reduce to the curated signals that do
+exist. That is expected, not a bug: a ranking that shows only what it measured beats one padded with
+a constant.
 
 Stars are a traction signal, not a fitness signal: the cap and the other four factors keep a popular
 but closed or stale project from outranking an open, maintained one. `data/stats.json` is optional;
@@ -353,9 +354,10 @@ validation logic, and `src/lib/stats.ts` defines the stats shape. The scheduled 
 6. Runs `npm run data:validate`, then commits `data/stats.json` only when it changed, using the
    workflow bot identity.
 7. GitHub does not start `push`-triggered workflows for a commit pushed with the workflow's
-   `GITHUB_TOKEN`, so `ci.yml` and `deploy.yml` do not run for this commit. The refreshed stats
-   reach the deployed site on the next human push to `main` or a manual deploy. Wiring an explicit
-   deploy trigger belongs to the milestone that renders the stats (M5).
+   `GITHUB_TOKEN`, so `ci.yml` and `deploy.yml` do not run for the push itself. When the commit
+   changed the file on `main`, the workflow dispatches `deploy.yml` with `gh workflow run` using the
+   same token; `workflow_dispatch` is exempt from that recursion rule, so the deploy starts against
+   the new `main` head and publishes the refreshed stats. A no-op run dispatches nothing.
 
 Failure rules:
 
@@ -388,6 +390,8 @@ Cloudflare Pages free tier hosts the static export at
   the same command built, so the gate and the published artifact cannot diverge.
 - Production deploys from `main`; pull requests get branch-alias preview URLs and a comment on the
   pull request. Fork pull requests skip the deploy because they do not receive repository secrets.
+- Production also deploys on a `workflow_dispatch` on `main`, which is how the refresh workflow
+  publishes a stats commit that its own `GITHUB_TOKEN` cannot turn into a `push` run.
 - `wrangler.toml` records the Pages project name and output directory. Credentials come from the
   `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` repository secrets and are never committed.
 - HTTPS is terminated at Cloudflare's edge with an automatically managed certificate. The custom
