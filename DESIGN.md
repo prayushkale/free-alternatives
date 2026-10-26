@@ -39,12 +39,18 @@ or the custom property (`var(--color-surface)`); they never use a raw palette va
 
 ### Theme contract
 
-- Light is the default. The document root carries `data-theme="light"` and `:root` defines the light
-  values.
-- Dark is selected by setting `data-theme="dark"` on the same `<html>` element. The dark block
-  overrides only the semantic colour values.
-- The switch is pure CSS. There is no runtime theming service, no stored preference, and no
-  JavaScript requirement; changing the attribute changes the computed colours without a rebuild.
+- The visitor's preference has three states: `system` (default), `light`, and `dark`. It is stored
+  in `localStorage` under `free-alternatives.theme`; that is the only browser storage the site uses.
+- A blocking inline script in the document head resolves the preference before first paint: a
+  stored `light` or `dark` value wins, otherwise `prefers-color-scheme` decides. It sets
+  `data-theme` on `<html>`, so a stored dark choice paints dark with no flash of the light theme.
+- The server-rendered document carries `data-theme="light"` as the no-JavaScript fallback. `:root`
+  defines the light values; `[data-theme='dark']` overrides only the semantic colour values.
+- `ThemeToggle` is the shell's only client component. It cycles system → light → dark, writes the
+  preference, applies the resolved theme immediately, and listens for `prefers-color-scheme` changes
+  while the preference is `system`. Its visible label and accessible name reflect the current state.
+- The switch itself is pure CSS: changing the attribute changes the computed colours without a
+  rebuild. There is no runtime theming service, account, or server call.
 - The same semantic name resolves in both modes, so components never branch on the theme.
 - `color-scheme` follows the theme so native controls and scrollbars match.
 
@@ -221,6 +227,20 @@ collapses transition durations to 0.01ms.
 
 - `--focus-outline` is `2px solid var(--color-focus-ring)`; `--focus-offset` is 3px.
 - `:focus-visible` applies globally. Never remove an outline without replacing it.
+
+### Theme toggle
+
+- A real `<button type="button">` in the header on every route.
+- Content: a 16px line icon (monitor for system, sun for light, moon for dark) and the visible state
+  label `System`, `Light`, or `Dark`. Below 40rem the label is hidden and the control is a 44×44
+  icon button; the accessible name always states the current mode and the mode it switches to.
+- Default: transparent background, muted text and icon, hairline border, 2px radius.
+- Hover: surface-subtle background, text colour.
+- Active: 1px downward translate, matching the other buttons.
+- Focus: the global 2px focus ring with 3px offset.
+- State: the `aria-label` names the current mode and the next one. A visually hidden `role="status"`
+  announces the change after activation. The button is never colour-only: the icon and label change
+  with the mode.
 
 ### Skip link
 

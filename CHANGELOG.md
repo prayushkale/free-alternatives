@@ -5,6 +5,7 @@
 ### Features
 
 **Foundation: repo, docs, scaffold, and deploy**
+
 - T-1 Initialize repo with agentic development scaffolding
 - T-2 Scaffold Next.js static-export app with design tokens
 - T-3 Add Vitest and Playwright test harness with smoke coverage

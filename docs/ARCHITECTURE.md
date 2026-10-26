@@ -6,8 +6,8 @@
 - Keep one reviewed source of truth for catalog data.
 - Make the build reproducible: the same commit produces the same static files, with no network
   dependency.
-- Keep the client small. The shell adds no client components; later features must justify every
-  kilobyte they add on top of the Next.js runtime.
+- Keep the client small. The shell adds one small client component, the theme toggle; later features
+  must justify every kilobyte they add on top of the Next.js runtime.
 - Make every architectural exception visible in this document and in `PLAN.md`.
 
 ## Runtime model
@@ -37,17 +37,37 @@ script. It receives no cookies, analytics, or third-party requests.
 
 - Next.js 16 App Router with `output: 'export'`. There is no server adapter and there must not be
   one; `next build` writes static HTML to `out/`.
-- Pages are rendered at build time. Every route is a server component; the shell has no client
-  components.
-- `src/app/layout.tsx` owns the document, metadata, font imports, and the global stylesheet import.
+- Pages are rendered at build time. Every route is a server component except the header's theme
+  toggle, which is the shell's only client component.
+- `src/app/layout.tsx` owns the document, metadata, font imports, the global stylesheet import, and
+  the blocking theme initialisation script.
 - `src/styles/tokens.css` declares the design tokens. Non-colour tokens live in a Tailwind `@theme`
   block; semantic colour tokens resolve per theme on `:root` and `[data-theme='dark']` and are
   exposed to Tailwind through `@theme`, so colour, type, spacing, and radius are both custom
   properties and Tailwind utilities (`bg-surface`, `text-text`).
-- Next.js ships a React runtime with every page, so the shell is not zero-JS. It adds no client
-  components of its own. The search milestone may add a plain ES module on top; it must leave the
-  static catalog readable without JavaScript.
+- Next.js ships a React runtime with every page, so the shell is not zero-JS. The theme toggle is
+  its only client component. The search combobox is page-level. Search must leave the static catalog
+  readable without JavaScript.
 - Fonts are bundled from `@fontsource*` packages at build time. No font CDN is contacted at runtime.
+
+## Theming
+
+The site follows the OS colour scheme by default and remembers an explicit choice.
+
+1. `src/lib/theme.ts` owns the three-state preference (`system`, `light`, `dark`), the
+   `free-alternatives.theme` storage key, the resolution rules, and the first-paint script. It has
+   no network or framework dependency.
+2. `ThemeScript` renders a blocking inline script in the document head. The script reads the stored
+   preference and `prefers-color-scheme`, resolves the theme, and sets `data-theme` on `<html>`
+   before the body is painted. A stored dark choice therefore paints dark on the first frame.
+3. `ThemeToggle` is a client component in the header on every route. It cycles the preference,
+   writes it to `localStorage`, applies the resolved theme immediately, and while the preference is
+   `system` listens for `prefers-color-scheme` changes. It exposes the current state through its
+   accessible name and announces changes in a polite live region.
+4. `<html>` renders `data-theme="light"` so a browser without JavaScript keeps the light theme and
+   every page remains readable. `suppressHydrationWarning` covers the pre-hydration attribute change.
+5. The stored value is the visitor's own preference. It is never sent anywhere, and the site uses no
+   other browser storage.
 
 ## Data flow
 
@@ -222,10 +242,11 @@ Cloudflare Pages free tier hosts the static export at
 - React escapes interpolated content. Do not introduce `dangerouslySetInnerHTML` with catalog or
   stats values.
 - `GITHUB_TOKEN` exists only inside the refresh workflow. It is never exposed to the client.
-- No analytics, cookies, pixels, session replay, or third-party scripts.
+- No analytics, cookies, pixels, session replay, or third-party scripts. The only browser storage is
+  the theme preference in `localStorage`, read and written locally.
 - Outbound links are ordinary links; there is no affiliate redirect layer.
 - Dependencies are installed from the lockfile and audited. The production surface is static HTML,
-  CSS, fonts, and one small search module.
+  CSS, fonts, the theme toggle, and one small search module.
 - A future Content Security Policy can be added at the host. It must allow the self-hosted assets
   and nothing external.
 
@@ -233,7 +254,7 @@ Cloudflare Pages free tier hosts the static export at
 
 | Surface                       | Budget                                                              |
 | ----------------------------- | ------------------------------------------------------------------- |
-| Shell client JavaScript       | No client components; only the Next.js framework runtime            |
+| Shell client JavaScript       | One theme toggle; otherwise only the Next.js framework runtime      |
 | Search client JavaScript (M2) | 15KB gzip maximum                                                   |
 | App-owned client JavaScript   | 20KB gzip maximum, excluding the Next.js framework runtime (M6)     |
 | Home HTML + CSS               | Keep under 50KB gzip                                                |
