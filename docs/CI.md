@@ -13,9 +13,16 @@ unrelated pull requests.
 | Job      | Steps                                                                           | What a failure means                            |
 | -------- | ------------------------------------------------------------------------------- | ----------------------------------------------- |
 | `verify` | install, lint, typecheck, data validation, catalog quality, tests, static build | The commit breaks a documented local gate       |
-| `e2e`    | install, Playwright Chromium, e2e smoke, static build                           | The built site does not serve the shell/catalog |
+| `e2e`    | install, Playwright Chromium, e2e suite, static build                           | The built site does not serve the shell/catalog |
 
-`npm run verify` is the same gate run locally. `npm run test:e2e` is the same smoke path the `e2e`
+The `e2e` job runs the Playwright suite: shell and search behaviour, a theme and contrast sweep of
+the home, tool, and category routes in light and dark, and one committed screenshot baseline per
+route and theme. Baselines sit next to their spec in `e2e/*-snapshots/`; the snapshot path omits the
+platform token so macOS and Linux compare against the same files, and `maxDiffPixelRatio` in
+`playwright.config.ts` absorbs font rasterisation drift. Update them deliberately with
+`npm run build && npx playwright test --update-snapshots` and review the images in the pull request.
+
+`npm run verify` is the same gate run locally. `npm run test:e2e` is the same suite the `e2e`
 job runs. `npm run data:check` is the catalog quality gate inside `verify`: it fails on a schema
 violation, a duplicate slug or name, or missing provenance.
 

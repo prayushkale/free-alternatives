@@ -373,6 +373,8 @@ count plus the ten oldest entries, each naming its `verifiedAt` field.
 - Unit tests live in `tests/` and run with Vitest in the Node environment.
 - Browser smoke tests live in `e2e/` and run with Playwright against the built `out/` site;
   `npm run test:e2e` builds first, then `playwright.config.ts` serves the output on port 4173.
+  Committed screenshot baselines live in `e2e/*-snapshots/`; update them with
+  `npx playwright test --update-snapshots` only after reviewing the image diff.
 - Playwright always runs headless. Install Chromium once with
   `npx playwright install --with-deps chromium`; CI must run the same command before the suite.
 - Add unit tests for pure logic (search, ranking, formatting, data transforms).
