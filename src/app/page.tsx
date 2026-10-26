@@ -126,7 +126,10 @@ export default function HomePage() {
               <li key={category.category}>
                 <Link className={styles.categoryLink} href={`/c/${category.category}`}>
                   <span className={styles.categoryName}>{category.label}</span>
-                  <span className={styles.categoryCount}>{category.alternativeCount} tools</span>
+                  <span className={styles.categoryCount}>
+                    {category.alternativeCount} free{' '}
+                    {category.alternativeCount === 1 ? 'tool' : 'tools'}
+                  </span>
                 </Link>
               </li>
             ))}

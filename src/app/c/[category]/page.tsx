@@ -118,7 +118,9 @@ function CategoryDetail({ listing }: { listing: CategoryListing }) {
               <li key={sibling.category}>
                 <Link href={`/c/${sibling.category}`}>
                   <span>{sibling.label}</span>
-                  <span className={styles.siblingCount}>{sibling.toolCount}</span>
+                  <span className={styles.siblingCount}>
+                    {sibling.toolCount} paid {sibling.toolCount === 1 ? 'tool' : 'tools'}
+                  </span>
                 </Link>
               </li>
             ))}

@@ -1,18 +1,32 @@
 import { describe, expect, it } from 'vitest';
 import { alternativeEntries, catalog, categorySummary } from '../src/lib/catalog';
 import {
+  buildCategoryListings,
   categoryLabel,
   categoryListings,
   categoryStaticParams,
   findCategory,
   siblingCategories,
+  staticParamsFor,
 } from '../src/lib/categories';
-import { CATEGORIES } from '../src/lib/schema';
+import { CATEGORIES, type Category, type PaidTool } from '../src/lib/schema';
 
 const listings = categoryListings();
 
 function sortedNames(names: readonly string[]): string[] {
   return [...names].sort((left, right) => left.localeCompare(right, 'en', { sensitivity: 'base' }));
+}
+
+function paidTool(slug: string, name: string, category: Category): PaidTool {
+  return {
+    slug,
+    name,
+    aliases: [],
+    category,
+    vendor: 'Fixture vendor',
+    pricing: { amount: '$10/mo', currency: 'USD' },
+    description: 'A fixture paid tool used to exercise the category listing builder.',
+  };
 }
 
 describe('category listings', () => {
@@ -92,13 +106,15 @@ describe('category routes', () => {
     }
   });
 
-  it('never generates an empty category', () => {
-    for (const { category } of categoryStaticParams()) {
-      expect(
-        catalog.paidTools.some((tool) => tool.category === category),
-        category,
-      ).toBe(true);
-    }
+  it('never generates a category that has no paid tools', () => {
+    const fixturePaidTools = [paidTool('alpha-design', 'Alpha Design', 'design')];
+    const fixtureAlternatives = [{ category: 'design' as Category, replaces: ['alpha-design'] }];
+
+    const fixtureListings = buildCategoryListings(fixturePaidTools, fixtureAlternatives);
+
+    expect(fixtureListings.map((listing) => listing.category)).toEqual(['design']);
+    expect(staticParamsFor(fixtureListings).map((param) => param.category)).not.toContain('media');
+    expect(staticParamsFor(fixtureListings)).toHaveLength(1);
   });
 
   it('finds a category by slug and rejects unknown slugs', () => {

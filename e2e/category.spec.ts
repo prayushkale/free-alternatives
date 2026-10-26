@@ -38,6 +38,8 @@ test('a category page links to sibling categories and back to the index', async 
   expect(hrefs).not.toContain('/c/design');
   expect(hrefs).toContain('/c/media');
   expect(new Set(hrefs).size).toBe(hrefs.length);
+
+  await expect(siblings.getByRole('link', { name: /^Media/ })).toContainText('paid tools');
 });
 
 test('the home page links to every category page', async ({ page }) => {
@@ -45,6 +47,7 @@ test('the home page links to every category page', async ({ page }) => {
 
   const section = page.locator('#categories');
   await expect(section.getByRole('link', { name: /^Design/ })).toHaveAttribute('href', '/c/design');
+  await expect(section.getByRole('link', { name: /^Design/ })).toContainText('free tools');
 
   const hrefs = await section
     .getByRole('link')
