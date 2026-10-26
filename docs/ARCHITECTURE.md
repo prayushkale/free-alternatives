@@ -116,7 +116,8 @@ validated, and committed, while pages render the curated catalog only. The deplo
 fetches either file from an API.
 
 If `data/stats.json` is absent or older than the current catalog, the build still succeeds. Pages
-render curated data only, and ranking (M5) falls back to curated signals.
+render curated data only, and ranking (M5) excludes the factors that need the missing data and
+renormalises over the rest.
 
 ## Build pipeline
 
@@ -195,17 +196,51 @@ metadata, and outbound links, with no client components.
 
 ## Ranking (M5)
 
-Ranking is a pure function over the merged catalog. Planned signals:
+`src/lib/ranking.ts` is a pure scoring engine. It takes every input as an argument — including the
+`asOf` date — so it cannot read the clock, the network, or the environment. The same input always
+produces the same score and the same ordering.
 
-- editorial `featured`
-- licence openness
-- repository maintenance recency from `data/stats.json`
-- platform breadth
+Five factors make up the 0–100 score:
 
-Stars are deliberately excluded; popularity is not the same as fitness for the swap. Weights,
-normalisation, and the alphabetical tie-break will be documented here when the milestone lands.
-The function takes its inputs as arguments, so it cannot read the clock, the network, or the
-environment. Missing stats produce the curated-signal order rather than an error.
+| Factor   | Weight | Signal                                                                                     |
+| -------- | ------ | ------------------------------------------------------------------------------------------ |
+| Openness | 25     | Licence class (open, source-available, free tier, proprietary, unknown) and self-hosting   |
+| Activity | 25     | Days since the latest push or release in `data/stats.json`; full credit at 90, zero at 730 |
+| Traction | 20     | GitHub stars, log-scaled against a 50,000-star cap                                         |
+| Coverage | 20     | Share of the paid tool's curated capability tags the alternative also carries              |
+| Cost     | 10     | Pricing model: free, open-core, paid-support, freemium                                     |
+
+Every weight and tuning value lives in `src/lib/ranking.config.ts`; changing a weight changes the
+score and the order without touching the engine or any component. `scoreAlternative` returns the
+total plus a `breakdown` array with the factor, an `available` flag, the effective weight, the
+clamped ratio, the earned points, and a human-readable reason. The total is the sum of the emitted
+factor points with no further rounding, so a consumer that adds up the breakdown gets exactly the
+reported score.
+
+Missing data is tracked, not neutralised. When a factor has no data — no `data/stats.json` record
+for activity and traction, or no curated `covers`/`capabilities` tags for coverage — it is returned
+with `available: false`, a zero weight, zero points, and a reason that names the missing data. The
+remaining factors keep their relative weights but renormalise to fill 100, so the weights shown are
+the effective normalised weights, the total still spans 0–100, and the breakdown still sums to the
+total. An entry that is missing every optional signal is scored only on openness and cost; the
+breakdown names the unavailable factors so a consumer can render "not enough data" instead of a
+fabricated score.
+
+An unclassifiable licence is handled the same way inside the openness factor: the licence share has
+no data, so it is excluded and the self-hostability share carries the whole factor. No factor ever
+invents a mid-scale value for input it does not have.
+
+Archived repositories are capped at 25% of activity and 50% of traction. Ties break by name and then
+by slug, so the order is stable.
+
+The order is provisional until `data/stats.json` and the curated `capabilities`/`covers` tags land.
+Until then activity, traction, and coverage are unavailable for most entries and the score reduces
+to the curated signals that do exist. That is expected, not a bug: a ranking that shows only what it
+measured beats one padded with a constant.
+
+Stars are a traction signal, not a fitness signal: the cap and the other four factors keep a popular
+but closed or stale project from outranking an open, maintained one. `data/stats.json` and the
+curated tags are both optional; the build and the engine work without them.
 
 ## Refresh pipeline (M4)
 
@@ -312,19 +347,19 @@ The shell uses fluid type and a single-column layout, so it needs no responsive 
 
 ## Failure modes
 
-| Failure                        | Behaviour                                                                    |
-| ------------------------------ | ---------------------------------------------------------------------------- |
-| Invalid catalog JSON           | Build fails; no invalid page is published                                    |
-| Dead outbound link             | Daily link workflow fails above five dead URLs; the report names entry/field |
-| Catalog entry older than 180d  | Catalog report warns; the build still succeeds                               |
-| Missing `data/stats.json`      | Build succeeds with curated fields; ranking falls back                       |
-| Refresh rate limit             | Retried with backoff; no write if still limited; stats stay intact           |
-| Every repository request fails | Refresh aborts without writing; previous stats stay; job fails               |
-| Malformed GitHub payload       | Refresh aborts without writing; previous stats stay; job fails               |
-| One repository 404             | Per-slug error recorded; other entries refresh                               |
-| No metadata changes            | Stats file untouched; workflow makes no commit                               |
-| Static host incident           | Recovery is a redeploy of the same immutable artifact                        |
-| Stale price or licence         | Editorial review catches it; the refresh never guesses                       |
+| Failure                        | Behaviour                                                                       |
+| ------------------------------ | ------------------------------------------------------------------------------- |
+| Invalid catalog JSON           | Build fails; no invalid page is published                                       |
+| Dead outbound link             | Daily link workflow fails above five dead URLs; the report names entry/field    |
+| Catalog entry older than 180d  | Catalog report warns; the build still succeeds                                  |
+| Missing `data/stats.json`      | Build succeeds with curated fields; ranking renormalises over available factors |
+| Refresh rate limit             | Retried with backoff; no write if still limited; stats stay intact              |
+| Every repository request fails | Refresh aborts without writing; previous stats stay; job fails                  |
+| Malformed GitHub payload       | Refresh aborts without writing; previous stats stay; job fails                  |
+| One repository 404             | Per-slug error recorded; other entries refresh                                  |
+| No metadata changes            | Stats file untouched; workflow makes no commit                                  |
+| Static host incident           | Recovery is a redeploy of the same immutable artifact                           |
+| Stale price or licence         | Editorial review catches it; the refresh never guesses                          |
 
 ## Changing the architecture
 
