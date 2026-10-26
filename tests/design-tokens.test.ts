@@ -6,7 +6,7 @@ import { describe, expect, it } from 'vitest';
 const srcDir = fileURLToPath(new URL('../src/', import.meta.url));
 const designDoc = readFileSync(new URL('../DESIGN.md', import.meta.url), 'utf8');
 const tokensFile = join(srcDir, 'styles/tokens.css');
-const checkedExtensions = ['.astro', '.css', '.ts'];
+const checkedExtensions = ['.css', '.ts', '.tsx'];
 
 function sourceFiles(directory: string): string[] {
   return readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
@@ -32,6 +32,14 @@ describe('design tokens', () => {
       });
 
     expect(offenders, 'Use a var(--color-*) token instead of a literal colour value').toEqual([]);
+  });
+
+  it('exposes the tokens to Tailwind through the theme block', () => {
+    const tokens = readFileSync(tokensFile, 'utf8');
+
+    expect(tokens).toContain('@theme');
+    expect(tokens).toMatch(/--color-paper:\s*#/);
+    expect(tokens).toMatch(/--font-body:\s*'/);
   });
 
   it('defines the documented tokens and keeps DESIGN.md in sync', () => {

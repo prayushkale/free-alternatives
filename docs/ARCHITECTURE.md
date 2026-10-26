@@ -6,7 +6,8 @@
 - Keep one reviewed source of truth for catalog data.
 - Make the build reproducible: the same commit produces the same static files, with no network
   dependency.
-- Keep the client small. The shell runs no JavaScript; later features must justify every kilobyte.
+- Keep the client small. The shell adds no client components; later features must justify every
+  kilobyte they add on top of the Next.js runtime.
 - Make every architectural exception visible in this document and in `PLAN.md`.
 
 ## Runtime model
@@ -17,8 +18,8 @@ background worker, or runtime API call.
 ```text
 ┌────────────────────┐        ┌────────────────────┐        ┌────────────────────┐
 │ Repository         │        │ CI / GitHub Actions │        │ Static host (CDN)  │
-│ data/alternatives  │───────▶│ verify → build      │───────▶│ dist/ HTML, CSS, JS│
-│ src/, tests/       │        │ astro check + test  │        │ no server process  │
+│ data/alternatives  │───────▶│ verify → build      │───────▶│ out/ HTML, CSS, JS │
+│ src/, tests/       │        │ typecheck + test    │        │ no server process  │
 └─────────┬──────────┘        └──────────┬─────────┘        └────────────────────┘
           │                              │
           │ daily cron (M4)              │ public metadata
@@ -34,13 +35,16 @@ script. It receives no cookies, analytics, or third-party requests.
 
 ## Rendering
 
-- Astro 7.4.1 with `output: 'static'`. There is no adapter and there must not be one.
-- Pages are rendered at build time. Components are Astro components; there is currently no UI
-  framework runtime.
-- `src/layouts/BaseLayout.astro` owns the document, metadata, font imports, and global stylesheet
-  imports.
-- The shell ships zero client JavaScript. The search milestone may add a plain ES module; it must
-  leave the static catalog readable without JavaScript.
+- Next.js 16 App Router with `output: 'export'`. There is no server adapter and there must not be
+  one; `next build` writes static HTML to `out/`.
+- Pages are rendered at build time. Every route is a server component; the shell has no client
+  components.
+- `src/app/layout.tsx` owns the document, metadata, font imports, and the global stylesheet import.
+- `src/styles/tokens.css` declares the design tokens in a Tailwind `@theme` block, so colour, type,
+  spacing, and radius are both custom properties and Tailwind utilities (`bg-paper`, `text-ink`).
+- Next.js ships a React runtime with every page, so the shell is not zero-JS. It adds no client
+  components of its own. The search milestone may add a plain ES module on top; it must leave the
+  static catalog readable without JavaScript.
 - Fonts are bundled from `@fontsource*` packages at build time. No font CDN is contacted at runtime.
 
 ## Data flow
@@ -85,9 +89,10 @@ render curated data only, and ranking (M5) falls back to curated signals.
 
 `npm run verify` is the gate:
 
-1. `astro check` validates TypeScript and Astro components.
-2. Vitest validates the catalog, design-token guardrails, and future pure logic.
-3. `astro build` renders the static site and writes `dist/`.
+1. `next typegen` generates route types, then `tsc --noEmit` validates TypeScript.
+2. ESLint checks the app, components, and scripts with `eslint-config-next`.
+3. Vitest validates the catalog, design-token guardrails, and future pure logic.
+4. `next build` renders the static site and writes `out/`.
 
 The build repeats schema validation even though tests already passed, so a direct `npm run build`
 cannot produce invalid output. The build makes no network requests: all inputs are local files.
@@ -126,10 +131,11 @@ No search query leaves the browser. There is no analytics event, no server reque
 
 ## Detail pages (M3)
 
-`src/pages/alternatives/[slug].astro` will generate one route per catalog item. The slug is the
-permanent URL contract documented in `AGENTS.md`. Unknown slugs are not generated and fall through to
-the static 404 page. Each page includes the full swap, metadata, and outbound links, with no client
-JavaScript.
+`src/app/t/[slug]/page.tsx` generates one route per catalog item via `generateStaticParams`, which
+reads the parsed catalog through `src/lib/routes.ts`. The slug is the permanent URL contract
+documented in `AGENTS.md`; unknown slugs are not generated (`dynamicParams = false`) and fall through
+to the static 404 page. The route currently renders a placeholder and will include the full swap,
+metadata, and outbound links, with no client components.
 
 ## Ranking (M5)
 
@@ -173,7 +179,7 @@ Offline mode (`--offline`) reads committed fixtures so tests and local runs neve
 
 Target: Cloudflare Pages free tier, though the build stays host-agnostic.
 
-- Build command: `npm run build`; output directory: `dist/`.
+- Build command: `npm run build`; output directory: `out/`.
 - Production deploys from `main`; pull requests get preview URLs.
 - HTTPS, immutable caching for hashed assets, and a short cache for HTML.
 - `robots.txt` and `sitemap.xml` are generated at build time from the production domain.
@@ -183,7 +189,8 @@ Target: Cloudflare Pages free tier, though the build stays host-agnostic.
 ## Security and privacy
 
 - No user input is stored or executed. Search parameters are rendered as text, never as HTML.
-- Astro escapes interpolated content. Do not introduce `set:html` with catalog or stats values.
+- React escapes interpolated content. Do not introduce `dangerouslySetInnerHTML` with catalog or
+  stats values.
 - `GITHUB_TOKEN` exists only inside the refresh workflow. It is never exposed to the client.
 - No analytics, cookies, pixels, session replay, or third-party scripts.
 - Outbound links are ordinary links; there is no affiliate redirect layer.
@@ -196,9 +203,9 @@ Target: Cloudflare Pages free tier, though the build stays host-agnostic.
 
 | Surface                       | Budget                                                              |
 | ----------------------------- | ------------------------------------------------------------------- |
-| Shell client JavaScript       | 0KB                                                                 |
+| Shell client JavaScript       | No client components; only the Next.js framework runtime            |
 | Search client JavaScript (M2) | 15KB gzip maximum                                                   |
-| Total client JavaScript (M6)  | 20KB gzip maximum                                                   |
+| App-owned client JavaScript   | 20KB gzip maximum, excluding the Next.js framework runtime (M6)     |
 | Home HTML + CSS               | Keep under 50KB gzip                                                |
 | Fonts                         | Self-hosted, `font-display: swap`, latin subsets first              |
 | Images                        | No decorative raster images in the shell; optimise any future media |
@@ -207,16 +214,16 @@ The shell uses fluid type and a single-column layout, so it needs no responsive 
 
 ## Decisions
 
-| Decision          | Choice                | Alternatives considered                | Why                                                              |
-| ----------------- | --------------------- | -------------------------------------- | ---------------------------------------------------------------- |
-| Framework         | Astro static          | Next.js static export, Eleventy        | Static by default, component model, no client runtime by default |
-| Data store        | Committed JSON        | SQLite, CMS, Google Sheets             | Reviewable in a PR, free, no runtime                             |
-| Search            | Client-side index     | Algolia, Typesense Cloud               | No paid service, no query leaves the browser                     |
-| Refresh scheduler | GitHub Actions cron   | Paid cron service, serverless function | Free within the repository, token already available              |
-| Analytics         | None                  | Plausible Cloud, GA4                   | Privacy and cost constraint; not needed to run the site          |
-| Fonts             | Fontsource packages   | Google Fonts CDN                       | No third-party runtime request; deterministic build              |
-| Styling           | CSS custom properties | Tailwind, CSS-in-JS                    | Tokens are inspectable, no build-time runtime, no dependency     |
-| Astro version     | Exact 7.4.1           | Range or newer patch                   | Current security fixes; 7.4.2 raises the Node floor to 22.23.4   |
+| Decision          | Choice                     | Alternatives considered                | Why                                                                                    |
+| ----------------- | -------------------------- | -------------------------------------- | -------------------------------------------------------------------------------------- |
+| Framework         | Next.js static export      | Astro static, Eleventy                 | One framework for routes and React components; `output: 'export'` keeps hosting static |
+| Data store        | Committed JSON             | SQLite, CMS, Google Sheets             | Reviewable in a PR, free, no runtime                                                   |
+| Search            | Client-side index          | Algolia, Typesense Cloud               | No paid service, no query leaves the browser                                           |
+| Refresh scheduler | GitHub Actions cron        | Paid cron service, serverless function | Free within the repository, token already available                                    |
+| Analytics         | None                       | Plausible Cloud, GA4                   | Privacy and cost constraint; not needed to run the site                                |
+| Fonts             | Fontsource packages        | Google Fonts CDN                       | No third-party runtime request; deterministic build                                    |
+| Styling           | Tailwind theme over tokens | CSS-in-JS, plain utility classes       | Tokens stay inspectable custom properties and become utilities                         |
+| Next.js version   | `^16.4.3`                  | Exact pin                              | Static export is stable; the lockfile pins the resolved build                          |
 
 ## Failure modes
 

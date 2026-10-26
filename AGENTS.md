@@ -8,13 +8,13 @@ be installed, run, tested, and changed using only this file.
 ```bash
 nvm use                       # Node 22 (pinned in .nvmrc)
 npm install
-npm run dev                   # http://localhost:4321
+npm run dev                   # http://localhost:3000
 ```
 
 Then, in a second terminal:
 
 ```bash
-npm run verify                # check + test + production build
+npm run verify                # typecheck + lint + test + production build
 ```
 
 If `npm install` skips the checker or test packages, your environment is omitting dev dependencies.
@@ -43,51 +43,57 @@ If a proposed feature needs a paid service or runtime secret, it is out of scope
 
 ## Stack
 
-| Layer      | Choice                                  | Why                                                         |
-| ---------- | --------------------------------------- | ----------------------------------------------------------- |
-| Runtime    | Node.js 22 LTS, npm 9.6.5+              | Required by Astro 7; `.nvmrc` pins 22.23.4                  |
-| Framework  | Astro 7.4.1, static output              | Static by default, content-friendly, no server adapter      |
-| Language   | TypeScript 5.9, strict                  | Type safety across components, data, and scripts            |
-| Validation | Zod 4                                   | One schema used by tests and by the build                   |
-| Styling    | Plain CSS custom properties             | No runtime CSS framework; tokens are directly inspectable   |
-| Fonts      | Self-hosted Fontsource packages         | Newsreader, IBM Plex Sans, IBM Plex Mono; no font CDN       |
-| Tests      | Vitest 5                                | Fast unit tests for data, tokens, and future search/ranking |
-| Formatting | Prettier 3 with `prettier-plugin-astro` | One mechanical style, no debates                            |
+| Layer      | Choice                                      | Why                                                         |
+| ---------- | ------------------------------------------- | ----------------------------------------------------------- |
+| Runtime    | Node.js 22 LTS, npm 9.6.5+                  | Required by Next.js 16; `.nvmrc` pins 22.23.4               |
+| Framework  | Next.js 16 App Router, `output: 'export'`   | Static HTML at build time; no request-time server features  |
+| Language   | TypeScript 5.9, strict                      | Type safety across components, data, and scripts            |
+| Validation | Zod 4                                       | One schema used by tests and by the build                   |
+| Styling    | Tailwind 4 theme over CSS custom properties | Tokens are Tailwind utilities and plain custom properties   |
+| Fonts      | Self-hosted Fontsource packages             | Newsreader, IBM Plex Sans, IBM Plex Mono; no font CDN       |
+| Tests      | Vitest 5                                    | Fast unit tests for data, tokens, and future search/ranking |
+| Formatting | Prettier 3                                  | One mechanical style, no debates                            |
 
-Astro is pinned to **exactly 7.4.1** on purpose. 7.4.1 contains the current security fixes and
-supports Node 22.22+. 7.4.2 raises the minimum to Node 22.23.4. When bumping the pin, update
-`.nvmrc`, run `npm audit`, and run `npm run verify`.
+`next.config.ts` must keep `output: 'export'`. A Next.js upgrade is only accepted when
+`npm run verify` passes, `out/` contains static HTML, and the build emits no server runtime. Next.js
+ships a React runtime with every page, so the shell is not zero-JS; the budget and its rationale live
+in `docs/ARCHITECTURE.md`.
 
 ## Commands
 
-| Command                 | Purpose                                            |
-| ----------------------- | -------------------------------------------------- |
-| `npm run dev`           | Astro dev server with hot reload                   |
-| `npm run build`         | Static production build into `dist/`               |
-| `npm run preview`       | Serve the built `dist/` locally                    |
-| `npm run check`         | `astro check`: TypeScript and Astro diagnostics    |
-| `npm test`              | Run all Vitest tests once                          |
-| `npm run test:watch`    | Vitest in watch mode                               |
-| `npm run data:validate` | Validate `data/alternatives.json` only             |
-| `npm run format`        | Write Prettier formatting                          |
-| `npm run format:check`  | Verify formatting                                  |
-| `npm run verify`        | `check` + `test` + `build`; the definition of done |
+| Command                 | Purpose                                                     |
+| ----------------------- | ----------------------------------------------------------- |
+| `npm run dev`           | Next.js dev server with hot reload                          |
+| `npm run build`         | Static export into `out/`                                   |
+| `npm run preview`       | Serve the built `out/` locally                              |
+| `npm run typecheck`     | Generate route types, then `tsc --noEmit`                   |
+| `npm run lint`          | ESLint with `eslint-config-next`                            |
+| `npm test`              | Run all Vitest tests once                                   |
+| `npm run test:watch`    | Vitest in watch mode                                        |
+| `npm run data:validate` | Validate `data/alternatives.json` only                      |
+| `npm run format`        | Write Prettier formatting                                   |
+| `npm run format:check`  | Verify formatting                                           |
+| `npm run verify`        | `typecheck` + `lint` + `test` + `build`; definition of done |
 
 There is no `refresh` command yet; it arrives in milestone M4 (see `PLAN.md`).
 
 ## Repository map
 
 ```text
-astro.config.mjs           Static output config; do not add an adapter
+next.config.ts             Static export config; keep output: 'export'
+postcss.config.mjs         Tailwind PostCSS plugin
 data/alternatives.json     Canonical catalog, hand-edited
 data/stats.json            Generated by the daily refresh (M4); never hand-edit
-src/components/            SiteHeader, SiteFooter, future shell components
-src/layouts/BaseLayout     HTML document, fonts, global CSS imports
+src/app/layout.tsx         HTML document, metadata, fonts, global CSS imports
+src/app/page.tsx           Home route
+src/app/t/[slug]/page.tsx  Static placeholder route per catalog entry
+src/app/not-found.tsx      404 page
+src/components/            SiteHeader, SiteFooter with their CSS modules
 src/lib/schema.ts          Zod schema and closed category/platform lists
 src/lib/catalog.ts         Parsed catalog, sorting, formatting helpers
-src/pages/                 Static routes: index, 404
-src/styles/tokens.css      The only file with literal colour values
-src/styles/base.css        Reset, base typography, global utilities
+src/lib/routes.ts          Static route params and slug lookup
+src/styles/tokens.css      The only file with literal colour values; Tailwind @theme
+src/styles/base.css        Base typography and shared utilities
 tests/                     Vitest suites and design/data guardrails
 docs/ARCHITECTURE.md       Runtime model, data flow, free-tier decisions
 ```
@@ -109,18 +115,18 @@ Root shape:
 
 Each item:
 
-| Field       | Type              | Rules                                                                                            |
-| ----------- | ----------------- | ------------------------------------------------------------------------------------------------ |
-| `slug`      | string            | Lowercase kebab-case derived from `name`; stable forever, because it becomes the detail-page URL |
-| `name`      | string            | 1–60 characters, the free tool's name                                                            |
-| `tagline`   | string            | 20–140 characters; what it does, not how free it is                                              |
-| `url`       | string            | Absolute https URL to the project's official site                                                |
-| `repo`      | string, optional  | Absolute https URL to the source repository; used by the M4 refresh                              |
-| `category`  | enum              | One of the closed list below                                                                     |
-| `license`   | string            | SPDX identifier when one exists, otherwise a short plain label such as `Free tier`               |
-| `platforms` | enum[]            | At least one value from the closed list below                                                    |
-| `replaces`  | object[]          | At least one `{ "name": string, "price": string }`                                               |
-| `featured`  | boolean, optional | Defaults to `false`; the hero uses the first four featured items in file order                   |
+| Field       | Type              | Rules                                                                                    |
+| ----------- | ----------------- | ---------------------------------------------------------------------------------------- |
+| `slug`      | string            | Lowercase kebab-case derived from `name`; stable forever, because it becomes `/t/<slug>` |
+| `name`      | string            | 1–60 characters, the free tool's name                                                    |
+| `tagline`   | string            | 20–140 characters; what it does, not how free it is                                      |
+| `url`       | string            | Absolute https URL to the project's official site                                        |
+| `repo`      | string, optional  | Absolute https URL to the source repository; used by the M4 refresh                      |
+| `category`  | enum              | One of the closed list below                                                             |
+| `license`   | string            | SPDX identifier when one exists, otherwise a short plain label such as `Free tier`       |
+| `platforms` | enum[]            | At least one value from the closed list below                                            |
+| `replaces`  | object[]          | At least one `{ "name": string, "price": string }`                                       |
+| `featured`  | boolean, optional | Defaults to `false`; the hero uses the first four featured items in file order           |
 
 Categories (closed list in `src/lib/schema.ts`):
 
@@ -149,7 +155,7 @@ Data rules:
   `tests/`, and update the README example.
 - **Adding a category.** Add it to `CATEGORIES` in `src/lib/schema.ts`, add it to this document, and
   run `npm run data:validate`. Do not add a one-off category for a single entry.
-- **Generated data.** Never hand-edit `data/stats.json` or anything in `dist/`. Those are outputs.
+- **Generated data.** Never hand-edit `data/stats.json` or anything in `out/`. Those are outputs.
 
 Validate before committing:
 
@@ -164,11 +170,17 @@ npm run data:validate
   `DESIGN.md` and add it to the required list in `tests/design-tokens.test.ts`.
 - Never write a hex, `rgb()`, or `hsl()` value outside `src/styles/tokens.css`. Never use inline
   `style` attributes for colour.
-- Keep component CSS in the component's `<style>` block. Global CSS is only for reset, base
-  typography, tokens, and genuinely shared utilities (`.container`, `.button`, `.tag`, `.kicker`).
+- The tokens in `src/styles/tokens.css` are declared in a Tailwind `@theme` block, so
+  `bg-paper`, `text-ink`, `font-display`, `text-lg`, and the other token names are utilities. Use
+  them, or `var(--token)`, but never a literal value.
+- Keep component CSS in the component's CSS module (`SiteHeader.module.css`). Global CSS is only for
+  reset, base typography, tokens, and genuinely shared utilities (`.shell`, `.button`, `.tag`,
+  `.kicker`). Do not name a global class after a Tailwind utility: Tailwind's utility layer wins.
 - Prefer semantic HTML. One `<h1>` per page; do not skip heading levels.
-- Do not add client-side JavaScript unless the feature needs it. If it does, the static content must
-  still work without JavaScript (progressive enhancement).
+- Do not add client components or browser JavaScript unless the feature needs it. Next.js already
+  ships the React runtime; a page that needs no interactivity must stay a server component. If a
+  feature does need JavaScript, the static content must still work without it (progressive
+  enhancement).
 - Preserve the accessibility floor: visible focus, AA contrast, 44px targets where practical,
   reduced-motion handling, and no colour-only meaning.
 
@@ -178,11 +190,13 @@ npm run data:validate
   imports (`verbatimModuleSyntax` is on).
 - Prettier owns formatting: 2 spaces, single quotes, semicolons, trailing commas, 100 columns.
   Run `npm run format` before committing.
-- File names: `PascalCase.astro` for components, `camelCase.ts` for library modules, `*.test.ts` for
-  tests, lowercase filenames for pages and assets.
+- File names: `PascalCase.tsx` for components, `camelCase.ts` for library modules, `*.test.ts` for
+  tests, lowercase filenames for route files and assets.
 - CSS classes: kebab-case with a light BEM convention (`catalog-row__name`, `button--primary`).
-- Functions: verbs in camelCase. Export named functions, not default exports.
-- Imports: `node:` prefix for built-ins, relative paths for local modules. No path aliases yet.
+  Class names inside a CSS module may be camelCase because they are imported as an object.
+- Functions: verbs in camelCase. Export named functions, not default exports, except where Next.js
+  requires a default export (`page.tsx`, `layout.tsx`, `not-found.tsx`).
+- Imports: `node:` prefix for built-ins, the `@/` alias for `src/`, relative paths within a folder.
 - Validate external or file-based data at the boundary with Zod. Do not add defensive checks for
   values the schema or TypeScript already guarantees.
 - Prefer self-documenting code. A comment is justified only when it records a non-obvious constraint
@@ -196,8 +210,8 @@ npm run data:validate
 - Add a guardrail test when a rule can be checked mechanically (tokens, schema, budgets).
 - Mock `fetch` in tests. Never call the network from a test.
 - For a data change, `npm run data:validate` plus the full suite must pass.
-- For an app-shell change, `npm run check` and `npm run build` must pass, and the page must render at
-  mobile and desktop widths.
+- For an app-shell change, `npm run typecheck`, `npm run lint`, and `npm run build` must pass, and
+  the page must render at mobile and desktop widths.
 - Do not snapshot whole pages; assert the specific markup or behaviour that matters.
 
 ## Commit conventions
@@ -220,7 +234,7 @@ Refs: T-<ticket>
   the scope; scopes describe the area.
 - Breaking changes: add `!` after the type/scope and a `BREAKING CHANGE:` footer.
 - One logical change per commit. Include the test and documentation change in the same commit.
-- Do not commit `dist/`, `node_modules/`, `.astro/`, coverage output, `.chillax/` runtime state, or
+- Do not commit `out/`, `.next/`, `node_modules/`, coverage output, `.chillax/` runtime state, or
   secrets.
 
 Examples:
@@ -266,11 +280,12 @@ This repository is worked through Chillax tickets.
 
 **Don't**
 
-- Add an SSR adapter, server endpoints, a database, a CMS, or hosted search.
+- Add an SSR adapter or anything other than `output: 'export'`, server endpoints, a database, a CMS,
+  or hosted search.
 - Add analytics, pixels, session replay, or third-party scripts.
 - Require an API key or a paid plan at build or runtime.
 - Hardcode colours, use inline colour styles, or bypass the token test.
-- Edit `dist/`, `data/stats.json`, or other generated output by hand.
+- Edit `out/`, `data/stats.json`, or other generated output by hand.
 - Invent prices, scare quotes, or marketing claims.
 - Use `any`, disable strict mode, or silence type errors.
 - Add a dependency without a concrete need and a note in the review summary.
@@ -278,7 +293,7 @@ This repository is worked through Chillax tickets.
 
 ## Definition of done
 
-- `npm run verify` passes: `astro check`, all Vitest suites, and a production build.
+- `npm run verify` passes: `tsc --noEmit`, ESLint, all Vitest suites, and a production build.
 - `npm run data:validate` passes for any catalog change.
 - New behaviour has tests; new rules have guardrails.
 - Documentation is updated when commands, data shape, or constraints change.

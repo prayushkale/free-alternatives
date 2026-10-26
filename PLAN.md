@@ -37,8 +37,9 @@ written down.
 
 **Scope**
 
-- Astro static project, TypeScript strict, Vitest, Prettier.
-- Design tokens, base styles, home shell, 404 page.
+- Next.js App Router project with `output: 'export'`, TypeScript strict, Tailwind, Vitest, Prettier.
+- Design tokens exposed through the Tailwind theme, base styles, home shell, `/t/[slug]` placeholder,
+  404 page.
 - Zod catalog schema and 20 seed entries.
 - `README.md`, `AGENTS.md`, `PLAN.md`, `DESIGN.md`, `docs/ARCHITECTURE.md`.
 - `.nvmrc`, `.editorconfig`, `.gitignore`.
@@ -46,8 +47,9 @@ written down.
 **Exit criteria**
 
 - [x] `npm install --include=dev && npm run verify` passes from a clean clone.
-- [x] `npm run dev` serves the shell locally.
-- [x] `npm run build` writes static HTML to `dist/` with no server adapter.
+- [x] `npm run dev` serves the shell locally at `http://localhost:3000`.
+- [x] `npm run build` writes static HTML to `out/` with no server runtime.
+- [x] Every catalog slug builds as a static placeholder at `/t/<slug>` (`out/t/<slug>.html`).
 - [x] The home shell renders at 360px and 1280px with no horizontal overflow.
 - [x] No literal colour value exists outside `src/styles/tokens.css`; the guardrail test enforces it.
 - [x] Every required token in `DESIGN.md` exists in `tokens.css`.
@@ -128,7 +130,7 @@ without loading the whole list mentally.
 
 **Scope**
 
-- Static route `/alternatives/<slug>/` generated for every catalog entry.
+- Static route `/t/<slug>` generated for every catalog entry.
 - Page content: name, tagline, category, licence, platforms, every replacement with price, official
   site, source repository, and last catalog update date.
 - Unique document title and meta description per page.
@@ -139,11 +141,11 @@ without loading the whole list mentally.
 **Exit criteria**
 
 - [ ] The build produces exactly one page per catalog item, and the count matches the catalog.
-- [ ] `dist/alternatives/<slug>/index.html` exists for every published slug.
+- [ ] `out/t/<slug>.html` exists for every published slug.
 - [ ] Every detail page renders all replacements and prices, licence, platforms, and outbound links.
 - [ ] Every detail page has a unique `<title>` and meta description.
 - [ ] An unknown slug returns HTTP 404 and renders `404.html`.
-- [ ] Detail pages require no client JavaScript and add no client runtime.
+- [ ] Detail pages add no client components; only the Next.js framework runtime ships.
 - [ ] Tests assert page generation and the presence of required fields.
 - [ ] Home and search links resolve to the detail page, not directly off-site, for catalog entries.
 - [ ] `npm run verify` passes.
@@ -233,7 +235,8 @@ request a preview.
 - [ ] A failing `npm run verify` blocks deployment.
 - [ ] Lighthouse scores are at least 95 for performance, accessibility, best practices, and SEO on
       the home page and a detail page at mobile width.
-- [ ] Total client JavaScript for the shell is 0KB; search stays within its 15KB gzip budget.
+- [ ] The shell adds no client components; search stays within its 15KB gzip budget on top of the
+      Next.js framework runtime.
 - [ ] The deployed site works with JavaScript disabled for every route.
 - [ ] `robots.txt` and `sitemap.xml` are present and reference the production domain.
 - [ ] The smoke check fails the deploy when the home page title or catalog count is wrong.
@@ -264,7 +267,7 @@ These are deliberately out of scope unless a future ticket changes the constrain
 | GitHub API outage or rate limit          | Keep the last committed stats; never block the build; surface the failure in the workflow |
 | A licence or product changes             | Treat licence changes as editorial review, not automatic overwrites                       |
 | Free-tier limits change                  | Keep the output static and portable; no provider-specific runtime                         |
-| Astro or Node security advisory          | Run `npm audit`; bump the pin and `.nvmrc` together; rerun `npm run verify`               |
+| Next.js or Node security advisory        | Run `npm audit`; bump the pin and `.nvmrc` together; rerun `npm run verify`               |
 | Data quality drops as the catalog grows  | Schema tests, CI, and the editorial checklist in M1                                       |
 | A feature quietly adds a paid dependency | Constraint gate in every milestone review; dependency note in every PR                    |
 

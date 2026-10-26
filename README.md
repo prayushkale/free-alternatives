@@ -24,8 +24,8 @@ technical guardrails.
 
 ## Status
 
-Milestone 0 (scaffolding) is complete: the app shell, design tokens, catalog schema, 20 seed entries,
-and documentation exist. Search, detail pages, ranking, the daily refresh, and deployment are
+Milestone 0 (scaffolding) is complete: the Next.js static-export shell, design tokens, catalog
+schema, 20 seed entries, and documentation exist. Search, detail pages, ranking, the daily refresh, and deployment are
 planned in `PLAN.md`.
 
 ## Local setup
@@ -41,7 +41,7 @@ npm install
 npm run dev
 ```
 
-The dev server prints the local URL, usually `http://localhost:4321`.
+The dev server prints the local URL, usually `http://localhost:3000`.
 
 If your environment sets `NODE_ENV=production` or `npm config get omit` returns `dev`, npm skips the
 checker, test, and formatting dependencies. Install them explicitly:
@@ -52,18 +52,19 @@ npm install --include=dev
 
 ## Commands
 
-| Command                 | What it does                                         |
-| ----------------------- | ---------------------------------------------------- |
-| `npm run dev`           | Start the Astro dev server with hot reload           |
-| `npm run build`         | Build the static site into `dist/`                   |
-| `npm run preview`       | Serve the built output locally                       |
-| `npm run check`         | Typecheck and lint `.astro` files with `astro check` |
-| `npm test`              | Run the Vitest suite                                 |
-| `npm run test:watch`    | Run Vitest in watch mode                             |
-| `npm run data:validate` | Validate `data/alternatives.json` only               |
-| `npm run format`        | Format the repository with Prettier                  |
-| `npm run format:check`  | Check formatting without writing                     |
-| `npm run verify`        | Run check, tests, and a production build             |
+| Command                 | What it does                                       |
+| ----------------------- | -------------------------------------------------- |
+| `npm run dev`           | Start the Next.js dev server with hot reload       |
+| `npm run build`         | Export the static site into `out/`                 |
+| `npm run preview`       | Serve the built `out/` locally                     |
+| `npm run typecheck`     | Generate route types, then run `tsc --noEmit`      |
+| `npm run lint`          | Lint with ESLint and `eslint-config-next`          |
+| `npm test`              | Run the Vitest suite                               |
+| `npm run test:watch`    | Run Vitest in watch mode                           |
+| `npm run data:validate` | Validate `data/alternatives.json` only             |
+| `npm run format`        | Format the repository with Prettier                |
+| `npm run format:check`  | Check formatting without writing                   |
+| `npm run verify`        | Run typecheck, lint, tests, and a production build |
 
 Run `npm run verify` before opening a review. It is the same sequence the project treats as the
 definition of done.
@@ -125,9 +126,10 @@ to the curated data only.
 
 ## Deployment
 
-The build produces a static `dist/` directory that can be served by any free static host. The target
+The build produces a static `out/` directory that can be served by any free static host. The target
 for milestone M6 is Cloudflare Pages' free tier, with a production deploy from `main` and preview
-deploys for pull requests. There is no server adapter and no runtime dependency.
+deploys for pull requests. `next.config.ts` keeps `output: 'export'`; there is no server runtime and
+no runtime dependency.
 
 ## Project layout
 
@@ -137,10 +139,9 @@ data/
 docs/
   ARCHITECTURE.md          Runtime model, data flow, free-tier decisions
 src/
+  app/                     App Router routes, root layout, global CSS
   components/              Header, footer, and shell components
-  layouts/                 Base HTML document
-  lib/                     Zod schema, catalog loader, helpers
-  pages/                   Static routes
+  lib/                     Zod schema, catalog loader, route helpers
   styles/                  tokens.css and base.css
 tests/                     Vitest suites and guardrails
 AGENTS.md                  Working rules for human and AI contributors
