@@ -1,5 +1,6 @@
 import type { CompareTool } from './compare';
-import { formatDate, formatScore, type RankedAlternative } from './detail';
+import type { RankedAlternative } from './detail';
+import { formatDate, formatScore } from './format';
 import type { RepositoryStats } from './stats';
 
 function activityTime(repo: RepositoryStats | undefined): number | undefined {

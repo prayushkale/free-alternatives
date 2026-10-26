@@ -1,18 +1,14 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import AlternativeBrowser from '@/components/AlternativeBrowser';
 import AlternativeComparison from '@/components/AlternativeComparison';
 import JsonLd from '@/components/JsonLd';
 import type { CatalogEntry } from '@/lib/catalog';
 import { categoryLabel } from '@/lib/categories';
 import { toCompareTool } from '@/lib/compare-data';
-import {
-  formatDate,
-  formatScore,
-  rankedAlternativesFor,
-  summarizeAlternative,
-  type RankedAlternative,
-} from '@/lib/detail';
+import { rankedAlternativesFor, summarizeAlternative, type RankedAlternative } from '@/lib/detail';
+import { formatDate } from '@/lib/format';
 import { findAlternative, findPaidTool, toolStaticParams } from '@/lib/routes';
 import type { PaidTool } from '@/lib/schema';
 import { alternativeSeo, metadataFor, paidToolSeo } from '@/lib/seo';
@@ -167,75 +163,11 @@ function PaidToolDetail({
           </div>
 
           <AlternativeComparison tools={compareTools}>
-            <ol className={styles.cards} role="list">
-              {alternatives.map((item, index) => (
-                <AlternativeCard key={item.entry.slug} alternative={item} rank={index + 1} />
-              ))}
-            </ol>
+            <AlternativeBrowser alternatives={alternatives} />
           </AlternativeComparison>
         </section>
       </div>
     </article>
-  );
-}
-
-function AlternativeCard({ alternative, rank }: { alternative: RankedAlternative; rank: number }) {
-  const { entry, ranking, activity, stars, issueUrl } = alternative;
-
-  return (
-    <li className={styles.card} data-score={ranking.score}>
-      <div className={styles.cardHead}>
-        <p className={styles.rank} aria-hidden="true">
-          {String(rank).padStart(2, '0')}
-        </p>
-        <h3 className={styles.cardName}>
-          <a href={entry.website}>{entry.name}</a>
-        </h3>
-        <p className={styles.score}>
-          <span className="visually-hidden">Ranking score </span>
-          {formatScore(ranking.score)}
-          <span className={styles.scoreMax}>/100</span>
-        </p>
-      </div>
-
-      <p className={styles.cardDescription}>{entry.description}</p>
-
-      <dl className={styles.cardMeta}>
-        <div>
-          <dt>Licence</dt>
-          <dd>{entry.license}</dd>
-        </div>
-        <div>
-          <dt>Platforms</dt>
-          <dd>{entry.platforms.join(', ')}</dd>
-        </div>
-        <div>
-          <dt>Self-hostable</dt>
-          <dd>{entry.selfHostable ? 'Yes' : 'No'}</dd>
-        </div>
-        <div>
-          <dt>Repo activity</dt>
-          <dd>{activity}</dd>
-        </div>
-        {stars ? (
-          <div>
-            <dt>GitHub stars</dt>
-            <dd>{stars}</dd>
-          </div>
-        ) : null}
-        <div>
-          <dt>Last verified</dt>
-          <dd>{formatDate(entry.verifiedAt)}</dd>
-        </div>
-      </dl>
-
-      <OutboundLinks
-        website={entry.website}
-        repo={entry.repo}
-        sourceUrl={entry.sourceUrl}
-        issueUrl={issueUrl}
-      />
-    </li>
   );
 }
 

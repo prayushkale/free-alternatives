@@ -130,15 +130,20 @@ src/app/page.tsx           Home route
 src/app/c/[category]/page.tsx  Category browse route: paid tools alphabetically with alternative counts
 src/app/t/[slug]/page.tsx  Tool detail route: paid tool with ranked alternatives, or alternative detail
 src/app/not-found.tsx      404 page
-src/components/            SiteHeader, SiteFooter, SearchCombobox, ThemeToggle, AlternativeComparison and their CSS modules
+src/components/            SiteHeader, SiteFooter, SearchCombobox, ThemeToggle, AlternativeComparison, AlternativeBrowser and their CSS modules
 src/components/ThemeScript.tsx  Blocking first-paint theme script for the document head
-src/lib/schema.ts          Zod schema and closed category/platform lists
+src/components/useLocationSearch.ts  Shared URL search-state store for client components
+src/lib/schema.ts          Zod schema built on the filter lists
+src/lib/filter-values.ts   Closed category, platform, and pricing lists (no imports)
+src/lib/license-groups.ts  Licence group lists, normaliser, and classifier (no imports)
 src/lib/catalog.ts         Parsed catalog, sorting, formatting, category summaries
 src/lib/categories.ts      Category listings, static params, labels, and sibling links
 src/lib/catalog-check.ts   Catalog quality report and Markdown rendering
+src/lib/browse.ts          Sort/filter state, URL serialisation, and ordering (pure)
 src/lib/compare.ts         Comparison selection, URL state, and the best-value row model (pure)
 src/lib/compare-data.ts    Maps ranked alternatives into the comparison payload
 src/lib/detail.ts          Ranked alternatives, activity labels, and detail-page summaries
+src/lib/format.ts          Shared date and score formatters (client-safe)
 src/lib/repository-stats.ts  Optional loader for data/stats.json
 src/lib/link-check.ts      Outbound link checker with timeout, allowlist, and threshold
 src/lib/ranking.config.ts  Ranking weights and tuning values; the only source of weights

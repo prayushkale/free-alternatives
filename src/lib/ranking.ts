@@ -1,11 +1,11 @@
 import {
   RANKING_CONFIG,
   RANKING_FACTORS,
-  type LicenseGroup,
   type RankingConfig,
   type RankingFactor,
 } from './ranking.config';
-import type { PricingModel } from './schema';
+import type { PricingModel } from './filter-values';
+import { licenseGroupFor } from './license-groups';
 import type { RepositoryStats } from './stats';
 
 const MILLISECONDS_PER_DAY = 86_400_000;
@@ -125,7 +125,7 @@ function compareByScoreThenName(left: RankingResult, right: RankingResult): numb
 }
 
 function scoreOpenness(input: RankingInput, config: RankingConfig): FactorScore {
-  const group = classifyLicense(input.license, config);
+  const group = licenseGroupFor(input.license, config.openness.licenseGroups);
 
   if (group === 'unknown') {
     return {
@@ -235,27 +235,6 @@ function scoreCost(input: RankingInput, config: RankingConfig): FactorScore {
     ratio: config.cost.pricingModelScores[input.pricingModel],
     reason: `${input.pricingModel} pricing model`,
   };
-}
-
-function classifyLicense(license: string, config: RankingConfig): LicenseGroup {
-  const normalized = normalizeLicense(license);
-
-  for (const group of ['open', 'source-available', 'free-tier', 'proprietary'] as const) {
-    if (config.openness.licenseGroups[group].includes(normalized)) {
-      return group;
-    }
-  }
-
-  return 'unknown';
-}
-
-function normalizeLicense(license: string): string {
-  return license
-    .trim()
-    .toLowerCase()
-    .replace(/\+$/, '')
-    .replace(/-(?:only|or-later)$/, '')
-    .replace(/\s+/g, ' ');
 }
 
 function uniqueTags(tags: readonly string[]): string[] {

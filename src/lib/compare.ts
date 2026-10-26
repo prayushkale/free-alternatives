@@ -1,4 +1,4 @@
-import type { PricingModel } from './schema';
+import type { PricingModel } from './filter-values';
 
 export const COMPARE_LIMIT = 3;
 export const COMPARE_MIN = 2;
