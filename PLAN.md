@@ -145,7 +145,8 @@ without loading the whole list mentally.
 - [ ] Every detail page renders all replacements and prices, licence, platforms, and outbound links.
 - [ ] Every detail page has a unique `<title>` and meta description.
 - [ ] An unknown slug returns HTTP 404 and renders `404.html`.
-- [ ] Detail pages add no client components; only the Next.js framework runtime ships.
+- [ ] Detail pages add no client components of their own; only the shell's theme toggle and the
+      Next.js framework runtime ship.
 - [ ] Tests assert page generation and the presence of required fields.
 - [ ] Home and search links resolve to the detail page, not directly off-site, for catalog entries.
 - [ ] `npm run verify` passes.
@@ -235,8 +236,8 @@ request a preview.
 - [ ] A failing `npm run verify` blocks deployment.
 - [ ] Lighthouse scores are at least 95 for performance, accessibility, best practices, and SEO on
       the home page and a detail page at mobile width.
-- [ ] The shell adds no client components; search stays within its 15KB gzip budget on top of the
-      Next.js framework runtime.
+- [ ] The shell ships only the theme toggle as a client component; search stays within its 15KB
+      gzip budget on top of the Next.js framework runtime.
 - [ ] The deployed site works with JavaScript disabled for every route.
 - [ ] `robots.txt` and `sitemap.xml` are present and reference the production domain.
 - [ ] The smoke check fails the deploy when the home page title or catalog count is wrong.

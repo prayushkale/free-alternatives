@@ -111,11 +111,13 @@ src/app/layout.tsx         HTML document, metadata, fonts, global CSS imports
 src/app/page.tsx           Home route
 src/app/t/[slug]/page.tsx  Static placeholder route per catalog entry
 src/app/not-found.tsx      404 page
-src/components/            SiteHeader, SiteFooter, SearchCombobox and their CSS modules
+src/components/            SiteHeader, SiteFooter, SearchCombobox, ThemeToggle and their CSS modules
+src/components/ThemeScript.tsx  Blocking first-paint theme script for the document head
 src/lib/schema.ts          Zod schema and closed category/platform lists
 src/lib/catalog.ts         Parsed catalog, sorting, formatting, category summaries
 src/lib/routes.ts          Static route params and slug lookup
 src/lib/search.ts          Query normalization, matching, and suggestion ranking
+src/lib/theme.ts           Theme preference, storage key, resolution, and first-paint script
 src/styles/tokens.css      The only file with literal colour values; light/dark semantic tokens
 src/styles/base.css        Base typography and shared utilities
 tests/                     Vitest suites and design/data guardrails
@@ -265,6 +267,9 @@ npm run data:validate
   enhancement).
 - Preserve the accessibility floor: visible focus, AA contrast, 44px targets where practical,
   reduced-motion handling, and no colour-only meaning.
+- Theme preference is three-state (`system`, `light`, `dark`). `src/lib/theme.ts` owns the storage
+  key and resolution rules. The inline head script must stay blocking and before the body so a
+  stored dark choice paints with no flash of the light theme. Do not add other `localStorage` keys.
 
 ## Code style
 
