@@ -67,6 +67,8 @@ written down.
 
 - Expand the catalog to at least 30 entries across at least 10 categories.
 - Add tests for count, category coverage, allowed price format, and required fields.
+- Add a catalog report for schema violations, duplicates, provenance, staleness, thin coverage, and
+  dead outbound links, with a Markdown artifact from CI.
 - Add a GitHub Actions workflow that runs `npm ci --include=dev`, the verify gate, and the e2e
   smoke on every pull request and on `main` and `dev`.
 - Document the editorial review checklist for a new entry.
@@ -80,6 +82,12 @@ written down.
 - [ ] Every entry's `url` resolves to the project's official site, and the price was checked against
       the vendor's public list price during review.
 - [x] `npm run data:validate` passes locally and in CI.
+- [x] `npm run data:check` fails on schema violations, duplicate slugs, or missing provenance, and
+      names the offending entry and field.
+- [x] `npm run data:links` reports dead outbound URLs and fails above five dead links; entries not
+      verified in 180 days appear in the staleness report.
+- [x] The `links` workflow appends the Markdown catalog report to the step summary and uploads it
+      as an artifact.
 - [x] CI runs on every pull request and fails when lint, typecheck, unit tests, or build fail.
 - [ ] The README example and the `AGENTS.md` field table match the schema.
 - [ ] No generated file is committed by the workflow.

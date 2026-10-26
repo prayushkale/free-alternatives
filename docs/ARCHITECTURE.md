@@ -130,12 +130,18 @@ render curated data only, and ranking (M5) falls back to curated signals.
 The build repeats schema validation even though tests already passed, so a direct `npm run build`
 cannot produce invalid output. The build makes no network requests: all inputs are local files.
 
-`.github/workflows/ci.yml` runs the gate on every pull request and on every push to `main`. It
-splits the work into a `verify` job (lint, typecheck, catalog validation, unit tests, build) and an
-`e2e` job (Playwright smoke over the built site). Both are required checks, so a failure in any step
-blocks the merge. The workflow caches `node_modules` keyed by `package.json`, `package-lock.json`,
-and `.nvmrc`; an exact cache hit skips `npm ci --include=dev`. Playwright browsers are cached
-separately. `docs/CI.md` records the job layout, cache keys, and branch protection setup.
+`.github/workflows/ci.yml` runs the gate on every pull request and on every push to `main` and
+`dev`. It splits the work into a `verify` job (lint, typecheck, catalog validation, catalog quality,
+unit tests, build) and an `e2e` job (Playwright smoke over the built site). Both are required checks,
+so a failure in either blocks the merge. The workflow caches `node_modules` keyed by
+`package.json`, `package-lock.json`, and `.nvmrc`; an exact cache hit skips `npm ci --include=dev`.
+Playwright browsers are cached separately.
+
+`.github/workflows/links.yml` runs the outbound link sweep daily at 07:00 UTC and on
+`workflow_dispatch`, never on a pull request: a ~235-host external sweep is too flaky to gate
+unrelated merges. It fails when more than five URLs are dead, appends the Markdown report to the
+workflow step summary, and uploads it as an artifact. `docs/CI.md` records the job layout, cache
+keys, and branch protection setup.
 
 Deployment (M6) runs only after the gate passes: `.github/workflows/deploy.yml` runs
 `npm run verify` and then uploads the resulting `out/` to Cloudflare Pages.
@@ -306,17 +312,19 @@ The shell uses fluid type and a single-column layout, so it needs no responsive 
 
 ## Failure modes
 
-| Failure                        | Behaviour                                                          |
-| ------------------------------ | ------------------------------------------------------------------ |
-| Invalid catalog JSON           | Build fails; no invalid page is published                          |
-| Missing `data/stats.json`      | Build succeeds with curated fields; ranking falls back             |
-| Refresh rate limit             | Retried with backoff; no write if still limited; stats stay intact |
-| Every repository request fails | Refresh aborts without writing; previous stats stay; job fails     |
-| Malformed GitHub payload       | Refresh aborts without writing; previous stats stay; job fails     |
-| One repository 404             | Per-slug error recorded; other entries refresh                     |
-| No metadata changes            | Stats file untouched; workflow makes no commit                     |
-| Static host incident           | Recovery is a redeploy of the same immutable artifact              |
-| Stale price or licence         | Editorial review catches it; the refresh never guesses             |
+| Failure                        | Behaviour                                                                    |
+| ------------------------------ | ---------------------------------------------------------------------------- |
+| Invalid catalog JSON           | Build fails; no invalid page is published                                    |
+| Dead outbound link             | Daily link workflow fails above five dead URLs; the report names entry/field |
+| Catalog entry older than 180d  | Catalog report warns; the build still succeeds                               |
+| Missing `data/stats.json`      | Build succeeds with curated fields; ranking falls back                       |
+| Refresh rate limit             | Retried with backoff; no write if still limited; stats stay intact           |
+| Every repository request fails | Refresh aborts without writing; previous stats stay; job fails               |
+| Malformed GitHub payload       | Refresh aborts without writing; previous stats stay; job fails               |
+| One repository 404             | Per-slug error recorded; other entries refresh                               |
+| No metadata changes            | Stats file untouched; workflow makes no commit                               |
+| Static host incident           | Recovery is a redeploy of the same immutable artifact                        |
+| Stale price or licence         | Editorial review catches it; the refresh never guesses                       |
 
 ## Changing the architecture
 
