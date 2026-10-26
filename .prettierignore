@@ -3,6 +3,9 @@ out/
 node_modules/
 coverage/
 .vitest/
+playwright-report/
+test-results/
+blob-report/
 .chillax/
 package-lock.json
 next-env.d.ts
