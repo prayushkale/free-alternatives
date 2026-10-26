@@ -39,9 +39,13 @@ export default function SearchCombobox({
   const [activeIndex, setActiveIndex] = useState(-1);
 
   const results = useMemo(() => searchAlternatives(query, items), [query, items]);
-  const nearest = useMemo(() => suggestAlternatives(query, items), [query, items]);
+  const nearest = useMemo(
+    () => (results.length > 0 ? [] : suggestAlternatives(query, items)),
+    [results, query, items],
+  );
   const trimmedQuery = query.trim();
   const showResults = open && trimmedQuery.length > 0;
+  const showListbox = showResults && results.length > 0;
 
   useEffect(() => {
     if (!showResults || activeIndex < 0) {
@@ -163,9 +167,9 @@ export default function SearchCombobox({
           className={styles.input}
           type="text"
           role="combobox"
-          aria-expanded={showResults}
-          aria-controls={listboxId}
-          aria-haspopup="listbox"
+          aria-expanded={showListbox}
+          aria-controls={showListbox ? listboxId : undefined}
+          aria-haspopup={showListbox ? 'listbox' : undefined}
           aria-autocomplete="list"
           aria-activedescendant={
             showResults && activeIndex >= 0 ? optionId(activeIndex) : undefined
