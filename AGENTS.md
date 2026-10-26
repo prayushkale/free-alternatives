@@ -95,11 +95,14 @@ smoke spec in headless Chromium. Install the browser once per machine (and in CI
 using only the workflow's `GITHUB_TOKEN`. It validates the result before committing and commits
 `data/stats.json` only when it changed.
 
-`.github/workflows/ci.yml` runs the same gate on every pull request and on pushes to `main` and
-`dev`: a `verify` job (lint, typecheck, catalog validation, unit tests, build), a `catalog` job
-(catalog report and outbound link check), and an `e2e` job (Playwright smoke). All three are
-required checks on `dev` and `main`. Keep the workflow, the command table above, and `docs/CI.md` in
-sync when a script changes.
+`.github/workflows/ci.yml` runs the gate on every pull request and on pushes to `main` and `dev`: a
+`verify` job (lint, typecheck, catalog validation, catalog quality, unit tests, build) and an `e2e`
+job (Playwright smoke). Both are required checks on `dev` and `main`.
+
+`.github/workflows/links.yml` runs the outbound link sweep daily at 07:00 UTC and on
+`workflow_dispatch`. It is not a pull request gate: a large external sweep is too flaky to block
+unrelated merges. It appends the report to the workflow step summary and uploads it as an artifact.
+Keep the workflows, the command table above, and `docs/CI.md` in sync when a script changes.
 
 `.github/workflows/deploy.yml` runs `npm run verify` and then uploads `out/` to the Cloudflare Pages
 project `free-alternatives` with Wrangler. Pushes to `main` deploy to production; pull requests get
@@ -113,7 +116,8 @@ next.config.ts             Static export config; keep output: 'export'
 playwright.config.ts       Headless Playwright config; serves out/ on port 4173
 postcss.config.mjs         Tailwind PostCSS plugin
 wrangler.toml              Cloudflare Pages project and output directory
-.github/workflows/ci.yml   Pull request gate: verify, catalog, and e2e jobs
+.github/workflows/ci.yml   Pull request gate: verify and e2e jobs
+.github/workflows/links.yml  Daily outbound link sweep and step-summary report
 .github/workflows/deploy.yml  Verify then deploy to Cloudflare Pages
 .github/workflows/refresh.yml  Daily metadata refresh and stats commit
 fixtures/refresh/github.json  Offline responses for `npm run refresh -- --offline`
@@ -290,15 +294,20 @@ The report also lists warnings that do not fail the run:
 - paid tools with fewer than `--min-alternatives` (default 2) replacements.
 
 `npm run data:links` adds the outbound link check. It sends `HEAD` with an 8-second timeout, follows
-redirects, and falls back to a ranged `GET` when a host rejects `HEAD`. A 401, 403, or 429 is
-reported as blocked (bot protection) and is not counted as dead. The run fails when the number of
-dead URLs is greater than `--max-dead` (default 5; CI passes 5 explicitly). Hosts that are known to
-block automated requests or time out intermittently belong in `DEFAULT_ALLOWED_HOSTS` in
-`src/lib/link-check.ts` with a written reason; a one-off exception can use
+redirects, and falls back to a ranged `GET` when a host rejects `HEAD`. Only a 404, a 410, a DNS
+failure, or a connect failure counts as dead. Timeouts, 5xx responses, 405, 401, 403, 429, and other
+unexpected statuses are recorded as skipped with a reason, listed with their entry and field, and
+excluded from the threshold. The run fails when the number of dead URLs is greater than
+`--max-dead` (default 5; the scheduled workflow passes 5 explicitly). Hosts that are known to block
+automated requests or time out intermittently belong in `DEFAULT_ALLOWED_HOSTS` in
+`src/lib/link-check.ts` with a written reason and a review date; a one-off exception can use
 `--allow-host host=reason`. Never allowlist a host just to hide a real dead link.
 
-Use `--report reports/catalog-report.md` to write the Markdown report; CI uploads it as the
-`catalog-report` artifact. The report directory is generated output and is not committed.
+`npm run data:check` runs in the `verify` job of `ci.yml`; the link sweep runs in the daily
+`.github/workflows/links.yml`. Use `--report reports/catalog-report.md` to write the Markdown
+report; the link workflow appends it to the step summary and uploads it as the `catalog-report`
+artifact. The report directory is generated output and is not committed. Staleness renders as a
+count plus the ten oldest entries, each naming its `verifiedAt` field.
 
 ## Changing the app shell
 
@@ -444,7 +453,7 @@ This repository is worked through Chillax tickets.
 
 - `npm run verify` passes: `tsc --noEmit`, ESLint, all Vitest suites, and a production build.
 - `npm run test:e2e` passes when a change affects the rendered shell.
-- The pull request's `verify`, `catalog`, and `e2e` checks pass.
+- The pull request's `verify` and `e2e` checks pass.
 - `npm run data:validate` and `npm run data:check` pass for any catalog change.
 - `npm run data:links` passes for any catalog change that adds or edits a URL.
 - New behaviour has tests; new rules have guardrails.

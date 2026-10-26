@@ -101,17 +101,20 @@ retries, GitHub reporter).
 `.github/workflows/ci.yml` runs on every pull request and on pushes to the long-lived branches
 (`main` and `dev`):
 
-- `verify` installs from the lockfile, then runs lint, typecheck, catalog validation, unit tests,
-  and the static build.
-- `catalog` runs the catalog quality report and the outbound link check, then uploads the Markdown
-  report as an artifact.
+- `verify` installs from the lockfile, then runs lint, typecheck, catalog validation, the catalog
+  quality report, unit tests, and the static build.
 - `e2e` installs Chromium and runs the headless Playwright smoke test over the built site.
 
-All three jobs are required checks on `dev` and `main`, so a lint error, type error, failing test,
-broken build, invalid catalog entry, duplicate slug, missing provenance, or more than five dead
-outbound links blocks the merge into either branch. Stale entries and thin coverage are reported as
-warnings. `node_modules` and Playwright browsers are cached between runs; an exact dependency hit
-skips the cold install. See `docs/CI.md` for the caching details and the branch protection setup.
+Both jobs are required checks on `dev` and `main`, so a lint error, type error, failing test, broken
+build, invalid catalog entry, duplicate slug, or missing provenance blocks the merge into either
+branch. Stale entries and thin coverage are reported as warnings.
+
+The outbound link sweep is not a pull request gate. `.github/workflows/links.yml` runs
+`npm run data:links` daily at 07:00 UTC and on `workflow_dispatch`, and fails when more than five
+outbound URLs are dead. It appends the report to the workflow step summary and uploads it as an
+artifact. External hosts are too flaky to block unrelated merges. `node_modules` and Playwright
+browsers are cached between runs; an exact dependency hit skips the cold install. See `docs/CI.md`
+for the caching details and the branch protection setup.
 
 ## Editing the catalog
 
@@ -177,17 +180,20 @@ Full editing rules, including how to add a category, are in `AGENTS.md`.
 `npm run data:check` prints a report covering schema violations, duplicate slugs and names, missing
 provenance, entries not verified in 180 days, and paid tools with fewer than two alternatives.
 Schema, duplicate, and provenance failures exit non-zero; staleness and coverage are warnings. Every
-finding names the entry and field.
+finding names the entry and field. Staleness is shown as a count plus the ten oldest entries, each
+naming its `verifiedAt` field. The merge gate runs this command in the `verify` job.
 
 `npm run data:links` runs the same checks plus an outbound link check: `HEAD` with an 8-second
-timeout, redirects followed, and a ranged `GET` fallback when a host rejects `HEAD`. A 401, 403, or
-429 response is reported as blocked (bot protection) rather than dead. The command fails when more
-than five URLs are dead; change the limit with `--max-dead`. Add a reviewed exception to
-`DEFAULT_ALLOWED_HOSTS` in `src/lib/link-check.ts` with a reason, or pass
-`--allow-host host=reason` for a one-off run.
+timeout, redirects followed, and a ranged `GET` fallback when a host rejects `HEAD`. Only a 404, a
+410, a DNS failure, or a connect failure counts as dead. Timeouts, 5xx responses, 405, 401, 403,
+429, and other unexpected statuses are recorded as skipped with a reason and excluded from the
+threshold. The command fails when more than five URLs are dead; change the limit with `--max-dead`.
+Add a reviewed exception to `DEFAULT_ALLOWED_HOSTS` in `src/lib/link-check.ts` with a reason and a
+review date, or pass `--allow-host host=reason` for a one-off run.
 
 Both commands accept `--report reports/catalog-report.md`. The report directory is generated output
-and is not committed. CI runs the link check and uploads the Markdown report as an artifact.
+and is not committed. The daily `links` workflow runs the link check, appends the Markdown report to
+the workflow step summary, and uploads it as an artifact.
 
 ## How the daily data refresh works
 
@@ -327,7 +333,8 @@ on `main`; the resulting push deploys the reverted tree through the normal workf
 playwright.config.ts       Headless Playwright config; serves out/ on port 4173
 wrangler.toml              Cloudflare Pages project name and output directory
 .github/
-  workflows/ci.yml         Pull request gate: verify, catalog, and e2e jobs
+  workflows/ci.yml         Pull request gate: verify and e2e jobs
+  workflows/links.yml      Daily outbound link sweep, report to step summary
   workflows/deploy.yml     Verify, then deploy to Cloudflare Pages
   workflows/refresh.yml    Daily metadata refresh and stats commit
 data/

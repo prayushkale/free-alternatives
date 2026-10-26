@@ -86,7 +86,8 @@ written down.
       names the offending entry and field.
 - [x] `npm run data:links` reports dead outbound URLs and fails above five dead links; entries not
       verified in 180 days appear in the staleness report.
-- [x] The CI `catalog` job uploads the Markdown catalog report as an artifact.
+- [x] The `links` workflow appends the Markdown catalog report to the step summary and uploads it
+      as an artifact.
 - [x] CI runs on every pull request and fails when lint, typecheck, unit tests, or build fail.
 - [ ] The README example and the `AGENTS.md` field table match the schema.
 - [ ] No generated file is committed by the workflow.

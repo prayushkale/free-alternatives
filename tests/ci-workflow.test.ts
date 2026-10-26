@@ -33,7 +33,7 @@ describe('CI workflow', () => {
       'npm run lint',
       'npm run typecheck',
       'npm run data:validate',
-      'npm run data:links -- --max-dead 5 --report reports/catalog-report.md',
+      'npm run data:check',
       'npm test',
       'npm run build',
       'npm run test:e2e',
@@ -44,10 +44,14 @@ describe('CI workflow', () => {
     expect(workflow).not.toMatch(/continue-on-error:\s*true/);
   });
 
-  it('uploads the Playwright and catalog artifacts that CI actually writes', () => {
+  it('does not run the flaky outbound link sweep on pull requests', () => {
+    expect(runCommands.some((command) => command.includes('data:links'))).toBe(false);
+  });
+
+  it('uploads the Playwright artifacts that CI actually writes', () => {
     expect(workflow).toMatch(/^\s*path:\s*test-results\/\s*$/m);
-    expect(workflow).toMatch(/^\s*path:\s*reports\/catalog-report\.md\s*$/m);
     expect(workflow).not.toMatch(/^\s*path:\s*playwright-report\/\s*$/m);
+    expect(workflow).not.toMatch(/^\s*path:\s*reports\/catalog-report\.md\s*$/m);
   });
 
   it('uses the pinned Node version and caches dependencies', () => {

@@ -49,47 +49,14 @@ jobs:
       - name: Validate catalog data
         run: npm run data:validate
 
+      - name: Check catalog quality
+        run: npm run data:check
+
       - name: Unit tests
         run: npm test
 
       - name: Build
         run: npm run build
-
-  catalog:
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    steps:
-      - name: Check out repository
-        uses: actions/checkout@v4
-
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version-file: .nvmrc
-          cache: npm
-
-      - name: Restore node_modules
-        id: node-modules
-        uses: actions/cache@v4
-        with:
-          path: node_modules
-          key: node-modules-${{ runner.os }}-${{ hashFiles('package.json', 'package-lock.json', '.nvmrc') }}
-
-      - name: Install dependencies
-        if: steps.node-modules.outputs.cache-hit != 'true'
-        run: npm ci --include=dev
-
-      - name: Check catalog freshness and outbound links
-        run: npm run data:links -- --max-dead 5 --report reports/catalog-report.md
-
-      - name: Upload catalog report
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: catalog-report
-          path: reports/catalog-report.md
-          if-no-files-found: warn
-          retention-days: 7
 
   e2e:
     runs-on: ubuntu-latest

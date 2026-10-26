@@ -4,16 +4,20 @@
 long-lived branch (`main` and `dev`). With the branch protection described below, a pull request
 cannot merge unless both jobs pass.
 
+`.github/workflows/links.yml` runs the outbound link sweep on a schedule and on `workflow_dispatch`.
+It is deliberately not part of the merge gate: a ~235-host external sweep is too flaky to block
+unrelated pull requests.
+
 ## Jobs
 
-| Job       | Steps                                                          | What a failure means                            |
-| --------- | -------------------------------------------------------------- | ----------------------------------------------- |
-| `verify`  | install, lint, typecheck, data validation, tests, static build | The commit breaks a documented local gate       |
-| `catalog` | install, catalog report, outbound link check                   | Catalog data is invalid or too many links break |
-| `e2e`     | install, Playwright Chromium, e2e smoke, static build          | The built site does not serve the shell/catalog |
+| Job      | Steps                                                                           | What a failure means                            |
+| -------- | ------------------------------------------------------------------------------- | ----------------------------------------------- |
+| `verify` | install, lint, typecheck, data validation, catalog quality, tests, static build | The commit breaks a documented local gate       |
+| `e2e`    | install, Playwright Chromium, e2e smoke, static build                           | The built site does not serve the shell/catalog |
 
 `npm run verify` is the same gate run locally. `npm run test:e2e` is the same smoke path the `e2e`
-job runs.
+job runs. `npm run data:check` is the catalog quality gate inside `verify`: it fails on a schema
+violation, a duplicate slug or name, or missing provenance.
 
 Every step is an ordinary command. A non-zero exit fails the job, and a failed job fails the
 workflow: there is no `continue-on-error` and no `|| true` in the workflow.
@@ -21,19 +25,18 @@ workflow: there is no `continue-on-error` and no `|| true` in the workflow.
 ## Required checks
 
 Protect every long-lived branch. Approved work is merged into `dev`, and `main` only receives
-releases, so both branches need the same gate. Add a branch protection rule with `verify`,
-`catalog`, and `e2e` as required status checks for each of `dev` and `main`:
+releases, so both branches need the same gate. Add a branch protection rule with `verify` and `e2e`
+as required status checks for each of `dev` and `main`:
 
 1. Repository **Settings → Branches → Add branch protection rule** for `dev`, then repeat for
    `main`.
 2. Enable **Require status checks to pass before merging**.
-3. Select `verify`, `catalog`, and `e2e` (they appear after the first workflow run on a pull
-   request).
+3. Select `verify` and `e2e` (they appear after the first workflow run on a pull request).
 4. Optionally enable **Require branches to be up to date before merging**.
 
 With those checks required, a pull request that introduces a type error fails `verify` at the
 Typecheck step and cannot merge into either branch. Keep the jobs unsplit: one required context
-covers lint, typecheck, unit tests, and build; `catalog` covers data quality and links.
+covers lint, typecheck, catalog quality, unit tests, and build; `e2e` covers the built site.
 
 ## Dependency caching
 
@@ -56,23 +59,35 @@ days. That directory holds the trace from `trace: 'on-first-retry'` and any othe
 CI uses the `github` reporter, which writes annotations instead of an HTML report, so no
 `playwright-report/` directory is produced and the upload must target `test-results/`.
 
-The `catalog` job always uploads `reports/catalog-report.md` as the `catalog-report` artifact for
-seven days, so a failing link check still leaves the report available.
+The `links` job always uploads `reports/catalog-report.md` as the `catalog-report` artifact for
+seven days and appends it to the workflow step summary, so a failing link check is readable without
+digging into the logs.
 
 ## Catalog report
 
-The `catalog` job runs `npm run data:links -- --max-dead 5 --report reports/catalog-report.md`. The
-command prints the report to the job log and writes the Markdown copy that the workflow uploads.
+The merge gate runs `npm run data:check` in the `verify` job. It prints the offline catalog quality
+report and fails the job on a schema violation, a duplicate slug or name, or missing `sourceUrl` or
+`verifiedAt` provenance.
 
-The check fails the job on a schema violation, a duplicate slug or name, missing `sourceUrl` or
-`verifiedAt` provenance, or more than five dead outbound URLs. It reports, but does not fail on,
-alternatives not verified in 180 days and paid tools with fewer than two alternatives.
+`.github/workflows/links.yml` runs the full report, `npm run data:links -- --max-dead 5 --report
+reports/catalog-report.md`, daily at 07:00 UTC and on `workflow_dispatch`. It prints the report to
+the job log, writes the Markdown copy that the workflow uploads, and appends the same Markdown to
+`$GITHUB_STEP_SUMMARY`. The link check fails the job when more than five outbound URLs are dead.
+
+It reports, but does not fail on, alternatives not verified in 180 days and paid tools with fewer
+than two alternatives. Staleness is rendered as a count plus the ten oldest entries, each naming its
+entry and `verifiedAt` field.
 
 The link check sends `HEAD` with an 8-second timeout and follows redirects. A host that rejects
-`HEAD` gets a ranged `GET`; 401, 403, and 429 responses are treated as blocked by bot protection and
-are not counted as dead. Reviewed exceptions live in `DEFAULT_ALLOWED_HOSTS` in
-`src/lib/link-check.ts`, each with a reason, and `--allow-host host=reason` covers a one-off run.
-Allowlisting a host hides a real dead link, so understand a failure before adding it.
+`HEAD` gets a ranged `GET`. Only a 404, a 410, a DNS failure, or a connect failure counts as dead.
+Timeouts, 5xx responses, 405, 401, 403, 429, and other unexpected statuses are recorded as skipped
+with a reason, listed with their entry and field, and excluded from the threshold. Reviewed
+exceptions live in `DEFAULT_ALLOWED_HOSTS` in `src/lib/link-check.ts`, each with a reason and a
+review date, and `--allow-host host=reason` covers a one-off run. Allowlisting a host hides a real
+dead link, so understand a failure before adding it.
+
+Add `--report reports/catalog-report.md` to either command to write a Markdown copy locally. The
+report directory is generated output and is not committed.
 
 ## Deployment workflow
 
@@ -141,7 +156,8 @@ npx playwright install --with-deps chromium
 npm run test:e2e
 ```
 
-`npm run verify` combines the typecheck, lint, test, and build steps. `npm run data:links` is the
-same catalog job command; use `--report reports/catalog-report.md` to write the Markdown copy.
-Locally the e2e command builds the site and serves `out/` on port 4173; CI does the same with one
-worker, two retries, and the GitHub reporter.
+`npm run verify` combines the typecheck, lint, test, and build steps. `npm run data:check` is the
+merge-gate catalog command; `npm run data:links` is the daily workflow command. Use
+`--report reports/catalog-report.md` to write the Markdown copy. Locally the e2e command builds the
+site and serves `out/` on port 4173; CI does the same with one worker, two retries, and the GitHub
+reporter.
