@@ -7,7 +7,10 @@ import {
   formatUpdatedAt,
   sortedAlternatives,
 } from '@/lib/catalog';
+import { buildSearchIndex } from '@/lib/search';
 import styles from './page.module.css';
+
+const searchIndex = buildSearchIndex(alternativeEntries);
 
 export default function HomePage() {
   const featured = featuredAlternatives(4);
@@ -41,7 +44,7 @@ export default function HomePage() {
           </p>
 
           <SearchCombobox
-            items={alternativeEntries}
+            items={searchIndex}
             popularSearches={popularSearches}
             popularTools={popularTools}
             categories={categories}

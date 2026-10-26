@@ -1,6 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import { alternativeEntries, categorySummary } from '../src/lib/catalog';
-import { MAX_SUGGESTIONS, normalize, searchAlternatives } from '../src/lib/search';
+import {
+  MAX_SUGGESTIONS,
+  buildSearchIndex,
+  normalize,
+  searchAlternatives,
+  suggestAlternatives,
+} from '../src/lib/search';
 
 describe('search normalization', () => {
   it('lowercases, trims, and strips diacritics', () => {
@@ -74,6 +80,115 @@ describe('catalog search', () => {
   it('returns nothing for a blank or unknown query', () => {
     expect(searchAlternatives('   ', alternativeEntries)).toEqual([]);
     expect(searchAlternatives('zzzz-no-match', alternativeEntries)).toEqual([]);
+  });
+});
+
+describe('build-time search index', () => {
+  const index = buildSearchIndex(alternativeEntries);
+
+  it('contains one compact document per catalog entry', () => {
+    expect(index).toHaveLength(alternativeEntries.length);
+    expect(index.map((item) => item.slug)).toEqual(alternativeEntries.map((item) => item.slug));
+
+    const gimp = index.find((item) => item.slug === 'gimp');
+
+    expect(gimp).toMatchObject({
+      name: 'GIMP',
+      category: 'design',
+      license: 'GPL-3.0',
+    });
+    expect(gimp?.description).toBeTruthy();
+    expect(gimp?.replacedTools.map((tool) => tool.name)).toContain('Adobe Photoshop');
+    expect(gimp).not.toHaveProperty('website');
+    expect(gimp).not.toHaveProperty('repo');
+    expect(gimp).not.toHaveProperty('sourceUrl');
+  });
+
+  it('carries the documented brand aliases for replacement products', () => {
+    const photoshop = index
+      .find((item) => item.slug === 'gimp')
+      ?.replacedTools.find((tool) => tool.name === 'Adobe Photoshop');
+    const premiere = index
+      .find((item) => item.slug === 'davinci-resolve')
+      ?.replacedTools.find((tool) => tool.name === 'Adobe Premiere Pro');
+
+    expect(photoshop?.aliases).toEqual(expect.arrayContaining(['Photoshop', 'PS']));
+    expect(premiere?.aliases).toEqual(expect.arrayContaining(['Premiere Pro', 'Premiere']));
+  });
+});
+
+describe('fuzzy search', () => {
+  const index = buildSearchIndex(alternativeEntries);
+  const topSlugs = (query: string) =>
+    searchAlternatives(query, index)
+      .slice(0, 3)
+      .map((item) => item.slug);
+
+  it.each([
+    ['gimp', 'gimp'],
+    ['davinci resolve', 'davinci-resolve'],
+    ['penpot', 'penpot'],
+    ['blender', 'blender'],
+  ])('finds an exact name: %s', (query, slug) => {
+    expect(topSlugs(query)).toContain(slug);
+  });
+
+  it.each([
+    ['gim', 'gimp'],
+    ['penpo', 'penpot'],
+    ['resol', 'davinci-resolve'],
+    ['illustra', 'inkscape'],
+    ['libre', 'libreoffice'],
+    ['keepass', 'keepassxc'],
+  ])('finds a partial name: %s', (query, slug) => {
+    expect(topSlugs(query)).toContain(slug);
+  });
+
+  it.each([
+    ['gimpp', 'gimp'],
+    ['penpott', 'penpot'],
+    ['blendr', 'blender'],
+    ['libreofice', 'libreoffice'],
+    ['libreoficee', 'libreoffice'],
+    ['davnci', 'davinci-resolve'],
+    ['thunderbirb', 'thunderbird'],
+    ['udacity', 'audacity'],
+    ['photoshpo', 'gimp'],
+    ['zoterro', 'zotero'],
+  ])('finds a name with a one or two character typo: %s', (query, slug) => {
+    expect(topSlugs(query)).toContain(slug);
+  });
+
+  it.each([
+    ['ps', 'gimp'],
+    ['PS', 'gimp'],
+    ['premiere', 'davinci-resolve'],
+    ['Premiere Pro', 'davinci-resolve'],
+    ['audition', 'audacity'],
+    ['c4d', 'blender'],
+    ['office 365', 'libreoffice'],
+  ])('resolves the documented alias %s to %s', (query, slug) => {
+    expect(topSlugs(query)).toContain(slug);
+  });
+});
+
+describe('no-result recovery', () => {
+  const index = buildSearchIndex(alternativeEntries);
+
+  it('suggests the nearest tool when a typo falls outside the match threshold', () => {
+    expect(searchAlternatives('gmpp', index)).toEqual([]);
+    expect(suggestAlternatives('gmpp', index).map((item) => item.slug)).toContain('gimp');
+  });
+
+  it('offers more than one nearest candidate when several tools are close', () => {
+    const suggestions = suggestAlternatives('desgin', index).map((item) => item.slug);
+
+    expect(suggestions.length).toBeGreaterThan(1);
+    expect(suggestions).toContain('gimp');
+  });
+
+  it('returns nothing when the query has no content in common with the catalog', () => {
+    expect(suggestAlternatives('zzzz-no-match', index)).toEqual([]);
   });
 });
 
