@@ -209,6 +209,10 @@ cf pages create --name free-alternatives --production-branch main \
   --build-config-build-command "npm run verify" \
   --build-config-destination-dir out
 cf pages domains create free-alternatives --name freealternatives.prayush.dev
+
+# The dashboard adds this record automatically; the CLI/API flow creates it explicitly.
+cf dns records create --zone prayush.dev --body \
+  '{"type":"CNAME","name":"freealternatives","content":"free-alternatives.pages.dev","proxied":true,"ttl":1}'
 ```
 
 The build command is recorded on the project for reference. Deploys run from GitHub Actions, which
@@ -217,9 +221,10 @@ the project name and output directory so a local `wrangler pages deploy` needs n
 
 ### DNS and TLS
 
-`prayush.dev` is a Cloudflare zone on the same account, so attaching the custom domain creates a
-proxied `CNAME` from `freealternatives` to `free-alternatives.pages.dev` automatically. Cloudflare
-issues and renews the certificate, and HTTPS is served at the edge.
+`prayush.dev` is a Cloudflare zone on the same account. Adding the custom domain through the
+dashboard creates the proxied `CNAME` automatically; the CLI/API setup above creates it explicitly.
+Cloudflare then issues and renews the certificate and serves HTTPS at the edge. Issuance takes a few
+minutes on first setup.
 
 If the domain is ever moved to another DNS provider, add the record manually:
 
