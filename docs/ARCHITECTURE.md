@@ -209,6 +209,18 @@ build still succeeds, activity and traction are unavailable, the ranking engine 
 the remaining factors, and a card reads "Not available" instead of inventing a date. The build reads
 only local files and makes no network request.
 
+## Category browse pages
+
+`src/app/c/[category]/page.tsx` generates one route per populated category at `/c/<category>`.
+`src/lib/categories.ts` resolves each listing from the parsed catalog: the paid tools in the
+category, alphabetical by name, each with the number of alternatives that replace it, plus the
+distinct alternative count for the category and the sibling category links. Empty categories are
+filtered out of `generateStaticParams`, and `dynamicParams = false` means an unknown or empty
+category falls through to the static 404 page.
+
+The category index is linked from the home page and from the kicker on both tool page variants. The
+route adds no client component: the tool list and sibling links are prerendered HTML.
+
 ## Ranking (M5)
 
 `src/lib/ranking.ts` is a pure scoring engine. It takes every input as an argument — including the

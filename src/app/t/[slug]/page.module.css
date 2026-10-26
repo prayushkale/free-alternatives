@@ -22,6 +22,14 @@
   margin-top: var(--space-4);
 }
 
+.categoryLink {
+  text-decoration: none;
+}
+
+.categoryLink:hover {
+  text-decoration: underline;
+}
+
 .title {
   max-width: 22ch;
   margin-top: var(--space-3);

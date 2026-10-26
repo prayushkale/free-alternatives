@@ -31,7 +31,9 @@ offers nearest matches plus category links when nothing matches. The search inde
 catalog at build time; no search service is contacted at runtime. Repository metadata is refreshed
 daily into `data/stats.json` on GitHub Actions. The site deploys to Cloudflare Pages. Every paid tool
 has a static detail page that ranks its free alternatives, and every alternative has its own detail
-page; both use the explainable ranking engine. Filters remain planned in `PLAN.md`.
+page; both use the explainable ranking engine. Every populated category has a static browse page at
+`/c/<category>` that lists its paid tools alphabetically with alternative counts and links to the
+sibling categories. Filters remain planned in `PLAN.md`.
 
 ## Local setup
 

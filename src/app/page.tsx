@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import SearchCombobox from '@/components/SearchCombobox';
 import {
   alternativeEntries,
@@ -7,6 +8,7 @@ import {
   formatUpdatedAt,
   sortedAlternatives,
 } from '@/lib/catalog';
+import { categoryListings } from '@/lib/categories';
 import { buildSearchIndex } from '@/lib/search';
 import styles from './page.module.css';
 
@@ -16,6 +18,7 @@ export default function HomePage() {
   const featured = featuredAlternatives(4);
   const tools = sortedAlternatives();
   const categories = categorySummary();
+  const browseCategories = categoryListings();
   const updated = formatUpdatedAt(catalog.updatedAt);
   const popularTools = featured.map((item) => ({
     slug: item.slug,
@@ -103,6 +106,33 @@ export default function HomePage() {
           </section>
         </div>
       </div>
+
+      <section className={styles.section} id="categories" aria-labelledby="categories-title">
+        <div className="shell">
+          <header className={styles.sectionHead}>
+            <div>
+              <p className="kicker">Browse</p>
+              <h2 className={styles.sectionHeadTitle} id="categories-title">
+                Explore by category.
+              </h2>
+            </div>
+            <p className={styles.sectionHeadMeta}>
+              {browseCategories.length} categories / {alternativeEntries.length} tools
+            </p>
+          </header>
+
+          <ul className={styles.categoryGrid} role="list">
+            {browseCategories.map((category) => (
+              <li key={category.category}>
+                <Link className={styles.categoryLink} href={`/c/${category.category}`}>
+                  <span className={styles.categoryName}>{category.label}</span>
+                  <span className={styles.categoryCount}>{category.alternativeCount} tools</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
 
       <section className={styles.section} id="catalog">
         <div className="shell">
