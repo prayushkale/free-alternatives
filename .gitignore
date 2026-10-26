@@ -20,6 +20,7 @@ coverage/
 playwright-report/
 test-results/
 blob-report/
+reports/
 
 # Editor and OS files
 .DS_Store
