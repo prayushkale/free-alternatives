@@ -25,8 +25,9 @@ technical guardrails.
 ## Status
 
 Milestone 0 (scaffolding) is complete: the Next.js static-export shell, design tokens, catalog
-schema, 20 seed entries, and documentation exist. Search, detail pages, ranking, the daily refresh, and deployment are
-planned in `PLAN.md`.
+schema, 20 seed entries, and documentation exist. The home page has a client-side search over the
+catalog, and the site deploys to Cloudflare Pages. Filters, full detail pages, ranking, and the
+daily refresh remain planned in `PLAN.md`.
 
 ## Local setup
 
@@ -268,8 +269,8 @@ docs/
   CI.md                    Workflow jobs, caching, and required checks
 src/
   app/                     App Router routes, root layout, global CSS
-  components/              Header, footer, and shell components
-  lib/                     Zod schema, catalog loader, route helpers
+  components/              Header, footer, and search combobox components
+  lib/                     Zod schema, catalog loader, route and search helpers
   styles/                  tokens.css and base.css
 tests/                     Vitest suites and guardrails
 e2e/                       Playwright browser smoke tests

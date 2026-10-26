@@ -82,6 +82,7 @@
   --duration-medium: 240ms;
 
   --z-header: 10;
+  --z-popover: 20;
   --z-skip-link: 100;
 
   --focus-ring: 2px solid var(--color-focus);

@@ -76,6 +76,7 @@ describe('design tokens', () => {
       '--ease-out',
       '--container',
       '--measure',
+      '--z-popover',
     ];
 
     for (const token of requiredTokens) {
