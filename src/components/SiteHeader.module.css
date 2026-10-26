@@ -22,7 +22,7 @@
 }
 
 .wordmark:hover {
-  color: var(--color-ink);
+  color: var(--color-text);
 }
 
 .mark {

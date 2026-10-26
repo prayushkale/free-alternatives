@@ -1,5 +1,46 @@
 import { expect, test } from '@playwright/test';
 
+test('switches the app shell colours with data-theme and no rebuild', async ({ page }) => {
+  await page.goto('/');
+
+  const shellColours = () =>
+    page.evaluate(() => {
+      const body = getComputedStyle(document.body);
+      const header = getComputedStyle(document.querySelector('header') as HTMLElement);
+
+      return {
+        theme: document.documentElement.dataset.theme,
+        background: body.backgroundColor,
+        text: body.color,
+        border: header.borderBottomColor,
+      };
+    });
+
+  const light = await shellColours();
+
+  expect(light.theme).toBe('light');
+  expect(light.background).toBe('rgb(244, 245, 241)');
+  expect(light.text).toBe('rgb(23, 27, 32)');
+  expect(light.border).toBe('rgb(125, 131, 123)');
+
+  await page.evaluate(() => {
+    document.documentElement.dataset.theme = 'dark';
+  });
+
+  const dark = await shellColours();
+
+  expect(dark.theme).toBe('dark');
+  expect(dark.background).toBe('rgb(16, 19, 23)');
+  expect(dark.text).toBe('rgb(232, 234, 230)');
+  expect(dark.border).toBe('rgb(107, 116, 122)');
+
+  await page.evaluate(() => {
+    document.documentElement.dataset.theme = 'light';
+  });
+
+  expect(await shellColours()).toEqual(light);
+});
+
 test('serves the home page and its catalog', async ({ page }) => {
   const response = await page.goto('/');
 

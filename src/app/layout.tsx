@@ -28,13 +28,13 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  colorScheme: 'light',
+  colorScheme: 'light dark',
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
-      <body className="flex min-h-screen flex-col bg-paper font-body text-ink">
+    <html lang="en" data-theme="light">
+      <body className="flex min-h-screen flex-col bg-surface font-body text-text">
         <a className="skip-link" href="#main">
           Skip to content
         </a>
