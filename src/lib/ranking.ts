@@ -17,13 +17,14 @@ export type RankingInput = {
   selfHostable: boolean;
   pricingModel: PricingModel;
   /**
-   * Curated capability tags for the alternative. Mirrors the optional schema
-   * field added in T-21. Undefined means the tags have not been curated yet.
+   * Capability tags declared by the paid tools this alternative replaces.
+   * Mirrors the optional `paidTool.capabilities` schema field added in T-21.
    */
   capabilities?: readonly string[];
   /**
-   * Curated capability tags for every paid tool this alternative replaces.
-   * Mirrors the optional `covers` field added in T-21.
+   * Curated capability tags the alternative covers. Mirrors the optional
+   * `alternative.covers` schema field added in T-21. Undefined means the tags
+   * have not been curated yet.
    */
   covers?: readonly string[];
   repo?: RepositoryStats;
@@ -201,7 +202,7 @@ function scoreTraction(input: RankingInput, config: RankingConfig): FactorScore 
 }
 
 function scoreCoverage(input: RankingInput, config: RankingConfig): FactorScore {
-  const required = uniqueTags(input.covers ?? []);
+  const required = uniqueTags(input.capabilities ?? []);
 
   if (required.length === 0) {
     return {
@@ -210,14 +211,14 @@ function scoreCoverage(input: RankingInput, config: RankingConfig): FactorScore 
     };
   }
 
-  if (input.capabilities === undefined) {
+  if (input.covers === undefined) {
     return {
       available: false,
       reason: 'No curated alternative capabilities; coverage unavailable (not enough data)',
     };
   }
 
-  const owned = new Set(uniqueTags(input.capabilities));
+  const owned = new Set(uniqueTags(input.covers));
   const covered = required.filter((tag) => owned.has(tag));
 
   return {

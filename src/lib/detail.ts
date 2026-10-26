@@ -104,6 +104,8 @@ export function rankingInputFor(entry: CatalogEntry, stats?: Stats): RankingInpu
     license: entry.license,
     selfHostable: entry.selfHostable,
     pricingModel: entry.pricingModel,
+    capabilities: entry.replacedTools.flatMap((tool) => tool.capabilities ?? []),
+    covers: entry.covers,
     repo: findRepositoryStats(entry.slug, stats),
     asOf: catalog.updatedAt,
   };

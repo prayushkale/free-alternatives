@@ -75,8 +75,8 @@ describe('ranking engine', () => {
         license: 'Free tier',
         selfHostable: false,
         pricingModel: 'freemium',
-        capabilities: [],
-        covers: ['sync'],
+        capabilities: ['sync'],
+        covers: [],
         repo: okRepo({ stars: 0, pushedAt: isoDaysBefore(2_000), archived: true }),
       }),
     );
@@ -149,8 +149,8 @@ describe('ranking engine', () => {
       license: 'MIT',
       selfHostable: true,
       pricingModel: 'freemium',
-      capabilities: [],
-      covers: ['sync'],
+      capabilities: ['sync'],
+      covers: [],
       repo: okRepo({ stars: 0 }),
     });
     const popular = rankingInput({
@@ -159,8 +159,8 @@ describe('ranking engine', () => {
       license: 'Free tier',
       selfHostable: false,
       pricingModel: 'freemium',
-      capabilities: [],
-      covers: ['sync'],
+      capabilities: ['sync'],
+      covers: [],
       repo: okRepo({ stars: 50_000 }),
     });
 
@@ -288,8 +288,8 @@ describe('ranking engine', () => {
   it('scores coverage from curated capabilities when both sides are present', () => {
     const result = scoreAlternative(
       rankingInput({
-        capabilities: ['sync', 'Offline', 'plugins'],
-        covers: ['sync', 'offline', 'export', 'plugins'],
+        capabilities: ['sync', 'offline', 'export', 'plugins'],
+        covers: ['sync', 'Offline', 'plugins'],
       }),
     );
 
@@ -299,9 +299,9 @@ describe('ranking engine', () => {
   });
 
   it('marks coverage unavailable when capabilities are not curated', () => {
-    const noAlternativeTags = scoreAlternative(rankingInput({ capabilities: undefined }));
-    const noPaidTags = scoreAlternative(rankingInput({ covers: undefined }));
-    const emptyPaidTags = scoreAlternative(rankingInput({ covers: [] }));
+    const noAlternativeTags = scoreAlternative(rankingInput({ covers: undefined }));
+    const noPaidTags = scoreAlternative(rankingInput({ capabilities: undefined }));
+    const emptyPaidTags = scoreAlternative(rankingInput({ capabilities: [] }));
 
     for (const result of [noAlternativeTags, noPaidTags, emptyPaidTags]) {
       const coverage = factor(result, 'coverage');

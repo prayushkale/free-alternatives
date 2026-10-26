@@ -79,6 +79,12 @@ collections, `paidTools` and `alternatives`, and its shape is defined once in `s
 with Zod and reused by tests and the build. The schema also enforces the cross-references and the
 required `sourceUrl` and `verifiedAt` provenance fields on every alternative.
 
+Capability tags are optional curated fields. A paid tool may declare 2–8 unique kebab-case
+`capabilities`, and an alternative may declare the `covers` tags it implements. Every `covers` value
+must be declared by at least one paid tool in that alternative's `replaces`, so the schema rejects an
+orphan tag. Both fields are optional so the catalog validates before the tags are curated; ranking
+uses them only when both sides of a comparison have data.
+
 `src/lib/catalog.ts` imports the JSON, parses it at module initialisation, and exports typed
 helpers plus a resolved view in which each alternative carries its derived category and full
 paid-tool records. Because the parse happens during the build, invalid data fails the build instead
@@ -253,7 +259,7 @@ Five factors make up the 0–100 score:
 | Openness | 25     | Licence class (open, source-available, free tier, proprietary, unknown) and self-hosting   |
 | Activity | 25     | Days since the latest push or release in `data/stats.json`; full credit at 90, zero at 730 |
 | Traction | 20     | GitHub stars, log-scaled against a 50,000-star cap                                         |
-| Coverage | 20     | Share of the paid tool's curated capability tags the alternative also carries              |
+| Coverage | 20     | Share of the paid tool's `capabilities` the alternative's `covers` also lists              |
 | Cost     | 10     | Pricing model: free, open-core, paid-support, freemium                                     |
 
 Every weight and tuning value lives in `src/lib/ranking.config.ts`; changing a weight changes the
