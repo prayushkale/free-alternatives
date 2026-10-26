@@ -139,13 +139,16 @@ test('finds a tool despite a one or two character typo', async ({ page }) => {
 
   await search.fill('photoshpo');
   await expect(page.getByRole('option', { name: /GIMP/ }).first()).toBeVisible();
+
+  await search.fill('gmip');
+  await expect(page.getByRole('option', { name: /GIMP/ }).first()).toBeVisible();
 });
 
 test('recovers from a no-result query with nearest tools and categories', async ({ page }) => {
   await page.goto('/');
 
   const search = page.getByRole('combobox', { name: 'Search tools' });
-  await search.fill('gmpp');
+  await search.fill('gimpzzz');
 
   await expect(page.getByText(/No tools match/)).toBeVisible();
 
@@ -169,7 +172,7 @@ test('keeps the recovery panel inside phone and desktop viewports', async ({ pag
     await page.setViewportSize(viewport);
     await page.goto('/');
 
-    await page.getByRole('combobox', { name: 'Search tools' }).fill('gmpp');
+    await page.getByRole('combobox', { name: 'Search tools' }).fill('gimpzzz');
     await expect(page.getByRole('region', { name: 'No results' })).toBeVisible();
 
     const overflow = await page.evaluate(

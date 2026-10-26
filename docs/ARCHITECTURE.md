@@ -136,8 +136,10 @@ Search is a build-time index plus a browser-side matcher. It calls no search ser
 2. The page inlines that index into the static output. No search asset, endpoint, or query is
    fetched at runtime.
 3. `searchAlternatives` normalises case, diacritics, and punctuation, then scores name, alias,
-   replacement, category, and description fields. Tokens of three characters or more tolerate one
-   or two edits, so one- and two-character typos converge on the same tool.
+   replacement, category, and description fields, plus a space-stripped form of each so
+   `davinciresolve` still finds DaVinci Resolve. Tokens shorter than three characters must match
+   exactly; three-character tokens tolerate one edit and longer tokens two. Adjacent transpositions
+   count as a single edit, so `gmip` still finds GIMP.
 4. When no tool matches, `suggestAlternatives` offers the nearest relaxed matches and the panel
    lists category links. The state is never an empty screen.
 5. The matcher is implemented in the repository rather than as a Fuse.js dependency so it stays

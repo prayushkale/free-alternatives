@@ -155,7 +155,23 @@ describe('fuzzy search', () => {
     ['udacity', 'audacity'],
     ['photoshpo', 'gimp'],
     ['zoterro', 'zotero'],
+    ['gmip', 'gimp'],
+    ['igmp', 'gimp'],
+    ['gipm', 'gimp'],
+    ['godto', 'godot'],
+    ['ummai', 'umami'],
+    ['umaim', 'umami'],
+    ['gxxp', 'gimp'],
+    ['gmpp', 'gimp'],
   ])('finds a name with a one or two character typo: %s', (query, slug) => {
+    expect(topSlugs(query)).toContain(slug);
+  });
+
+  it.each([
+    ['davinciresolve', 'davinci-resolve'],
+    ['calcom', 'cal-com'],
+    ['libreoffice', 'libreoffice'],
+  ])('finds a multi-word name typed without the separator: %s', (query, slug) => {
     expect(topSlugs(query)).toContain(slug);
   });
 
@@ -176,8 +192,8 @@ describe('no-result recovery', () => {
   const index = buildSearchIndex(alternativeEntries);
 
   it('suggests the nearest tool when a typo falls outside the match threshold', () => {
-    expect(searchAlternatives('gmpp', index)).toEqual([]);
-    expect(suggestAlternatives('gmpp', index).map((item) => item.slug)).toContain('gimp');
+    expect(searchAlternatives('gimpzzz', index)).toEqual([]);
+    expect(suggestAlternatives('gimpzzz', index).map((item) => item.slug)).toContain('gimp');
   });
 
   it('offers more than one nearest candidate when several tools are close', () => {

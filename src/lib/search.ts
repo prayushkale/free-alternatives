@@ -82,6 +82,15 @@ function editDistanceWithin(left: string, right: string, maxDistance: number): n
     return null;
   }
 
+  if (left === right) {
+    return 0;
+  }
+
+  if (maxDistance <= 0) {
+    return null;
+  }
+
+  let beforePrevious: number[] = [];
   let previous = Array.from({ length: right.length + 1 }, (_, index) => index);
   let current = new Array<number>(right.length + 1).fill(0);
 
@@ -93,10 +102,18 @@ function editDistanceWithin(left: string, right: string, maxDistance: number): n
       const insertion = (previous[j] ?? 0) + 1;
       const deletion = (current[j - 1] ?? 0) + 1;
 
-      current[j] = Math.min(substitution, insertion, deletion);
+      let distance = Math.min(substitution, insertion, deletion);
+
+      if (i > 1 && j > 1 && left[i - 1] === right[j - 2] && left[i - 2] === right[j - 1]) {
+        distance = Math.min(distance, (beforePrevious[j - 2] ?? 0) + 1);
+      }
+
+      current[j] = distance;
     }
 
-    [previous, current] = [current, previous];
+    beforePrevious = previous;
+    previous = current;
+    current = new Array<number>(right.length + 1).fill(0);
   }
 
   const distance = previous[right.length] ?? maxDistance + 1;
@@ -115,7 +132,7 @@ function maxTyposFor(token: string, relaxed: boolean): number {
     return 1;
   }
 
-  return token.length >= 6 ? 2 : 1;
+  return token.length >= 4 ? 2 : 1;
 }
 
 function matchQuality(field: string, token: string, maxTypos: number): number {
@@ -124,20 +141,22 @@ function matchQuality(field: string, token: string, maxTypos: number): number {
   }
 
   const words = field.split(' ').filter(Boolean);
+  const compact = words.join('');
 
-  if (field === token) return 1;
+  if (field === token || compact === token) return 1;
   if (words.includes(token)) return 0.95;
-  if (field.startsWith(token)) return 0.9;
+  if (field.startsWith(token) || compact.startsWith(token)) return 0.9;
   if (words.some((word) => word.startsWith(token))) return 0.86;
-  if (field.includes(token)) return 0.78;
+  if (field.includes(token) || compact.includes(token)) return 0.78;
 
   if (maxTypos === 0) {
     return 0;
   }
 
   let best = 0;
+  const candidates = compact.length > 1 ? [...words, compact] : words;
 
-  for (const word of words) {
+  for (const word of candidates) {
     const distance = editDistanceWithin(token, word, maxTypos);
 
     if (distance === null) {
@@ -182,16 +201,18 @@ function scoreItem(item: SearchItem, tokens: readonly string[], query: string): 
   }
 
   const name = normalize(item.name);
+  const compactName = name.replace(/ /g, '');
   const replaced = item.replacedTools.flatMap((tool) => [
     normalize(tool.name),
     ...(tool.aliases ?? []).map(normalize),
   ]);
+  const compactReplaced = replaced.map((value) => value.replace(/ /g, ''));
 
-  if (name === query) total += 200;
-  else if (name.startsWith(query)) total += 120;
-  else if (name.includes(query)) total += 60;
+  if (name === query || compactName === query) total += 200;
+  else if (name.startsWith(query) || compactName.startsWith(query)) total += 120;
+  else if (name.includes(query) || compactName.includes(query)) total += 60;
 
-  if (replaced.includes(query)) total += 100;
+  if (replaced.includes(query) || compactReplaced.includes(query)) total += 100;
 
   return total;
 }
