@@ -10,11 +10,10 @@ export type LicenseGroup = 'open' | 'source-available' | 'free-tier' | 'propriet
 
 export type RankingConfig = {
   weights: RankingWeights;
-  missingFactorRatio: number;
   openness: {
     licenseShare: number;
     selfHostShare: number;
-    licenseScores: Record<LicenseGroup, number>;
+    licenseScores: Record<Exclude<LicenseGroup, 'unknown'>, number>;
     licenseGroups: Record<Exclude<LicenseGroup, 'unknown'>, readonly string[]>;
   };
   activity: {
@@ -39,7 +38,6 @@ export const RANKING_CONFIG: RankingConfig = {
     coverage: 20,
     cost: 10,
   },
-  missingFactorRatio: 0.5,
   openness: {
     licenseShare: 0.7,
     selfHostShare: 0.3,
@@ -48,7 +46,6 @@ export const RANKING_CONFIG: RankingConfig = {
       'source-available': 0.4,
       'free-tier': 0.2,
       proprietary: 0.1,
-      unknown: 0.5,
     },
     licenseGroups: {
       open: [

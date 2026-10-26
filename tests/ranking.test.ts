@@ -37,8 +37,8 @@ function rankingInput(overrides: Partial<RankingInput> = {}): RankingInput {
     license: 'MIT',
     selfHostable: true,
     pricingModel: 'free',
-    tags: ['sync'],
-    replacedTags: ['sync'],
+    capabilities: ['sync'],
+    covers: ['sync'],
     repo: okRepo(),
     asOf: AS_OF,
     ...overrides,
@@ -75,8 +75,8 @@ describe('ranking engine', () => {
         license: 'Free tier',
         selfHostable: false,
         pricingModel: 'freemium',
-        tags: [],
-        replacedTags: ['sync'],
+        capabilities: [],
+        covers: ['sync'],
         repo: okRepo({ stars: 0, pushedAt: isoDaysBefore(2_000), archived: true }),
       }),
     );
@@ -86,16 +86,17 @@ describe('ranking engine', () => {
     expect(result.score).toBeLessThan(20);
   });
 
-  it('returns a per-factor breakdown that sums to the total', () => {
+  it('returns a per-factor breakdown whose points sum exactly to the total', () => {
     for (const input of [
       rankingInput(),
       rankingInput({ license: 'Fair Use', selfHostable: false, pricingModel: 'freemium' }),
       rankingInput({ repo: undefined }),
+      rankingInput({ capabilities: undefined, covers: undefined }),
     ]) {
       const result = scoreAlternative(input);
       const total = result.breakdown.reduce((sum, item) => sum + item.score, 0);
 
-      expect(total).toBeCloseTo(result.score, 10);
+      expect(total).toBe(result.score);
 
       for (const item of result.breakdown) {
         expect(item.ratio).toBeGreaterThanOrEqual(0);
@@ -106,12 +107,15 @@ describe('ranking engine', () => {
     }
   });
 
-  it('uses the weights from the config file', () => {
+  it('uses the config weights directly when every factor is available', () => {
     const result = scoreAlternative(rankingInput());
 
     for (const item of result.breakdown) {
+      expect(item.available).toBe(true);
       expect(item.weight).toBe(RANKING_CONFIG.weights[item.factor]);
     }
+
+    expect(result.breakdown.reduce((sum, item) => sum + item.weight, 0)).toBe(100);
   });
 
   it('is deterministic for fixed inputs', () => {
@@ -145,8 +149,8 @@ describe('ranking engine', () => {
       license: 'MIT',
       selfHostable: true,
       pricingModel: 'freemium',
-      tags: [],
-      replacedTags: ['sync'],
+      capabilities: [],
+      covers: ['sync'],
       repo: okRepo({ stars: 0 }),
     });
     const popular = rankingInput({
@@ -155,8 +159,8 @@ describe('ranking engine', () => {
       license: 'Free tier',
       selfHostable: false,
       pricingModel: 'freemium',
-      tags: [],
-      replacedTags: ['sync'],
+      capabilities: [],
+      covers: ['sync'],
       repo: okRepo({ stars: 50_000 }),
     });
 
@@ -170,19 +174,53 @@ describe('ranking engine', () => {
     expect(tractionOnly.map((item) => item.slug)).toEqual(['popular', 'open-source']);
   });
 
-  it('scores sensibly when repository metadata is missing', () => {
+  it('renormalises the remaining weights when repository metadata is missing', () => {
+    const result = scoreAlternative(rankingInput({ repo: undefined }));
+
+    const activity = factor(result, 'activity');
+    const traction = factor(result, 'traction');
+    const openness = factor(result, 'openness');
+    const coverage = factor(result, 'coverage');
+    const cost = factor(result, 'cost');
+
+    expect(activity.available).toBe(false);
+    expect(traction.available).toBe(false);
+    expect(activity.weight).toBe(0);
+    expect(traction.weight).toBe(0);
+    expect(activity.score).toBe(0);
+    expect(traction.score).toBe(0);
+    expect(activity.reason).toContain('No repository metadata');
+    expect(traction.reason).toContain('No repository metadata');
+
+    for (const item of [openness, coverage, cost]) {
+      expect(item.available).toBe(true);
+    }
+
+    const availableWeight = [openness, coverage, cost].reduce((sum, item) => sum + item.weight, 0);
+    expect(availableWeight).toBeCloseTo(100, 2);
+    expect(openness.weight).toBeCloseTo((25 / 55) * 100, 2);
+    expect(result.score).toBeGreaterThan(99);
+    expect(result.score).toBeLessThanOrEqual(100);
+    expect(result.breakdown.reduce((sum, item) => sum + item.score, 0)).toBe(result.score);
+  });
+
+  it('scores only openness and cost when no repository or capability data exists', () => {
     const result = scoreAlternative(
-      rankingInput({ repo: undefined, tags: ['sync'], replacedTags: ['sync'] }),
+      rankingInput({ repo: undefined, capabilities: undefined, covers: undefined }),
     );
 
-    expect(result.score).toBe(77.5);
-    expect(Number.isFinite(result.score)).toBe(true);
-    expect(result.score).toBeGreaterThanOrEqual(0);
-    expect(result.score).toBeLessThanOrEqual(100);
-    expect(factor(result, 'activity').ratio).toBe(0.5);
-    expect(factor(result, 'traction').ratio).toBe(0.5);
-    expect(factor(result, 'activity').reason).toContain('No repository metadata');
-    expect(factor(result, 'traction').reason).toContain('No repository metadata');
+    expect(factor(result, 'activity').available).toBe(false);
+    expect(factor(result, 'traction').available).toBe(false);
+    expect(factor(result, 'coverage').available).toBe(false);
+
+    const openness = factor(result, 'openness');
+    const cost = factor(result, 'cost');
+    expect(openness.available).toBe(true);
+    expect(cost.available).toBe(true);
+    expect(openness.weight).toBeCloseTo((25 / 35) * 100, 2);
+    expect(cost.weight).toBeCloseTo((10 / 35) * 100, 2);
+    expect(result.score).toBeCloseTo(100, 2);
+    expect(result.breakdown.reduce((sum, item) => sum + item.score, 0)).toBe(result.score);
   });
 
   it('treats failed or skipped repository records as missing metadata', () => {
@@ -192,8 +230,10 @@ describe('ranking engine', () => {
     ] as const) {
       const result = scoreAlternative(rankingInput({ repo }));
 
-      expect(factor(result, 'activity').ratio).toBe(0.5);
-      expect(factor(result, 'traction').ratio).toBe(0.5);
+      expect(factor(result, 'activity').available).toBe(false);
+      expect(factor(result, 'traction').available).toBe(false);
+      expect(factor(result, 'activity').weight).toBe(0);
+      expect(factor(result, 'traction').weight).toBe(0);
     }
   });
 
@@ -245,11 +285,11 @@ describe('ranking engine', () => {
     expect(factor(beyondCap, 'traction').ratio).toBe(1);
   });
 
-  it('scores coverage from curated tags when both sides are present', () => {
+  it('scores coverage from curated capabilities when both sides are present', () => {
     const result = scoreAlternative(
       rankingInput({
-        tags: ['sync', 'Offline', 'plugins'],
-        replacedTags: ['sync', 'offline', 'export', 'plugins'],
+        capabilities: ['sync', 'Offline', 'plugins'],
+        covers: ['sync', 'offline', 'export', 'plugins'],
       }),
     );
 
@@ -258,12 +298,22 @@ describe('ranking engine', () => {
     expect(factor(result, 'coverage').reason).toContain('3 of 4');
   });
 
-  it('falls back to a neutral coverage score when tags are not curated', () => {
-    const noAlternativeTags = scoreAlternative(rankingInput({ tags: undefined }));
-    const noPaidTags = scoreAlternative(rankingInput({ replacedTags: undefined }));
+  it('marks coverage unavailable when capabilities are not curated', () => {
+    const noAlternativeTags = scoreAlternative(rankingInput({ capabilities: undefined }));
+    const noPaidTags = scoreAlternative(rankingInput({ covers: undefined }));
+    const emptyPaidTags = scoreAlternative(rankingInput({ covers: [] }));
 
-    expect(factor(noAlternativeTags, 'coverage').ratio).toBe(0.5);
-    expect(factor(noPaidTags, 'coverage').ratio).toBe(0.5);
+    for (const result of [noAlternativeTags, noPaidTags, emptyPaidTags]) {
+      const coverage = factor(result, 'coverage');
+
+      expect(coverage.available).toBe(false);
+      expect(coverage.weight).toBe(0);
+      expect(coverage.score).toBe(0);
+      expect(coverage.reason).toContain('not enough data');
+    }
+
+    expect(factor(noAlternativeTags, 'coverage').reason).toContain('alternative capabilities');
+    expect(factor(noPaidTags, 'coverage').reason).toContain('paid-tool capabilities');
   });
 
   it('classifies licences for the openness factor', () => {
@@ -275,13 +325,21 @@ describe('ranking engine', () => {
     const proprietary = scoreAlternative(
       rankingInput({ license: 'Proprietary', selfHostable: false }),
     );
-    const unknown = scoreAlternative(rankingInput({ license: 'Custom', selfHostable: false }));
+    const unknownSelfHosted = scoreAlternative(
+      rankingInput({ license: 'Custom', selfHostable: true }),
+    );
+    const unknownClosed = scoreAlternative(
+      rankingInput({ license: 'Custom', selfHostable: false }),
+    );
 
     expect(factor(open, 'openness').score).toBe(25);
     expect(factor(sourceAvailable, 'openness').score).toBe(14.5);
     expect(factor(freeTier, 'openness').score).toBe(3.5);
     expect(factor(proprietary, 'openness').score).toBe(1.75);
-    expect(factor(unknown, 'openness').score).toBe(8.75);
+    expect(factor(unknownSelfHosted, 'openness').available).toBe(true);
+    expect(factor(unknownSelfHosted, 'openness').score).toBe(25);
+    expect(factor(unknownClosed, 'openness').score).toBe(0);
+    expect(factor(unknownClosed, 'openness').reason).toContain('unclassified');
   });
 
   it('scores cost from the pricing model', () => {
@@ -305,13 +363,15 @@ describe('ranking config', () => {
     expect(weights.reduce((sum, weight) => sum + weight, 0)).toBe(100);
   });
 
-  it('keeps every fallback and tuning value inside its usable range', () => {
-    expect(RANKING_CONFIG.missingFactorRatio).toBeGreaterThanOrEqual(0);
-    expect(RANKING_CONFIG.missingFactorRatio).toBeLessThanOrEqual(1);
+  it('keeps every tuning value inside its usable range', () => {
     expect(RANKING_CONFIG.activity.fullCreditWithinDays).toBeLessThan(
       RANKING_CONFIG.activity.zeroCreditAfterDays,
     );
     expect(RANKING_CONFIG.traction.starCap).toBeGreaterThan(1);
     expect(RANKING_CONFIG.openness.licenseShare + RANKING_CONFIG.openness.selfHostShare).toBe(1);
+  });
+
+  it('assigns no fabricated mid-point score to an unclassifiable licence', () => {
+    expect(RANKING_CONFIG.openness.licenseScores).not.toHaveProperty('unknown');
   });
 });

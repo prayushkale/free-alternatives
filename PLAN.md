@@ -207,7 +207,9 @@ without loading the whole list mentally.
   against the paid tool (20), and cost or free-tier completeness (10).
 - Weights live in `src/lib/ranking.config.ts`; no other file hard-codes a weight.
 - Deterministic output with an alphabetical tie-break.
-- Missing stats or tags fall back to a neutral factor score; ranking never fails a build.
+- Missing stats or tags are excluded, the remaining weights renormalise so the total still spans
+  0-100, and the breakdown names the unavailable factors; ranking never fails a build.
+- The build merges `data/alternatives.json` with `data/stats.json` when present; no runtime fetch.
 
 **Exit criteria**
 

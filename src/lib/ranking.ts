@@ -16,16 +16,28 @@ export type RankingInput = {
   license: string;
   selfHostable: boolean;
   pricingModel: PricingModel;
-  tags?: readonly string[];
-  replacedTags?: readonly string[];
+  /**
+   * Curated capability tags for the alternative. Mirrors the optional schema
+   * field added in T-21. Undefined means the tags have not been curated yet.
+   */
+  capabilities?: readonly string[];
+  /**
+   * Curated capability tags for every paid tool this alternative replaces.
+   * Mirrors the optional `covers` field added in T-21.
+   */
+  covers?: readonly string[];
   repo?: RepositoryStats;
   asOf: string;
 };
 
 export type FactorBreakdown = {
   factor: RankingFactor;
+  /** False when the input lacks the data this factor needs. */
+  available: boolean;
+  /** Effective weight after unavailable factors are excluded and the rest renormalise. */
   weight: number;
   ratio: number;
+  /** Earned points. The reported total is the exact sum of these. */
   score: number;
   reason: string;
 };
@@ -37,10 +49,8 @@ export type RankingResult = {
   breakdown: FactorBreakdown[];
 };
 
-type FactorScore = {
-  ratio: number;
-  reason: string;
-};
+type FactorScore =
+  { available: true; ratio: number; reason: string } | { available: false; reason: string };
 
 type OkRepositoryStats = Extract<RepositoryStats, { status: 'ok' }>;
 
@@ -56,23 +66,40 @@ export function scoreAlternative(
     cost: scoreCost(input, config),
   };
 
+  const availableWeight = RANKING_FACTORS.reduce(
+    (total, factor) => total + (factors[factor].available ? config.weights[factor] : 0),
+    0,
+  );
+
   const breakdown = RANKING_FACTORS.map((factor) => {
-    const weight = config.weights[factor];
-    const ratio = clamp01(factors[factor].ratio);
+    const measured = factors[factor];
+
+    if (!measured.available) {
+      return {
+        factor,
+        available: false,
+        weight: 0,
+        ratio: 0,
+        score: 0,
+        reason: measured.reason,
+      };
+    }
+
+    const weight =
+      availableWeight > 0 ? round((config.weights[factor] / availableWeight) * 100, 4) : 0;
+    const ratio = round(clamp01(measured.ratio), 4);
 
     return {
       factor,
+      available: true,
       weight,
-      ratio: round(ratio, 4),
+      ratio,
       score: round(ratio * weight, 2),
-      reason: factors[factor].reason,
+      reason: measured.reason,
     };
   });
 
-  const score = round(
-    breakdown.reduce((total, factor) => total + factor.score, 0),
-    2,
-  );
+  const score = breakdown.reduce((total, factor) => total + factor.score, 0);
 
   return { slug: input.slug, name: input.name, score, breakdown };
 }
@@ -97,12 +124,22 @@ function compareByScoreThenName(left: RankingResult, right: RankingResult): numb
 
 function scoreOpenness(input: RankingInput, config: RankingConfig): FactorScore {
   const group = classifyLicense(input.license, config);
+
+  if (group === 'unknown') {
+    return {
+      available: true,
+      ratio: input.selfHostable ? 1 : 0,
+      reason: `${input.license} licence is unclassified; scored on self-hostability only (not enough data for the licence share)`,
+    };
+  }
+
   const licenseScore = config.openness.licenseScores[group];
   const ratio =
     licenseScore * config.openness.licenseShare +
     (input.selfHostable ? config.openness.selfHostShare : 0);
 
   return {
+    available: true,
     ratio,
     reason: `${input.license} licence (${group}); ${
       input.selfHostable ? 'self-hostable' : 'not self-hostable'
@@ -113,8 +150,8 @@ function scoreOpenness(input: RankingInput, config: RankingConfig): FactorScore 
 function scoreActivity(input: RankingInput, config: RankingConfig): FactorScore {
   if (input.repo?.status !== 'ok') {
     return {
-      ratio: config.missingFactorRatio,
-      reason: 'No repository metadata; neutral activity score',
+      available: false,
+      reason: 'No repository metadata; activity unavailable (not enough data)',
     };
   }
 
@@ -123,8 +160,8 @@ function scoreActivity(input: RankingInput, config: RankingConfig): FactorScore 
 
   if (latest === null || asOf === null) {
     return {
-      ratio: config.missingFactorRatio,
-      reason: 'No comparable activity date; neutral activity score',
+      available: false,
+      reason: 'No comparable repository activity date; activity unavailable (not enough data)',
     };
   }
 
@@ -135,6 +172,7 @@ function scoreActivity(input: RankingInput, config: RankingConfig): FactorScore 
   const daysLabel = Math.round(days);
 
   return {
+    available: true,
     ratio,
     reason: input.repo.archived
       ? `Repository archived; last activity ${daysLabel} day(s) before ${input.asOf}`
@@ -145,8 +183,8 @@ function scoreActivity(input: RankingInput, config: RankingConfig): FactorScore 
 function scoreTraction(input: RankingInput, config: RankingConfig): FactorScore {
   if (input.repo?.status !== 'ok') {
     return {
-      ratio: config.missingFactorRatio,
-      reason: 'No repository metadata; neutral traction score',
+      available: false,
+      reason: 'No repository metadata; traction unavailable (not enough data)',
     };
   }
 
@@ -156,32 +194,34 @@ function scoreTraction(input: RankingInput, config: RankingConfig): FactorScore 
   const ratio = clamp01(scaled) * (archived ? config.traction.archivedMultiplier : 1);
 
   return {
+    available: true,
     ratio,
     reason: `${stars} GitHub stars${archived ? '; archived' : ''}`,
   };
 }
 
 function scoreCoverage(input: RankingInput, config: RankingConfig): FactorScore {
-  const required = uniqueTags(input.replacedTags ?? []);
+  const required = uniqueTags(input.covers ?? []);
 
   if (required.length === 0) {
     return {
-      ratio: config.missingFactorRatio,
-      reason: 'No curated paid-tool tags; neutral coverage score',
+      available: false,
+      reason: 'No curated paid-tool capabilities; coverage unavailable (not enough data)',
     };
   }
 
-  if (input.tags === undefined) {
+  if (input.capabilities === undefined) {
     return {
-      ratio: config.missingFactorRatio,
-      reason: 'No curated alternative tags; neutral coverage score',
+      available: false,
+      reason: 'No curated alternative capabilities; coverage unavailable (not enough data)',
     };
   }
 
-  const owned = new Set(uniqueTags(input.tags));
+  const owned = new Set(uniqueTags(input.capabilities));
   const covered = required.filter((tag) => owned.has(tag));
 
   return {
+    available: true,
     ratio: covered.length / required.length,
     reason: `${covered.length} of ${required.length} curated capability tags covered`,
   };
@@ -189,6 +229,7 @@ function scoreCoverage(input: RankingInput, config: RankingConfig): FactorScore 
 
 function scoreCost(input: RankingInput, config: RankingConfig): FactorScore {
   return {
+    available: true,
     ratio: config.cost.pricingModelScores[input.pricingModel],
     reason: `${input.pricingModel} pricing model`,
   };
