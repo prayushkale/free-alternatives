@@ -1,10 +1,9 @@
-import { catalog } from './catalog';
-import type { Alternative } from './schema';
+import { alternativeEntries, type CatalogEntry } from './catalog';
 
 export function toolStaticParams(): Array<{ slug: string }> {
-  return catalog.items.map((item) => ({ slug: item.slug }));
+  return alternativeEntries.map((item) => ({ slug: item.slug }));
 }
 
-export function findAlternative(slug: string): Alternative | undefined {
-  return catalog.items.find((item) => item.slug === slug);
+export function findAlternative(slug: string): CatalogEntry | undefined {
+  return alternativeEntries.find((item) => item.slug === slug);
 }

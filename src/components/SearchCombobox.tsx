@@ -207,10 +207,10 @@ export default function SearchCombobox({
                   }}
                 >
                   <span className={styles.optionName}>{item.name}</span>
-                  <span className={styles.optionTagline}>{item.tagline}</span>
+                  <span className={styles.optionTagline}>{item.description}</span>
                   <span className={styles.optionMeta}>
                     {item.category} · {item.license} · replaces{' '}
-                    {item.replaces.map((replacement) => replacement.name).join(', ')}
+                    {item.replacedTools.map((paidTool) => paidTool.name).join(', ')}
                   </span>
                 </a>
               ))}

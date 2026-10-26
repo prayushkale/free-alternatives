@@ -51,12 +51,15 @@ script. It receives no cookies, analytics, or third-party requests.
 
 ### Curated catalog
 
-`data/alternatives.json` is the canonical, human-edited data source. Its shape is defined once in
-`src/lib/schema.ts` with Zod and reused by tests and the build.
+`data/alternatives.json` is the canonical, human-edited data source. It holds two linked
+collections, `paidTools` and `alternatives`, and its shape is defined once in `src/lib/schema.ts`
+with Zod and reused by tests and the build. The schema also enforces the cross-references and the
+required `sourceUrl` and `verifiedAt` provenance fields on every alternative.
 
 `src/lib/catalog.ts` imports the JSON, parses it at module initialisation, and exports typed
-helpers. Because the parse happens during the build, invalid data fails the build instead of
-producing a page with missing fields. That failure is intentional.
+helpers plus a resolved view in which each alternative carries its derived category and full
+paid-tool records. Because the parse happens during the build, invalid data fails the build instead
+of producing a page with missing fields. That failure is intentional.
 
 Future detail pages derive their routes from the same parsed catalog, so a catalog entry cannot
 silently lack a page.
@@ -73,9 +76,9 @@ hand-edited. It contains only machine-checkable repository metadata keyed by slu
 - a top-level `fetchedAt` timestamp
 - per-slug errors for repositories that could not be read
 
-Editorial fields — name, tagline, price, licence label, category — are never written by the refresh.
-Prices and licences are reviewed by hand because a machine cannot decide whether a price is still
-the vendor's public list price.
+Editorial fields — name, description, vendor, price, licence label, category — are never written by
+the refresh. Prices and licences are reviewed by hand because a machine cannot decide whether a
+price is still the vendor's public list price.
 
 ### Merge at build time
 
@@ -126,8 +129,8 @@ static files that can move to another free host without a code change.
 
 Search is a build-time index plus a browser-side filter:
 
-1. The build normalises each catalog entry into a token list: name, tagline, category, platforms,
-   licence, and every replacement name.
+1. The build normalises each catalog entry into a token list: name, description, category,
+   platforms, licence, and every replacement name.
 2. The index is emitted as a small static asset or inlined into the page.
 3. A plain ES module filters the rendered rows and synchronises `?q=`, `?category=`, and
    `?platform=`.

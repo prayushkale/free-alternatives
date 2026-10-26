@@ -1,5 +1,11 @@
 import catalogData from '../../data/alternatives.json';
-import { catalogSchema, type Catalog } from './schema';
+import {
+  catalogSchema,
+  type Alternative,
+  type Catalog,
+  type Category,
+  type PaidTool,
+} from './schema';
 
 export function loadCatalog(): Catalog {
   return catalogSchema.parse(catalogData);
@@ -7,12 +13,40 @@ export function loadCatalog(): Catalog {
 
 export const catalog = loadCatalog();
 
+const paidToolsBySlug = new Map(catalog.paidTools.map((tool) => [tool.slug, tool]));
+
+export type CatalogEntry = Alternative & {
+  category: Category;
+  replacedTools: PaidTool[];
+};
+
+function resolveAlternative(alternative: Alternative): CatalogEntry {
+  const replacedTools = alternative.replaces.map((slug) => {
+    const paidTool = paidToolsBySlug.get(slug);
+
+    if (!paidTool) {
+      throw new Error(`Unknown paid tool "${slug}" in alternative "${alternative.slug}"`);
+    }
+
+    return paidTool;
+  });
+  const [primary] = replacedTools;
+
+  if (!primary) {
+    throw new Error(`Alternative "${alternative.slug}" does not replace a paid tool`);
+  }
+
+  return { ...alternative, category: primary.category, replacedTools };
+}
+
+export const alternativeEntries = catalog.alternatives.map(resolveAlternative);
+
 export function featuredAlternatives(limit = 4) {
-  return catalog.items.filter((item) => item.featured).slice(0, limit);
+  return alternativeEntries.filter((item) => item.featured).slice(0, limit);
 }
 
 export function sortedAlternatives() {
-  return [...catalog.items].sort((a, b) =>
+  return [...alternativeEntries].sort((a, b) =>
     a.name.localeCompare(b.name, 'en', { sensitivity: 'base' }),
   );
 }
@@ -22,7 +56,7 @@ export type CategorySummary = { name: string; count: number };
 export function categorySummary(): CategorySummary[] {
   const counts = new Map<string, number>();
 
-  for (const item of catalog.items) {
+  for (const item of alternativeEntries) {
     counts.set(item.category, (counts.get(item.category) ?? 0) + 1);
   }
 

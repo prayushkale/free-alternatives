@@ -127,30 +127,57 @@ docs/CI.md                 Workflow jobs, dependency caches, required checks
 The only hand-edited data file is `data/alternatives.json`. It is parsed by
 `src/lib/schema.ts` in tests and at build time. Invalid data fails the build.
 
+The file has two linked collections: `paidTools` (the products being replaced) and `alternatives`
+(the free tools that replace them). An alternative points at one or more paid tools by slug.
+
 Root shape:
 
 ```json
 {
-  "schemaVersion": 1,
-  "updatedAt": "2026-10-24",
-  "items": []
+  "schemaVersion": 2,
+  "updatedAt": "2026-10-26",
+  "paidTools": [],
+  "alternatives": []
 }
 ```
 
-Each item:
+### Paid tools
 
-| Field       | Type              | Rules                                                                                    |
-| ----------- | ----------------- | ---------------------------------------------------------------------------------------- |
-| `slug`      | string            | Lowercase kebab-case derived from `name`; stable forever, because it becomes `/t/<slug>` |
-| `name`      | string            | 1–60 characters, the free tool's name                                                    |
-| `tagline`   | string            | 20–140 characters; what it does, not how free it is                                      |
-| `url`       | string            | Absolute https URL to the project's official site                                        |
-| `repo`      | string, optional  | Absolute https URL to the source repository; used by the M4 refresh                      |
-| `category`  | enum              | One of the closed list below                                                             |
-| `license`   | string            | SPDX identifier when one exists, otherwise a short plain label such as `Free tier`       |
-| `platforms` | enum[]            | At least one value from the closed list below                                            |
-| `replaces`  | object[]          | At least one `{ "name": string, "price": string }`                                       |
-| `featured`  | boolean, optional | Defaults to `false`; the hero uses the first four featured items in file order           |
+One record per paid product. Reuse the record when several alternatives replace the same product.
+
+| Field         | Type     | Rules                                               |
+| ------------- | -------- | --------------------------------------------------- |
+| `slug`        | string   | Kebab-case, unique among paid tools                 |
+| `name`        | string   | 1–80 characters, unique among paid tools            |
+| `aliases`     | string[] | Short names people search for; may be empty         |
+| `category`    | enum     | One of the closed list below                        |
+| `vendor`      | string   | 1–80 characters; the company that sells the product |
+| `pricing`     | object   | `{ "amount": "<list price>", "currency": "USD" }`   |
+| `description` | string   | 20–200 characters; what the paid product does       |
+
+### Alternatives
+
+The free or open-source tool. Its slug becomes the static route `/t/<slug>`.
+
+| Field          | Type              | Rules                                                                   |
+| -------------- | ----------------- | ----------------------------------------------------------------------- |
+| `slug`         | string            | Kebab-case derived from `name`; permanent once published                |
+| `name`         | string            | 1–60 characters, unique among alternatives                              |
+| `website`      | string            | Absolute https URL to the project's official site                       |
+| `repo`         | string, optional  | Absolute https URL to the source repository                             |
+| `license`      | string            | SPDX identifier, or a short label such as `Free tier`                   |
+| `platforms`    | enum[]            | At least one value from the closed list below                           |
+| `selfHostable` | boolean           | `true` when the user can host it themselves                             |
+| `pricingModel` | enum              | `free`, `freemium`, `open-core`, or `paid-support`                      |
+| `language`     | string            | Primary implementation language, or `Proprietary` when source is closed |
+| `description`  | string            | 20–280 characters; what the tool does, not how free it is               |
+| `sourceUrl`    | string            | Absolute https URL where the entry was verified                         |
+| `verifiedAt`   | string            | ISO date (`YYYY-MM-DD`) the source was last checked                     |
+| `replaces`     | string[]          | At least one paid-tool slug; no duplicates                              |
+| `featured`     | boolean, optional | Defaults to `false`; the hero uses the first four featured alternatives |
+
+The alternative's displayed category is derived from the paid tools it replaces, so all entries in
+`replaces` must share one category.
 
 Categories (closed list in `src/lib/schema.ts`):
 
@@ -161,22 +188,45 @@ Platforms (closed list):
 
 `web`, `macos`, `windows`, `linux`, `ios`, `android`, `self-hosted`.
 
+Pricing models (closed list): `free`, `freemium`, `open-core`, `paid-support`.
+
+### Adding or editing a tool
+
+1. Add or reuse a paid tool in `paidTools`. Reuse the existing record when the product is already in
+   the catalog; edit its price only when the vendor's public list price changed.
+2. Add the alternative in `alternatives`. Set `replaces` to the paid tool's slug, and list every
+   product it replaces.
+3. Set `sourceUrl` to the page where you checked the licence, platforms, and self-hosting facts.
+   Set `verifiedAt` to the date you checked them.
+4. Set `updatedAt` to the date of the edit (`YYYY-MM-DD`).
+5. Run `npm run data:validate`, then `npm test` (or the full `npm run verify`).
+
+When you edit an existing entry, update `verifiedAt` only after re-checking its source. Do not bump
+the date just because the file changed.
+
 Data rules:
 
-- **Slugs are permanent.** Create them from the name (`DaVinci Resolve` → `davinci-resolve`). Never
-  reuse or rename a published slug.
-- **No duplicates.** Slug, name, and URL must be unique across the catalog; the schema enforces it.
-- **At least one replacement.** The whole point of an entry is the paid product it replaces.
+- **Slugs are permanent.** Alternative slugs become URLs; never reuse or rename a published one.
+  Create slugs from the name (`DaVinci Resolve` → `davinci-resolve`).
+- **No duplicates.** Slugs, names, and alternative websites are unique within their collection; the
+  schema enforces it.
+- **Every reference resolves.** Every `replaces` slug must exist in `paidTools`, and every paid tool
+  must be replaced by at least one alternative.
+- **One category per alternative.** Every paid tool an alternative replaces must share one category.
+- **Provenance is required.** Every alternative needs `sourceUrl` and `verifiedAt`; the schema
+  rejects an entry without them.
 - **Price format.** USD list prices, one of: `$16/mo`, `$10/user/mo`, `$10/seat/mo`,
   `from $109/mo`, `from $249.95`, `from $4,000`. Use `from` when tiers vary. Do not invent a price;
   use the vendor's public list price. Editorial prices are reviewed by hand, not refreshed.
 - **Licence format.** Use an SPDX identifier (`MIT`, `AGPL-3.0`, `MPL-2.0`, `GPL-3.0`) whenever one
   exists. Use `Free tier` only for a proprietary product with a genuinely free tier.
-- **Featured.** Keep at least four featured items so the hero ledger is populated; four to six is
-  the intended range.
+- **Language.** Use the project's primary implementation language. Use `Proprietary` when the
+  source is not published.
+- **Featured.** Keep at least four featured alternatives so the hero ledger is populated; four to
+  six is the intended range.
 - **Dates.** Set `updatedAt` to the date of the edit (`YYYY-MM-DD`).
-- **Schema changes.** If you add or rename a field, bump `schemaVersion`, update this table, update
-  `tests/`, and update the README example.
+- **Schema changes.** If you add or rename a field, bump `schemaVersion`, update these tables,
+  update `tests/`, and update the README example.
 - **Adding a category.** Add it to `CATEGORIES` in `src/lib/schema.ts`, add it to this document, and
   run `npm run data:validate`. Do not add a one-off category for a single entry.
 - **Generated data.** Never hand-edit `data/stats.json` or anything in `out/`. Those are outputs.

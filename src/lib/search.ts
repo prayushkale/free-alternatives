@@ -3,11 +3,11 @@ export const MAX_SUGGESTIONS = 8;
 export type SearchItem = {
   slug: string;
   name: string;
-  tagline: string;
+  description: string;
   category: string;
   license: string;
   platforms: readonly string[];
-  replaces: readonly { name: string }[];
+  replacedTools: readonly { name: string }[];
 };
 
 export function normalize(value: string): string {
@@ -20,11 +20,11 @@ export function normalize(value: string): string {
 
 function scoreItem(item: SearchItem, tokens: string[], query: string): number {
   const name = normalize(item.name);
-  const tagline = normalize(item.tagline);
+  const description = normalize(item.description);
   const category = normalize(item.category);
-  const replaced = item.replaces.map((replacement) => normalize(replacement.name));
+  const replaced = item.replacedTools.map((tool) => normalize(tool.name));
   const other = [
-    tagline,
+    description,
     category,
     normalize(item.license),
     normalize(item.platforms.join(' ')),
@@ -42,7 +42,7 @@ function scoreItem(item: SearchItem, tokens: string[], query: string): number {
   if (replaced.includes(query)) return 60;
   if (replaced.some((replacement) => replacement.includes(query))) return 50;
   if (category === query) return 40;
-  if (tagline.includes(query)) return 30;
+  if (description.includes(query)) return 30;
   if (other.includes(query)) return 20;
 
   return 10;

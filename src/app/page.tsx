@@ -1,5 +1,6 @@
 import SearchCombobox from '@/components/SearchCombobox';
 import {
+  alternativeEntries,
   catalog,
   categorySummary,
   featuredAlternatives,
@@ -16,12 +17,12 @@ export default function HomePage() {
   const popularTools = featured.map((item) => ({
     slug: item.slug,
     name: item.name,
-    replaces: item.replaces[0]?.name ?? '',
+    replaces: item.replacedTools[0]?.name ?? '',
   }));
   const popularSearches = [
     ...new Set(
       featured
-        .map((item) => item.replaces[0]?.name)
+        .map((item) => item.replacedTools[0]?.name)
         .filter((name): name is string => Boolean(name)),
     ),
   ];
@@ -40,15 +41,15 @@ export default function HomePage() {
           </p>
 
           <SearchCombobox
-            items={catalog.items}
+            items={alternativeEntries}
             popularSearches={popularSearches}
             popularTools={popularTools}
             categories={categories}
           />
 
           <p className={styles.heroNote}>
-            {catalog.items.length} tools, reviewed by hand. No accounts, no tracking, no affiliate
-            links.
+            {alternativeEntries.length} tools, reviewed by hand. No accounts, no tracking, no
+            affiliate links.
           </p>
         </div>
       </section>
@@ -74,17 +75,17 @@ export default function HomePage() {
               </thead>
               <tbody>
                 {featured.map((item) => {
-                  const paid = item.replaces[0];
+                  const paid = item.replacedTools[0];
                   if (!paid) return null;
 
                   return (
                     <tr key={item.slug}>
                       <td className={styles.ledgerPaid}>
                         <span className="strike">{paid.name}</span>
-                        <span className="price">{paid.price}</span>
+                        <span className="price">{paid.pricing.amount}</span>
                       </td>
                       <td className={styles.ledgerFree}>
-                        <a href={item.url}>{item.name}</a>
+                        <a href={item.website}>{item.name}</a>
                         <span className={styles.ledgerLicense}>{item.license}</span>
                       </td>
                     </tr>
@@ -108,7 +109,7 @@ export default function HomePage() {
               <h2 className={styles.sectionHeadTitle}>Replacements, not trials.</h2>
             </div>
             <p className={styles.sectionHeadMeta}>
-              {catalog.items.length} tools / {categories.length} categories
+              {alternativeEntries.length} tools / {categories.length} categories
             </p>
           </header>
 
@@ -123,9 +124,9 @@ export default function HomePage() {
               <li className={styles.catalogRow} key={item.slug}>
                 <div>
                   <h3 className={styles.catalogRowName}>
-                    <a href={item.url}>{item.name}</a>
+                    <a href={item.website}>{item.name}</a>
                   </h3>
-                  <p className={styles.catalogRowTagline}>{item.tagline}</p>
+                  <p className={styles.catalogRowTagline}>{item.description}</p>
                 </div>
                 <div className={styles.catalogRowMeta}>
                   <span className="tag">{item.category}</span>
@@ -135,10 +136,10 @@ export default function HomePage() {
                 </div>
                 <div className={styles.catalogRowReplaces}>
                   <p className={styles.catalogRowLabel}>Replaces</p>
-                  {item.replaces.map((replacement) => (
-                    <p className={styles.catalogRowReplacement} key={replacement.name}>
-                      <span className="strike">{replacement.name}</span>
-                      <span className="price">{replacement.price}</span>
+                  {item.replacedTools.map((paidTool) => (
+                    <p className={styles.catalogRowReplacement} key={paidTool.slug}>
+                      <span className="strike">{paidTool.name}</span>
+                      <span className="price">{paidTool.pricing.amount}</span>
                     </p>
                   ))}
                 </div>

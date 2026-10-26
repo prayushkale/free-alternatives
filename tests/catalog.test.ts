@@ -1,9 +1,40 @@
 import { readFileSync } from 'node:fs';
-import { describe, expect, it } from 'vitest';
-import { catalogSchema } from '../src/lib/schema';
+import { describe, expect, expectTypeOf, it } from 'vitest';
+import { catalogSchema, type Alternative, type Catalog, type PaidTool } from '../src/lib/schema';
 
 const catalogFile = new URL('../data/alternatives.json', import.meta.url);
 const raw: unknown = JSON.parse(readFileSync(catalogFile, 'utf8'));
+
+type RawCatalog = {
+  schemaVersion: number;
+  updatedAt: string;
+  paidTools: Array<Record<string, unknown>>;
+  alternatives: Array<Record<string, unknown>>;
+};
+
+function cloneCatalog(): RawCatalog {
+  return structuredClone(raw) as RawCatalog;
+}
+
+function firstAlternative(catalog: RawCatalog): Record<string, unknown> {
+  const alternative = catalog.alternatives[0];
+
+  if (!alternative) {
+    throw new Error('Fixture has no alternatives');
+  }
+
+  return alternative;
+}
+
+function firstPaidTool(catalog: RawCatalog): Record<string, unknown> {
+  const paidTool = catalog.paidTools[0];
+
+  if (!paidTool) {
+    throw new Error('Fixture has no paid tools');
+  }
+
+  return paidTool;
+}
 
 describe('catalog data', () => {
   it('matches the schema', () => {
@@ -18,32 +49,146 @@ describe('catalog data', () => {
 
   const catalog = catalogSchema.parse(raw);
 
-  it('uses a slug derived from the tool name', () => {
-    for (const item of catalog.items) {
-      const derived = item.name
+  it('uses a slug derived from the alternative name', () => {
+    for (const alternative of catalog.alternatives) {
+      const derived = alternative.name
         .toLowerCase()
         .replace(/&/g, 'and')
         .replace(/[^a-z0-9]+/g, '-')
         .replace(/^-|-$/g, '');
 
-      expect(item.slug, `${item.name} should use the slug "${derived}"`).toBe(derived);
+      expect(alternative.slug, `${alternative.name} should use the slug "${derived}"`).toBe(
+        derived,
+      );
     }
   });
 
-  it('cross-references at least four featured tools for the home page', () => {
-    expect(catalog.items.filter((item) => item.featured).length).toBeGreaterThanOrEqual(4);
+  it('cross-references at least four featured alternatives for the home page', () => {
+    expect(
+      catalog.alternatives.filter((alternative) => alternative.featured).length,
+    ).toBeGreaterThanOrEqual(4);
   });
 
-  it('gives every entry at least one paid product it replaces', () => {
-    for (const item of catalog.items) {
-      expect(item.replaces.length, item.name).toBeGreaterThan(0);
+  it('requires a source URL and verified date for every alternative', () => {
+    for (const alternative of catalog.alternatives) {
+      expect(alternative.sourceUrl, alternative.name).toMatch(/^https:\/\//);
+      expect(alternative.verifiedAt, alternative.name).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    }
+  });
+
+  it('links every alternative to at least one existing paid tool', () => {
+    const paidSlugs = new Set(catalog.paidTools.map((paidTool) => paidTool.slug));
+
+    for (const alternative of catalog.alternatives) {
+      expect(alternative.replaces.length, alternative.name).toBeGreaterThan(0);
+
+      for (const slug of alternative.replaces) {
+        expect(paidSlugs.has(slug), `${alternative.name} references unknown tool "${slug}"`).toBe(
+          true,
+        );
+      }
+    }
+  });
+
+  it('gives every paid tool at least one alternative', () => {
+    const referenced = new Set(catalog.alternatives.flatMap((alternative) => alternative.replaces));
+
+    for (const paidTool of catalog.paidTools) {
+      expect(referenced.has(paidTool.slug), paidTool.name).toBe(true);
     }
   });
 
   it('never lists a tool as replacing itself', () => {
-    for (const item of catalog.items) {
-      const replacements = item.replaces.map((replacement) => replacement.name.toLowerCase());
-      expect(replacements, item.name).not.toContain(item.name.toLowerCase());
+    const paidNames = new Map(
+      catalog.paidTools.map((paidTool) => [paidTool.slug, paidTool.name.toLowerCase()]),
+    );
+
+    for (const alternative of catalog.alternatives) {
+      for (const slug of alternative.replaces) {
+        expect(paidNames.get(slug), alternative.name).not.toBe(alternative.name.toLowerCase());
+      }
     }
+  });
+});
+
+describe('catalog types', () => {
+  it('exposes every required field through the inferred types', () => {
+    expectTypeOf<Alternative['sourceUrl']>().toEqualTypeOf<string>();
+    expectTypeOf<Alternative['verifiedAt']>().toEqualTypeOf<string>();
+    expectTypeOf<PaidTool['pricing']>().toEqualTypeOf<{ amount: string; currency: 'USD' }>();
+    expectTypeOf<Catalog['paidTools']>().toEqualTypeOf<PaidTool[]>();
+    expectTypeOf<Catalog['alternatives']>().toEqualTypeOf<Alternative[]>();
+  });
+});
+
+describe('catalog schema', () => {
+  it('rejects an alternative missing its source URL', () => {
+    const data = cloneCatalog();
+    Reflect.deleteProperty(firstAlternative(data), 'sourceUrl');
+
+    const result = catalogSchema.safeParse(data);
+
+    expect(result.success).toBe(false);
+
+    if (!result.success) {
+      const paths = result.error.issues.map((issue) => issue.path.join('.'));
+      expect(paths).toContain('alternatives.0.sourceUrl');
+    }
+  });
+
+  it('rejects an alternative missing its verified date', () => {
+    const data = cloneCatalog();
+    Reflect.deleteProperty(firstAlternative(data), 'verifiedAt');
+
+    const result = catalogSchema.safeParse(data);
+
+    expect(result.success).toBe(false);
+
+    if (!result.success) {
+      const paths = result.error.issues.map((issue) => issue.path.join('.'));
+      expect(paths).toContain('alternatives.0.verifiedAt');
+    }
+  });
+
+  it('rejects a paid tool missing its pricing', () => {
+    const data = cloneCatalog();
+    Reflect.deleteProperty(firstPaidTool(data), 'pricing');
+
+    const result = catalogSchema.safeParse(data);
+
+    expect(result.success).toBe(false);
+
+    if (!result.success) {
+      const paths = result.error.issues.map((issue) => issue.path.join('.'));
+      expect(paths).toContain('paidTools.0.pricing');
+    }
+  });
+
+  it('rejects a reference to a paid tool that does not exist', () => {
+    const data = cloneCatalog();
+    firstAlternative(data).replaces = ['not-a-real-paid-tool'];
+
+    expect(catalogSchema.safeParse(data).success).toBe(false);
+  });
+
+  it('rejects a duplicate slug', () => {
+    const data = cloneCatalog();
+    const first = firstPaidTool(data);
+    const second = data.paidTools[1];
+
+    if (!second) {
+      throw new Error('Fixture needs at least two paid tools');
+    }
+
+    second.slug = first.slug;
+
+    expect(catalogSchema.safeParse(data).success).toBe(false);
+  });
+
+  it('rejects an unknown field so a typo cannot pass silently', () => {
+    const data = cloneCatalog();
+    firstAlternative(data).sourceURL = 'https://example.com';
+
+    expect(catalogSchema.safeParse(data).success).toBe(false);
   });
 });

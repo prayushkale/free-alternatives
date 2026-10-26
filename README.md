@@ -106,31 +106,55 @@ details and the branch protection setup.
 
 ## Editing the catalog
 
-The only hand-edited data file is `data/alternatives.json`. It is validated against
-`src/lib/schema.ts` during tests and at build time.
+The only hand-edited data file is `data/alternatives.json`. It contains two linked collections —
+`paidTools` (the products being replaced) and `alternatives` (the free tools that replace them) — and
+is validated against `src/lib/schema.ts` during tests and at build time.
 
-A minimal entry:
+A minimal pair:
 
 ```json
 {
-  "slug": "penpot",
-  "name": "Penpot",
-  "tagline": "Open-source design and prototyping for product teams.",
-  "url": "https://penpot.app",
-  "repo": "https://github.com/penpot/penpot",
-  "category": "design",
-  "license": "MPL-2.0",
-  "platforms": ["web", "self-hosted"],
-  "replaces": [{ "name": "Figma Professional", "price": "$16/mo" }],
-  "featured": true
+  "schemaVersion": 2,
+  "updatedAt": "2026-10-26",
+  "paidTools": [
+    {
+      "slug": "figma-professional",
+      "name": "Figma Professional",
+      "aliases": ["Figma"],
+      "category": "design",
+      "vendor": "Figma",
+      "pricing": { "amount": "$16/mo", "currency": "USD" },
+      "description": "Collaborative interface design and prototyping for product teams."
+    }
+  ],
+  "alternatives": [
+    {
+      "slug": "penpot",
+      "name": "Penpot",
+      "website": "https://penpot.app",
+      "repo": "https://github.com/penpot/penpot",
+      "license": "MPL-2.0",
+      "platforms": ["web", "self-hosted"],
+      "selfHostable": true,
+      "pricingModel": "open-core",
+      "language": "Clojure",
+      "description": "Open-source design and prototyping for product teams.",
+      "sourceUrl": "https://github.com/penpot/penpot",
+      "verifiedAt": "2026-10-24",
+      "replaces": ["figma-professional"],
+      "featured": true
+    }
+  ]
 }
 ```
 
 Rules:
 
 - `slug` is lowercase kebab-case derived from the name, and never changes once published.
-- `tagline` is 20–140 characters and describes what the tool does, not how free it is.
-- At least one entry in `replaces` is required; prices use the format defined in `AGENTS.md`.
+- Every alternative points at one or more existing `paidTools` slugs, and every paid tool is replaced
+  by at least one alternative.
+- `selfHostable`, `pricingModel`, and `language` describe the free tool itself.
+- `sourceUrl` and `verifiedAt` are required provenance on every alternative.
 - `category` and `platforms` come from the closed lists in `src/lib/schema.ts`.
 - Set `updatedAt` to the date of the edit, then run `npm run data:validate`.
 
