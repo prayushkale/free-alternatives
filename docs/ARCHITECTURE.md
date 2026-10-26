@@ -325,10 +325,11 @@ invents a mid-scale value for input it does not have.
 Archived repositories are capped at 25% of activity and 50% of traction. Ties break by name and then
 by slug, so the order is stable.
 
-Coverage is live in the committed catalog. Activity and traction stay provisional until
-`data/stats.json` covers every repository; until then those two factors are unavailable for entries
-without metadata and the score reduces to the curated signals that do exist. That is expected, not a
-bug: a ranking that shows only what it measured beats one padded with a constant.
+Coverage is live in the committed catalog. Activity and traction are live for the GitHub-hosted
+entries in the committed `data/stats.json`; they stay unavailable for entries whose repository is not
+on GitHub or that have no repository URL, and those scores reduce to the curated signals that do
+exist. That is expected, not a bug: a ranking that shows only what it measured beats one padded with
+a constant.
 
 Stars are a traction signal, not a fitness signal: the cap and the other four factors keep a popular
 but closed or stale project from outranking an open, maintained one. `data/stats.json` is optional;
