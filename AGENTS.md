@@ -93,7 +93,9 @@ smoke spec in headless Chromium. Install the browser once per machine (and in CI
 
 `.github/workflows/refresh.yml` runs the refresh daily at 06:00 UTC and on `workflow_dispatch`,
 using only the workflow's `GITHUB_TOKEN`. It validates the result before committing and commits
-`data/stats.json` only when it changed.
+`data/stats.json` only when it changed. A changed commit on `main` then dispatches `deploy.yml`,
+because a push made with the workflow token cannot start a `push`-triggered workflow; the
+`workflow_dispatch` trigger is exempt from that rule.
 
 `.github/workflows/ci.yml` runs the gate on every pull request and on pushes to `main` and `dev`: a
 `verify` job (lint, typecheck, catalog validation, catalog quality, unit tests, build) and an `e2e`

@@ -59,6 +59,16 @@ describe('refresh workflow', () => {
     expect(workflow).toContain('git commit -m "chore(data): refresh catalog metadata"');
   });
 
+  it('triggers the production deploy after a changed commit via an exempt dispatch', () => {
+    expect(workflow).toMatch(/^\s{2}actions:\s*write\s*$/m);
+    expect(workflow).toContain("steps.commit.outputs.changed == 'true'");
+    expect(workflow).toContain("github.ref == 'refs/heads/main'");
+    expect(workflow).toContain('gh workflow run deploy.yml --ref main');
+    expect(workflow.indexOf('git push')).toBeLessThan(
+      workflow.indexOf('gh workflow run deploy.yml'),
+    );
+  });
+
   it('fails loudly instead of ignoring errors', () => {
     expect(workflow).not.toMatch(/continue-on-error:\s*true/);
     expect(workflow).not.toMatch(/\|\|\s*true/);

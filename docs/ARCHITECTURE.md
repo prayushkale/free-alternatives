@@ -353,9 +353,10 @@ validation logic, and `src/lib/stats.ts` defines the stats shape. The scheduled 
 6. Runs `npm run data:validate`, then commits `data/stats.json` only when it changed, using the
    workflow bot identity.
 7. GitHub does not start `push`-triggered workflows for a commit pushed with the workflow's
-   `GITHUB_TOKEN`, so `ci.yml` and `deploy.yml` do not run for this commit. The refreshed stats
-   reach the deployed site on the next human push to `main` or a manual deploy. Wiring an explicit
-   deploy trigger belongs to the milestone that renders the stats (M5).
+   `GITHUB_TOKEN`, so `ci.yml` and `deploy.yml` do not run for the push itself. When the commit
+   changed the file on `main`, the workflow dispatches `deploy.yml` with `gh workflow run` using the
+   same token; `workflow_dispatch` is exempt from that recursion rule, so the deploy starts against
+   the new `main` head and publishes the refreshed stats. A no-op run dispatches nothing.
 
 Failure rules:
 
@@ -388,6 +389,8 @@ Cloudflare Pages free tier hosts the static export at
   the same command built, so the gate and the published artifact cannot diverge.
 - Production deploys from `main`; pull requests get branch-alias preview URLs and a comment on the
   pull request. Fork pull requests skip the deploy because they do not receive repository secrets.
+- Production also deploys on a `workflow_dispatch` on `main`, which is how the refresh workflow
+  publishes a stats commit that its own `GITHUB_TOKEN` cannot turn into a `push` run.
 - `wrangler.toml` records the Pages project name and output directory. Credentials come from the
   `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` repository secrets and are never committed.
 - HTTPS is terminated at Cloudflare's edge with an automatically managed certificate. The custom

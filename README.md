@@ -236,9 +236,9 @@ Machine-checkable repository metadata is refreshed on a schedule by
 4. The workflow validates the generated file, then commits only when `data/stats.json` changed. A
    run that finds identical metadata leaves the file untouched, so there is no daily no-op commit.
 5. The build and the deployed site read the committed JSON files only; they never fetch metadata
-   from the network. Merging the stats into pages arrives with ranking in M5. GitHub does not start
-   `push`-triggered workflows for a commit pushed with the workflow's `GITHUB_TOKEN`, so refreshed
-   stats reach the deployed site on the next push to `main`.
+   from the network. GitHub does not start `push`-triggered workflows for a commit pushed with the
+   workflow's `GITHUB_TOKEN`, so after a changed commit the workflow dispatches `deploy.yml`
+   explicitly; `workflow_dispatch` is exempt from that rule and publishes the refreshed stats.
 
 The refresh only reads `data/alternatives.json`; it never writes an editorial description, price,
 or licence label. If a rate limit, authentication failure, malformed payload, or a run in which every
