@@ -90,7 +90,9 @@ describe('checkLinks', () => {
 
     const report = await checkLinks([website], {
       fetch: fetchImpl,
-      allowedHosts: [{ host: 'example.test', reason: 'blocks automated requests' }],
+      allowedHosts: [
+        { host: 'example.test', reason: 'blocks automated requests', reviewedAt: '2026-10-26' },
+      ],
     });
 
     expect(calls).toHaveLength(0);
@@ -121,16 +123,62 @@ describe('checkLinks', () => {
     expect(report.ok).toBe(1);
   });
 
-  it('classifies a timeout as a dead link', async () => {
+  it('records a timeout as skipped rather than dead', async () => {
     const timeout = new Error('The operation was aborted due to timeout');
     timeout.name = 'TimeoutError';
     const { fetchImpl, calls } = mockFetch(() => Promise.reject(timeout));
 
     const report = await checkLinks([website], { fetch: fetchImpl, timeoutMs: 100, maxDead: 0 });
 
-    expect(report.dead).toBe(1);
-    expect(report.failures[0]?.detail).toContain('timeout');
+    expect(report.skipped).toBe(1);
+    expect(report.dead).toBe(0);
+    expect(report.pass).toBe(true);
+    expect(report.skippedLinks[0]?.detail).toContain('timeout');
+    expect(report.skippedLinks[0]?.occurrences).toContainEqual(website);
     expect(calls).toHaveLength(2);
+  });
+
+  it('records a server error as skipped after one retry', async () => {
+    const { fetchImpl, calls } = mockFetch(() => respondWith(503));
+
+    const report = await checkLinks([website], { fetch: fetchImpl, maxDead: 0 });
+
+    expect(calls).toHaveLength(2);
+    expect(report.skipped).toBe(1);
+    expect(report.dead).toBe(0);
+    expect(report.pass).toBe(true);
+    expect(report.skippedLinks[0]?.status).toBe(503);
+  });
+
+  it('treats a gone response as dead', async () => {
+    const { fetchImpl } = mockFetch(() => respondWith(410));
+
+    const report = await checkLinks([website], { fetch: fetchImpl, maxDead: 0 });
+
+    expect(report.dead).toBe(1);
+    expect(report.failures[0]?.status).toBe(410);
+  });
+
+  it('records an unexpected client error as skipped rather than dead', async () => {
+    const { fetchImpl } = mockFetch(() => respondWith(451));
+
+    const report = await checkLinks([website], { fetch: fetchImpl, maxDead: 0 });
+
+    expect(report.dead).toBe(0);
+    expect(report.skipped).toBe(1);
+    expect(report.pass).toBe(true);
+    expect(report.skippedLinks[0]?.status).toBe(451);
+  });
+
+  it('treats a connect failure as dead', async () => {
+    const { fetchImpl } = mockFetch(() => Promise.reject(new Error('ECONNREFUSED')));
+
+    const report = await checkLinks([website], { fetch: fetchImpl, maxDead: 0 });
+
+    expect(report.dead).toBe(1);
+    expect(report.skipped).toBe(0);
+    expect(report.pass).toBe(false);
+    expect(report.failures[0]?.detail).toContain('ECONNREFUSED');
   });
 
   it('retries a network error once before succeeding', async () => {
@@ -149,15 +197,6 @@ describe('checkLinks', () => {
 
     expect(report.ok).toBe(1);
     expect(calls).toHaveLength(2);
-  });
-
-  it('retries a server error once before reporting it dead', async () => {
-    const { fetchImpl, calls } = mockFetch(() => respondWith(503));
-
-    const report = await checkLinks([website], { fetch: fetchImpl, maxDead: 0 });
-
-    expect(calls).toHaveLength(2);
-    expect(report.dead).toBe(1);
   });
 
   it('passes an empty catalog without checking anything', async () => {

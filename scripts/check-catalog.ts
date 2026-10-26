@@ -40,6 +40,8 @@ function stringOption(value: unknown, fallback: string): string {
 }
 
 function allowlistOption(values: readonly string[]): AllowlistedHost[] {
+  const reviewedAt = new Date().toISOString().slice(0, 10);
+
   return values.map((value) => {
     const [host = '', ...reason] = value.split('=');
     const normalized = host.trim();
@@ -51,6 +53,7 @@ function allowlistOption(values: readonly string[]): AllowlistedHost[] {
     return {
       host: normalized,
       reason: reason.join('=').trim() || 'configured with --allow-host',
+      reviewedAt,
     };
   });
 }

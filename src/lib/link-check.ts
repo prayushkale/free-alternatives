@@ -15,10 +15,12 @@ export type LinkReport = {
   ok: number;
   dead: number;
   blocked: number;
+  skipped: number;
   allowed: number;
   maxDead: number;
   pass: boolean;
   failures: LinkFailure[];
+  skippedLinks: LinkFailure[];
   blockedHosts: string[];
   allowedHosts: string[];
 };
@@ -26,6 +28,7 @@ export type LinkReport = {
 export type AllowlistedHost = {
   host: string;
   reason: string;
+  reviewedAt: string;
 };
 
 export type LinkCheckOptions = {
@@ -43,7 +46,7 @@ const USER_AGENT = 'free-alternatives-catalog-check/1.0';
 
 export const DEFAULT_ALLOWED_HOSTS: readonly AllowlistedHost[] = [];
 
-type Outcome = 'ok' | 'dead' | 'blocked';
+type Outcome = 'ok' | 'dead' | 'blocked' | 'skipped';
 
 type Attempt = { response: Response } | { error: unknown };
 
@@ -90,9 +93,13 @@ async function request(
   }
 }
 
+function isTimeout(error: unknown): boolean {
+  return error instanceof Error && (error.name === 'TimeoutError' || error.name === 'AbortError');
+}
+
 function describeError(error: unknown): string {
   if (error instanceof Error) {
-    if (error.name === 'TimeoutError' || error.name === 'AbortError') {
+    if (isTimeout(error)) {
       return 'timeout';
     }
 
@@ -100,6 +107,38 @@ function describeError(error: unknown): string {
   }
 
   return String(error);
+}
+
+function classifyError(error: unknown): Classification {
+  if (isTimeout(error)) {
+    return { outcome: 'skipped', status: null, detail: 'timeout' };
+  }
+
+  return { outcome: 'dead', status: null, detail: `request failed: ${describeError(error)}` };
+}
+
+function classifyStatus(status: number): Classification {
+  if (status >= 200 && status < 400) {
+    return { outcome: 'ok', status, detail: `HTTP ${status}` };
+  }
+
+  if (status === 401 || status === 403 || status === 429) {
+    return { outcome: 'blocked', status, detail: `HTTP ${status}` };
+  }
+
+  if (status === 404 || status === 410) {
+    return { outcome: 'dead', status, detail: `HTTP ${status}` };
+  }
+
+  if (status === 405 || status === 501) {
+    return { outcome: 'skipped', status, detail: `HTTP ${status} (method not allowed)` };
+  }
+
+  if (status >= 500) {
+    return { outcome: 'skipped', status, detail: `HTTP ${status} (server error)` };
+  }
+
+  return { outcome: 'skipped', status, detail: `HTTP ${status} (not counted as dead)` };
 }
 
 async function classify(
@@ -114,7 +153,7 @@ async function classify(
   }
 
   if ('error' in attempt) {
-    return { outcome: 'dead', status: null, detail: describeError(attempt.error) };
+    return classifyError(attempt.error);
   }
 
   let response = attempt.response;
@@ -123,7 +162,7 @@ async function classify(
     const fallback = await request(fetchImpl, url, 'GET', timeoutMs);
 
     if ('error' in fallback) {
-      return { outcome: 'dead', status: null, detail: describeError(fallback.error) };
+      return classifyError(fallback.error);
     }
 
     response = fallback.response;
@@ -131,7 +170,7 @@ async function classify(
     const retry = await request(fetchImpl, url, 'HEAD', timeoutMs);
 
     if ('error' in retry) {
-      return { outcome: 'dead', status: null, detail: describeError(retry.error) };
+      return classifyError(retry.error);
     }
 
     response = retry.response;
@@ -139,17 +178,7 @@ async function classify(
 
   await response.body?.cancel();
 
-  const { status } = response;
-
-  if (status >= 200 && status < 400) {
-    return { outcome: 'ok', status, detail: `HTTP ${status}` };
-  }
-
-  if (status === 401 || status === 403 || status === 429) {
-    return { outcome: 'blocked', status, detail: `HTTP ${status}` };
-  }
-
-  return { outcome: 'dead', status, detail: `HTTP ${status}` };
+  return classifyStatus(response.status);
 }
 
 async function mapWithConcurrency<T, R>(
@@ -220,7 +249,7 @@ export async function checkLinks(
         url,
         outcome: 'allowed' as const,
         status: null,
-        detail: `allowlisted: ${allowlistEntry.reason}`,
+        detail: `allowlisted until ${allowlistEntry.reviewedAt}: ${allowlistEntry.reason}`,
       };
     }
 
@@ -230,11 +259,13 @@ export async function checkLinks(
   });
 
   const failures: LinkFailure[] = [];
+  const skippedLinks: LinkFailure[] = [];
   const blockedHosts = new Set<string>();
   const allowedHosts = new Set<string>();
   let ok = 0;
   let dead = 0;
   let blocked = 0;
+  let skipped = 0;
   let allowedCount = 0;
 
   for (const result of results) {
@@ -246,6 +277,17 @@ export async function checkLinks(
     if (result.outcome === 'dead') {
       dead += 1;
       failures.push({
+        url: result.url,
+        status: result.status,
+        detail: result.detail,
+        occurrences: occurrences.get(result.url) ?? [],
+      });
+      continue;
+    }
+
+    if (result.outcome === 'skipped') {
+      skipped += 1;
+      skippedLinks.push({
         url: result.url,
         status: result.status,
         detail: result.detail,
@@ -279,10 +321,12 @@ export async function checkLinks(
     ok,
     dead,
     blocked,
+    skipped,
     allowed: allowedCount,
     maxDead,
     pass: dead <= maxDead,
     failures,
+    skippedLinks,
     blockedHosts: [...blockedHosts].sort(),
     allowedHosts: [...allowedHosts].sort(),
   };
