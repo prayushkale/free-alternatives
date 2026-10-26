@@ -1,5 +1,25 @@
 # Changelog
 
+## v0.3.0 — 2026-10-26
+
+### Features
+
+**Core discovery: search, alternatives, browse**
+- T-8 Build tool detail page with ranked alternatives
+- T-14 Add category browse pages
+
+**Content and daily refresh pipeline**
+- T-11 Build daily catalog refresh pipeline
+- T-12 Add catalog validation and freshness checks
+
+**Ranking, analysis, and comparison**
+- T-13 Implement explainable ranking engine
+
+**Light and dark mode theming**
+- T-20 Verify every route and component in both light and dark mode
+
+_QA round 17: 1 of 1 tickets passed._
+
 ## Unreleased
 
 ### Features
