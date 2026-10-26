@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import type { CatalogEntry } from '@/lib/catalog';
+import { categoryLabel } from '@/lib/categories';
 import {
   formatDate,
   formatScore,
@@ -119,7 +120,12 @@ function PaidToolDetail({
         <BackLink />
 
         <header className={styles.header}>
-          <p className="kicker">{paidTool.category} · paid tool</p>
+          <p className="kicker">
+            <Link className={styles.categoryLink} href={`/c/${paidTool.category}`}>
+              {categoryLabel(paidTool.category)}
+            </Link>{' '}
+            · paid tool
+          </p>
           <h1 className={styles.title}>{paidTool.name} alternatives</h1>
           <p className={styles.summary}>{paidTool.description}</p>
 
@@ -233,7 +239,12 @@ function AlternativeDetail({ alternative }: { alternative: CatalogEntry }) {
         <BackLink />
 
         <header className={styles.header}>
-          <p className="kicker">{alternative.category} · free alternative</p>
+          <p className="kicker">
+            <Link className={styles.categoryLink} href={`/c/${alternative.category}`}>
+              {categoryLabel(alternative.category)}
+            </Link>{' '}
+            · free alternative
+          </p>
           <h1 className={styles.title}>{alternative.name}</h1>
           <p className={styles.summary}>{alternative.description}</p>
 

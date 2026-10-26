@@ -13,6 +13,7 @@ const srcDir = fileURLToPath(new URL('../src/', import.meta.url));
 const config = readFileSync(new URL('../next.config.ts', import.meta.url), 'utf8');
 const homePage = readFileSync(new URL('../src/app/page.tsx', import.meta.url), 'utf8');
 const toolPage = readFileSync(join(srcDir, 'app/t/[slug]/page.tsx'), 'utf8');
+const categoryPage = readFileSync(join(srcDir, 'app/c/[category]/page.tsx'), 'utf8');
 const searchSource = readFileSync(new URL('../src/lib/search.ts', import.meta.url), 'utf8');
 const comboboxSource = readFileSync(
   new URL('../src/components/SearchCombobox.tsx', import.meta.url),
@@ -51,6 +52,26 @@ describe('tool detail pages', () => {
     expect(toolPage).toMatch(/rankedAlternativesFor/);
     expect(toolPage).not.toMatch(/'use client'/);
     expect(toolPage).not.toMatch(/\bfetch\s*\(/);
+  });
+});
+
+describe('category pages', () => {
+  it('generates a static page per populated category with no fallback route', () => {
+    expect(categoryPage).toMatch(/export function generateStaticParams/);
+    expect(categoryPage).toMatch(/categoryStaticParams\(\)/);
+    expect(categoryPage).toMatch(/export const dynamicParams = false/);
+  });
+
+  it('renders from the local catalog at build time and 404s unknown categories', () => {
+    expect(categoryPage).toMatch(/notFound\(\)/);
+    expect(categoryPage).not.toMatch(/'use client'/);
+    expect(categoryPage).not.toMatch(/\bfetch\s*\(/);
+  });
+
+  it('links the home page and both tool page variants to category pages', () => {
+    expect(homePage).toMatch(/categoryListings\(\)/);
+    expect(homePage).toMatch(/\/c\/\$\{/);
+    expect(toolPage).toMatch(/\/c\/\$\{/);
   });
 });
 

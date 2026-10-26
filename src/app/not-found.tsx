@@ -14,7 +14,8 @@ export default function NotFound() {
         <p className="kicker">404</p>
         <h1 className={styles.title}>Nothing at this address.</h1>
         <p className={styles.copy}>
-          The index is currently one page. The tool you are looking for may still be in it.
+          This address is not part of the Free Alternatives index. The tool you are looking for may
+          still be in it, or you can start from a category on the home page.
         </p>
         <Link className="button button--primary" href="/#catalog">
           Back to the index
