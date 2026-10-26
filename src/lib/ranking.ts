@@ -18,13 +18,14 @@ export type RankingInput = {
   pricingModel: PricingModel;
   /**
    * Capability tags declared by the paid tools this alternative replaces.
-   * Mirrors the optional `paidTool.capabilities` schema field added in T-21.
+   * Present for every committed catalog entry; optional so the engine still
+   * handles partially tagged input.
    */
   capabilities?: readonly string[];
   /**
-   * Curated capability tags the alternative covers. Mirrors the optional
-   * `alternative.covers` schema field added in T-21. Undefined means the tags
-   * have not been curated yet.
+   * Curated capability tags the alternative covers. Present for every committed
+   * catalog entry; undefined means the tags are missing and coverage is
+   * unavailable.
    */
   covers?: readonly string[];
   repo?: RepositoryStats;

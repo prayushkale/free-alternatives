@@ -215,13 +215,21 @@ every alternative has a detail page that explains the swap in full.
   against the paid tool (20), and cost or free-tier completeness (10).
 - Weights live in `src/lib/ranking.config.ts`; no other file hard-codes a weight.
 - Deterministic output with an alphabetical tie-break.
-- Missing stats or tags are excluded, the remaining weights renormalise so the total still spans
-  0-100, and the breakdown names the unavailable factors; ranking never fails a build.
+- Missing data is excluded, the remaining weights renormalise so the total still spans 0-100, and
+  the breakdown names the unavailable factors; ranking never fails a build.
+- Coverage is a live signal: every paid tool declares 2-8 curated `capabilities` and every
+  alternative declares a non-empty `covers` subset, so every catalog entry receives a coverage score
+  instead of `unavailable`.
 - The build merges `data/alternatives.json` with `data/stats.json` when present; no runtime fetch.
 
 **Exit criteria**
 
 - [ ] The ranking inputs, weights, and tie-break rules are documented in `docs/ARCHITECTURE.md`.
+- [x] Every paid tool declares 2-8 capabilities and every alternative declares a non-empty `covers`
+      subset of the capabilities of the paid tools it replaces.
+- [x] Ranking the full catalog yields a non-`unavailable` coverage factor for all 122 alternatives.
+- [x] A test with two alternatives that differ only in coverage yields different totals and the
+      documented order.
 - [ ] The function is pure: no network, clock, randomness, or environment reads.
 - [ ] Unit tests cover each signal, missing stats, and the alphabetical tie-break.
 - [ ] Running the function twice on the same input returns the same order.

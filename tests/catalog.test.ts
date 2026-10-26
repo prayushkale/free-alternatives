@@ -75,6 +75,12 @@ function alternativeWithReplacements(catalog: RawCatalog, count: number): Record
   return alternative;
 }
 
+function capabilitiesOf(paidTool: Record<string, unknown>): string[] {
+  const { capabilities } = paidTool;
+
+  return Array.isArray(capabilities) ? (capabilities as string[]) : [];
+}
+
 describe('catalog data', () => {
   it('matches the schema', () => {
     const result = catalogSchema.safeParse(raw);
@@ -156,6 +162,33 @@ describe('catalog data', () => {
 
     for (const paidTool of catalog.paidTools) {
       expect(counts.get(paidTool.slug) ?? 0, paidTool.name).toBeGreaterThanOrEqual(3);
+    }
+  });
+
+  it('curates 2-8 capabilities on every paid tool and covers on every alternative', () => {
+    const paidToolsBySlug = new Map(catalog.paidTools.map((tool) => [tool.slug, tool]));
+
+    for (const paidTool of catalog.paidTools) {
+      expect(paidTool.capabilities, paidTool.name).toBeDefined();
+      expect(paidTool.capabilities?.length ?? 0, paidTool.name).toBeGreaterThanOrEqual(2);
+      expect(paidTool.capabilities?.length ?? 0, paidTool.name).toBeLessThanOrEqual(8);
+    }
+
+    for (const alternative of catalog.alternatives) {
+      const covers = alternative.covers ?? [];
+
+      expect(covers.length, alternative.name).toBeGreaterThan(0);
+
+      const declared = new Set(
+        alternative.replaces.flatMap((slug) => paidToolsBySlug.get(slug)?.capabilities ?? []),
+      );
+
+      for (const capability of covers) {
+        expect(
+          declared.has(capability),
+          `${alternative.name} covers "${capability}" but no replaced paid tool declares it`,
+        ).toBe(true);
+      }
     }
   });
 
@@ -269,7 +302,8 @@ describe('catalog schema', () => {
   it('accepts covers that a replaced paid tool declares', () => {
     const data = cloneCatalog();
     const alternative = firstAlternative(data);
-    paidToolFor(data, alternative).capabilities = ['layer-editing', 'non-destructive-editing'];
+    const paidTool = paidToolFor(data, alternative);
+    paidTool.capabilities = [...new Set([...capabilitiesOf(paidTool), 'layer-editing'])];
     alternative.covers = ['layer-editing'];
 
     expect(catalogSchema.safeParse(data).success).toBe(true);
@@ -279,8 +313,9 @@ describe('catalog schema', () => {
     const data = cloneCatalog();
     const alternative = alternativeWithReplacements(data, 2);
     const [, secondSlug] = replacementSlugs(alternative);
-    paidToolBySlug(data, secondSlug).capabilities = ['vector-editing', 'layer-editing'];
-    alternative.covers = ['vector-editing'];
+    const paidTool = paidToolBySlug(data, secondSlug);
+    paidTool.capabilities = [...new Set([...capabilitiesOf(paidTool), 'layout-grid'])];
+    alternative.covers = ['layout-grid'];
 
     expect(catalogSchema.safeParse(data).success).toBe(true);
   });

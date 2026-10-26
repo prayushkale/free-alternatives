@@ -79,11 +79,12 @@ collections, `paidTools` and `alternatives`, and its shape is defined once in `s
 with Zod and reused by tests and the build. The schema also enforces the cross-references and the
 required `sourceUrl` and `verifiedAt` provenance fields on every alternative.
 
-Capability tags are optional curated fields. A paid tool may declare 2–8 unique kebab-case
-`capabilities`, and an alternative may declare the `covers` tags it implements. Every `covers` value
+Capability tags are curated editorial fields. Every paid tool declares 2–8 unique kebab-case
+`capabilities`, and every alternative declares the `covers` tags it implements. Every `covers` value
 must be declared by at least one paid tool in that alternative's `replaces`, so the schema rejects an
-orphan tag. Both fields are optional so the catalog validates before the tags are curated; ranking
-uses them only when both sides of a comparison have data.
+orphan tag. The schema keeps both fields optional so the catalog can validate while tags are being
+curated, but the committed catalog populates them on every entry: coverage is therefore a live
+signal for the full catalog rather than a missing one.
 
 `src/lib/catalog.ts` imports the JSON, parses it at module initialisation, and exports typed
 helpers plus a resolved view in which each alternative carries its derived category and full
@@ -254,13 +255,13 @@ produces the same score and the same ordering.
 
 Five factors make up the 0–100 score:
 
-| Factor   | Weight | Signal                                                                                     |
-| -------- | ------ | ------------------------------------------------------------------------------------------ |
-| Openness | 25     | Licence class (open, source-available, free tier, proprietary, unknown) and self-hosting   |
-| Activity | 25     | Days since the latest push or release in `data/stats.json`; full credit at 90, zero at 730 |
-| Traction | 20     | GitHub stars, log-scaled against a 50,000-star cap                                         |
-| Coverage | 20     | Share of the paid tool's `capabilities` the alternative's `covers` also lists              |
-| Cost     | 10     | Pricing model: free, open-core, paid-support, freemium                                     |
+| Factor   | Weight | Signal                                                                                          |
+| -------- | ------ | ----------------------------------------------------------------------------------------------- |
+| Openness | 25     | Licence class (open, source-available, free tier, proprietary, unknown) and self-hosting        |
+| Activity | 25     | Days since the latest push or release in `data/stats.json`; full credit at 90, zero at 730      |
+| Traction | 20     | GitHub stars, log-scaled against a 50,000-star cap                                              |
+| Coverage | 20     | Share of the replaced paid tools' declared `capabilities` that the alternative's `covers` lists |
+| Cost     | 10     | Pricing model: free, open-core, paid-support, freemium                                          |
 
 Every weight and tuning value lives in `src/lib/ranking.config.ts`; changing a weight changes the
 score and the order without touching the engine or any component. `scoreAlternative` returns the
@@ -268,6 +269,19 @@ total plus a `breakdown` array with the factor, an `available` flag, the effecti
 clamped ratio, the earned points, and a human-readable reason. The total is the sum of the emitted
 factor points with no further rounding, so a consumer that adds up the breakdown gets exactly the
 reported score.
+
+Coverage comes from the curated tags rather than a feature checklist:
+
+```text
+coverage = |covers ∩ capabilities| / |capabilities|
+```
+
+`capabilities` is the deduplicated union of the capabilities declared by every paid tool the
+alternative replaces. The ratio is clamped to 0–1, so an alternative that covers every declared
+capability earns the full 20 points and a narrower lookalike earns proportionally fewer. The
+committed catalog declares 2–8 capabilities on every paid tool and a non-empty `covers` subset on
+every alternative, so coverage is available for all 122 alternatives; a difference in coverage
+alone changes the total and therefore the order.
 
 Missing data is tracked, not neutralised. When a factor has no data — no `data/stats.json` record
 for activity and traction, or no curated `covers`/`capabilities` tags for coverage — it is returned
@@ -285,14 +299,15 @@ invents a mid-scale value for input it does not have.
 Archived repositories are capped at 25% of activity and 50% of traction. Ties break by name and then
 by slug, so the order is stable.
 
-The order is provisional until `data/stats.json` and the curated `capabilities`/`covers` tags land.
-Until then activity, traction, and coverage are unavailable for most entries and the score reduces
-to the curated signals that do exist. That is expected, not a bug: a ranking that shows only what it
-measured beats one padded with a constant.
+Coverage is live in the committed catalog. Activity and traction stay provisional until
+`data/stats.json` covers every repository; until then those two factors are unavailable for entries
+without metadata and the score reduces to the curated signals that do exist. That is expected, not a
+bug: a ranking that shows only what it measured beats one padded with a constant.
 
 Stars are a traction signal, not a fitness signal: the cap and the other four factors keep a popular
-but closed or stale project from outranking an open, maintained one. `data/stats.json` and the
-curated tags are both optional; the build and the engine work without them.
+but closed or stale project from outranking an open, maintained one. `data/stats.json` is optional;
+the build and the engine work without it. The curated `capabilities` and `covers` tags are part of
+the committed catalog, so coverage does not depend on an external file.
 
 ## Refresh pipeline (M4)
 

@@ -1,14 +1,16 @@
 import { describe, expect, it } from 'vitest';
-import { catalog } from '../src/lib/catalog';
+import { alternativeEntries, catalog } from '../src/lib/catalog';
 import {
   activityLabel,
   formatDate,
   formatScore,
   rankedAlternativesFor,
+  rankingInputFor,
   reportIssueUrl,
   starsLabel,
   summarizeAlternative,
 } from '../src/lib/detail';
+import { scoreAlternative } from '../src/lib/ranking';
 import type { RepositoryStats, Stats } from '../src/lib/stats';
 
 const emptyStats: Stats = {
@@ -75,6 +77,22 @@ describe('ranked alternatives for a paid tool', () => {
     expect(withMetadata[0]?.entry.slug).toBe('gimp');
     expect(withMetadata[0]?.activity).toBe('Last release October 20, 2026');
     expect(withMetadata[0]?.stars).toBe('5,000');
+  });
+});
+
+describe('catalog coverage', () => {
+  it('returns a live coverage factor for every alternative', () => {
+    const inputs = alternativeEntries.map((entry) => rankingInputFor(entry));
+
+    expect(inputs.length).toBe(122);
+
+    for (const input of inputs) {
+      const coverage = scoreAlternative(input).breakdown.find((item) => item.factor === 'coverage');
+
+      expect(coverage?.available, input.slug).toBe(true);
+      expect(coverage?.ratio, input.slug).toBeGreaterThan(0);
+      expect(coverage?.ratio, input.slug).toBeLessThanOrEqual(1);
+    }
   });
 });
 
