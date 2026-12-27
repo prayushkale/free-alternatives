@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "fetchedAt": "2026-12-26T12:21:00.933Z",
+  "fetchedAt": "2026-12-27T12:35:26.454Z",
   "repositories": {
     "ackee": {
       "status": "ok",
@@ -17,9 +17,9 @@
     "activepieces": {
       "status": "ok",
       "repo": "https://github.com/activepieces/activepieces",
-      "stars": 26315,
+      "stars": 26329,
       "license": null,
-      "pushedAt": "2026-12-26T12:19:03Z",
+      "pushedAt": "2026-12-27T12:28:47Z",
       "archived": false,
       "latestRelease": {
         "tag": "0.95.0",
@@ -41,7 +41,7 @@
     "aider": {
       "status": "ok",
       "repo": "https://github.com/Aider-AI/aider",
-      "stars": 50610,
+      "stars": 50621,
       "license": "Apache-2.0",
       "pushedAt": "2026-05-22T14:02:20Z",
       "archived": false,
@@ -53,7 +53,7 @@
     "appflowy": {
       "status": "ok",
       "repo": "https://github.com/AppFlowy-IO/AppFlowy",
-      "stars": 80926,
+      "stars": 80969,
       "license": "AGPL-3.0",
       "pushedAt": "2026-12-23T00:41:54Z",
       "archived": false,
@@ -65,7 +65,7 @@
     "ardour": {
       "status": "ok",
       "repo": "https://github.com/Ardour/ardour",
-      "stars": 5561,
+      "stars": 5562,
       "license": null,
       "pushedAt": "2026-12-25T21:12:22Z",
       "archived": false,
@@ -74,9 +74,9 @@
     "audacity": {
       "status": "ok",
       "repo": "https://github.com/audacity/audacity",
-      "stars": 19467,
+      "stars": 19480,
       "license": null,
-      "pushedAt": "2026-12-25T09:08:28Z",
+      "pushedAt": "2026-12-27T12:17:06Z",
       "archived": false,
       "latestRelease": {
         "tag": "Audacity-4.0.2",
@@ -88,16 +88,16 @@
       "repo": "https://github.com/Betterbird/thunderbird-patches",
       "stars": 1060,
       "license": null,
-      "pushedAt": "2026-12-25T21:22:19Z",
+      "pushedAt": "2026-12-27T12:01:12Z",
       "archived": false,
       "latestRelease": null
     },
     "bevy": {
       "status": "ok",
       "repo": "https://github.com/bevyengine/bevy",
-      "stars": 50857,
+      "stars": 50891,
       "license": "Apache-2.0",
-      "pushedAt": "2026-12-25T06:52:35Z",
+      "pushedAt": "2026-12-27T07:01:41Z",
       "archived": false,
       "latestRelease": {
         "tag": "v0.20.1",
@@ -107,9 +107,9 @@
     "bforartists": {
       "status": "ok",
       "repo": "https://github.com/Bforartists/Bforartists",
-      "stars": 839,
+      "stars": 841,
       "license": null,
-      "pushedAt": "2026-12-26T07:38:14Z",
+      "pushedAt": "2026-12-27T09:57:54Z",
       "archived": false,
       "latestRelease": {
         "tag": "v5.3.0",
@@ -121,7 +121,7 @@
       "repo": "https://github.com/bigbluebutton/bigbluebutton",
       "stars": 9309,
       "license": "LGPL-3.0",
-      "pushedAt": "2026-12-25T07:01:24Z",
+      "pushedAt": "2026-12-27T09:56:12Z",
       "archived": false,
       "latestRelease": {
         "tag": "v4.0.8",
@@ -131,9 +131,9 @@
     "bitwarden": {
       "status": "ok",
       "repo": "https://github.com/bitwarden/server",
-      "stars": 20914,
+      "stars": 20920,
       "license": null,
-      "pushedAt": "2026-12-26T11:20:28Z",
+      "pushedAt": "2026-12-26T16:24:39Z",
       "archived": false,
       "latestRelease": {
         "tag": "v2026.11.4",
@@ -148,9 +148,9 @@
     "bruno": {
       "status": "ok",
       "repo": "https://github.com/usebruno/bruno",
-      "stars": 49007,
+      "stars": 49034,
       "license": "MIT",
-      "pushedAt": "2026-12-24T15:08:14Z",
+      "pushedAt": "2026-12-26T22:07:34Z",
       "archived": false,
       "latestRelease": {
         "tag": "v4.4.0",
@@ -160,7 +160,7 @@
     "cal-com": {
       "status": "ok",
       "repo": "https://github.com/calcom/cal.com",
-      "stars": 51103,
+      "stars": 51137,
       "license": "MIT",
       "pushedAt": "2026-12-25T12:21:41Z",
       "archived": false,
@@ -172,7 +172,7 @@
     "calculix": {
       "status": "ok",
       "repo": "https://github.com/Dhondtguido/CalculiX",
-      "stars": 292,
+      "stars": 296,
       "license": "GPL-2.0",
       "pushedAt": "2026-12-22T20:46:09Z",
       "archived": false,
@@ -184,9 +184,9 @@
     "clamav": {
       "status": "ok",
       "repo": "https://github.com/Cisco-Talos/clamav",
-      "stars": 7927,
+      "stars": 7928,
       "license": "GPL-2.0",
-      "pushedAt": "2026-12-24T19:26:33Z",
+      "pushedAt": "2026-12-26T20:59:46Z",
       "archived": false,
       "latestRelease": {
         "tag": "clamav-1.5.5",
@@ -196,7 +196,7 @@
     "continue": {
       "status": "ok",
       "repo": "https://github.com/continuedev/continue",
-      "stars": 36735,
+      "stars": 36743,
       "license": "Apache-2.0",
       "pushedAt": "2026-12-24T07:39:23Z",
       "archived": false,
@@ -232,9 +232,9 @@
     "darktable": {
       "status": "ok",
       "repo": "https://github.com/darktable-org/darktable",
-      "stars": 13840,
+      "stars": 13849,
       "license": "GPL-3.0",
-      "pushedAt": "2026-12-25T00:37:09Z",
+      "pushedAt": "2026-12-27T10:38:53Z",
       "archived": false,
       "latestRelease": {
         "tag": "release-5.8.0",
@@ -244,9 +244,9 @@
     "defold": {
       "status": "ok",
       "repo": "https://github.com/defold/defold",
-      "stars": 6551,
+      "stars": 6562,
       "license": null,
-      "pushedAt": "2026-12-26T11:08:34Z",
+      "pushedAt": "2026-12-27T12:32:33Z",
       "archived": false,
       "latestRelease": {
         "tag": "1.14.2",
@@ -256,7 +256,7 @@
     "diagrams-net": {
       "status": "ok",
       "repo": "https://github.com/jgraph/drawio",
-      "stars": 10041,
+      "stars": 10065,
       "license": "Apache-2.0",
       "pushedAt": "2026-12-23T22:30:39Z",
       "archived": false,
@@ -273,7 +273,7 @@
     "easy-appointments": {
       "status": "ok",
       "repo": "https://github.com/alextselegidis/easyappointments",
-      "stars": 4569,
+      "stars": 4573,
       "license": "GPL-3.0",
       "pushedAt": "2026-12-21T09:55:59Z",
       "archived": false,
@@ -287,14 +287,14 @@
       "repo": "https://github.com/eclipse-platform/eclipse.platform",
       "stars": 176,
       "license": "EPL-2.0",
-      "pushedAt": "2026-12-25T23:03:13Z",
+      "pushedAt": "2026-12-27T12:13:27Z",
       "archived": false,
       "latestRelease": null
     },
     "element": {
       "status": "ok",
       "repo": "https://github.com/element-hq/element-web",
-      "stars": 13727,
+      "stars": 13730,
       "license": "AGPL-3.0",
       "pushedAt": "2026-12-25T15:55:32Z",
       "archived": false,
@@ -306,7 +306,7 @@
     "elmer-fem": {
       "status": "ok",
       "repo": "https://github.com/ElmerCSC/elmerfem",
-      "stars": 1843,
+      "stars": 1849,
       "license": null,
       "pushedAt": "2026-12-25T08:27:36Z",
       "archived": false,
@@ -318,9 +318,9 @@
     "ente-photos": {
       "status": "ok",
       "repo": "https://github.com/ente-io/ente",
-      "stars": 31364,
+      "stars": 31391,
       "license": "AGPL-3.0",
-      "pushedAt": "2026-12-25T13:03:18Z",
+      "pushedAt": "2026-12-27T11:24:36Z",
       "archived": false,
       "latestRelease": {
         "tag": "ente-cli-v0.4.10",
@@ -330,9 +330,9 @@
     "espocrm": {
       "status": "ok",
       "repo": "https://github.com/espocrm/espocrm",
-      "stars": 3755,
+      "stars": 3758,
       "license": "AGPL-3.0",
-      "pushedAt": "2026-12-26T10:24:35Z",
+      "pushedAt": "2026-12-27T11:33:21Z",
       "archived": false,
       "latestRelease": {
         "tag": "10.1.10",
@@ -347,7 +347,7 @@
     "excalidraw": {
       "status": "ok",
       "repo": "https://github.com/excalidraw/excalidraw",
-      "stars": 138098,
+      "stars": 138168,
       "license": "MIT",
       "pushedAt": "2026-12-25T14:16:22Z",
       "archived": false,
@@ -361,7 +361,7 @@
       "repo": "https://github.com/exceptionless/Exceptionless",
       "stars": 2454,
       "license": "Apache-2.0",
-      "pushedAt": "2026-12-25T08:22:00Z",
+      "pushedAt": "2026-12-27T03:26:49Z",
       "archived": false,
       "latestRelease": {
         "tag": "v8.10.1",
@@ -371,9 +371,9 @@
     "freecad": {
       "status": "ok",
       "repo": "https://github.com/FreeCAD/FreeCAD",
-      "stars": 36985,
+      "stars": 37033,
       "license": "LGPL-2.1",
-      "pushedAt": "2026-12-26T05:53:16Z",
+      "pushedAt": "2026-12-27T12:29:31Z",
       "archived": false,
       "latestRelease": {
         "tag": "26.3",
@@ -395,7 +395,7 @@
       "repo": "https://github.com/gnu-octave/octave",
       "stars": 705,
       "license": "GPL-3.0",
-      "pushedAt": "2026-12-24T17:50:12Z",
+      "pushedAt": "2026-12-26T17:10:12Z",
       "archived": false,
       "latestRelease": {
         "tag": "release-11-3-0",
@@ -405,7 +405,7 @@
     "goatcounter": {
       "status": "ok",
       "repo": "https://github.com/arp242/goatcounter",
-      "stars": 6288,
+      "stars": 6289,
       "license": null,
       "pushedAt": "2026-09-27T23:28:58Z",
       "archived": false,
@@ -417,7 +417,7 @@
     "godot": {
       "status": "ok",
       "repo": "https://github.com/godotengine/godot",
-      "stars": 122853,
+      "stars": 122962,
       "license": "MIT",
       "pushedAt": "2026-12-22T18:00:48Z",
       "archived": false,
@@ -429,9 +429,9 @@
     "graphite": {
       "status": "ok",
       "repo": "https://github.com/GraphiteEditor/Graphite",
-      "stars": 28384,
+      "stars": 28403,
       "license": "Apache-2.0",
-      "pushedAt": "2026-12-26T12:08:36Z",
+      "pushedAt": "2026-12-27T12:33:00Z",
       "archived": false,
       "latestRelease": null
     },
@@ -447,9 +447,9 @@
     "harper": {
       "status": "ok",
       "repo": "https://github.com/Automattic/harper",
-      "stars": 18621,
+      "stars": 18641,
       "license": "Apache-2.0",
-      "pushedAt": "2026-12-26T11:53:55Z",
+      "pushedAt": "2026-12-26T12:39:26Z",
       "archived": false,
       "latestRelease": {
         "tag": "v3.4.0",
@@ -459,7 +459,7 @@
     "highlight": {
       "status": "ok",
       "repo": "https://github.com/highlight/highlight",
-      "stars": 9406,
+      "stars": 9405,
       "license": null,
       "pushedAt": "2026-12-10T17:55:50Z",
       "archived": false,
@@ -471,9 +471,9 @@
     "home-assistant": {
       "status": "ok",
       "repo": "https://github.com/home-assistant/core",
-      "stars": 93276,
+      "stars": 93333,
       "license": "Apache-2.0",
-      "pushedAt": "2026-12-26T12:19:28Z",
+      "pushedAt": "2026-12-27T12:20:56Z",
       "archived": false,
       "latestRelease": {
         "tag": "2026.12.3",
@@ -483,7 +483,7 @@
     "hoppscotch": {
       "status": "ok",
       "repo": "https://github.com/hoppscotch/hoppscotch",
-      "stars": 81216,
+      "stars": 81223,
       "license": "MIT",
       "pushedAt": "2026-12-14T13:53:22Z",
       "archived": false,
@@ -495,7 +495,7 @@
     "horizon-eda": {
       "status": "ok",
       "repo": "https://github.com/horizon-eda/horizon",
-      "stars": 1339,
+      "stars": 1340,
       "license": "GPL-3.0",
       "pushedAt": "2026-11-17T22:53:01Z",
       "archived": false,
@@ -507,21 +507,21 @@
     "huginn": {
       "status": "ok",
       "repo": "https://github.com/huginn/huginn",
-      "stars": 50911,
+      "stars": 50922,
       "license": "MIT",
-      "pushedAt": "2026-12-26T11:43:29Z",
+      "pushedAt": "2026-12-26T17:51:59Z",
       "archived": false,
       "latestRelease": {
-        "tag": "v2026.12.25.2",
-        "publishedAt": "2026-12-24T19:53:24Z"
+        "tag": "v2026.12.26",
+        "publishedAt": "2026-12-26T16:28:17Z"
       }
     },
     "hurl": {
       "status": "ok",
       "repo": "https://github.com/Orange-OpenSource/hurl",
-      "stars": 19482,
+      "stars": 19484,
       "license": "Apache-2.0",
-      "pushedAt": "2026-12-26T12:19:33Z",
+      "pushedAt": "2026-12-27T06:56:08Z",
       "archived": false,
       "latestRelease": {
         "tag": "8.1.0",
@@ -531,9 +531,9 @@
     "immich": {
       "status": "ok",
       "repo": "https://github.com/immich-app/immich",
-      "stars": 124195,
+      "stars": 124392,
       "license": "AGPL-3.0",
-      "pushedAt": "2026-12-26T04:42:20Z",
+      "pushedAt": "2026-12-26T23:51:55Z",
       "archived": false,
       "latestRelease": {
         "tag": "v4.0.1",
@@ -548,9 +548,9 @@
     "jabref": {
       "status": "ok",
       "repo": "https://github.com/JabRef/jabref",
-      "stars": 4990,
+      "stars": 4991,
       "license": "MIT",
-      "pushedAt": "2026-12-26T05:16:39Z",
+      "pushedAt": "2026-12-27T12:33:25Z",
       "archived": false,
       "latestRelease": {
         "tag": "v6.0",
@@ -560,9 +560,9 @@
     "jitsi-meet": {
       "status": "ok",
       "repo": "https://github.com/jitsi/jitsi-meet",
-      "stars": 30509,
+      "stars": 30513,
       "license": "Apache-2.0",
-      "pushedAt": "2026-12-24T17:40:18Z",
+      "pushedAt": "2026-12-27T00:40:58Z",
       "archived": false,
       "latestRelease": {
         "tag": "stable/jitsi-meet_11653",
@@ -572,9 +572,9 @@
     "joplin": {
       "status": "ok",
       "repo": "https://github.com/laurent22/joplin",
-      "stars": 57823,
+      "stars": 57843,
       "license": null,
-      "pushedAt": "2026-12-26T09:20:03Z",
+      "pushedAt": "2026-12-27T11:49:08Z",
       "archived": false,
       "latestRelease": {
         "tag": "v3.7.27",
@@ -584,9 +584,9 @@
     "julia": {
       "status": "ok",
       "repo": "https://github.com/JuliaLang/julia",
-      "stars": 49349,
+      "stars": 49351,
       "license": "MIT",
-      "pushedAt": "2026-12-26T10:56:09Z",
+      "pushedAt": "2026-12-27T12:22:54Z",
       "archived": false,
       "latestRelease": {
         "tag": "v1.13.5",
@@ -596,9 +596,9 @@
     "kanboard": {
       "status": "ok",
       "repo": "https://github.com/kanboard/kanboard",
-      "stars": 10029,
+      "stars": 10028,
       "license": "MIT",
-      "pushedAt": "2026-12-24T18:19:31Z",
+      "pushedAt": "2026-12-27T03:51:06Z",
       "archived": false,
       "latestRelease": {
         "tag": "v1.2.60",
@@ -618,7 +618,7 @@
     "keepassxc": {
       "status": "ok",
       "repo": "https://github.com/keepassxreboot/keepassxc",
-      "stars": 30872,
+      "stars": 30895,
       "license": null,
       "pushedAt": "2026-12-26T03:36:51Z",
       "archived": false,
@@ -630,9 +630,9 @@
     "kicad": {
       "status": "ok",
       "repo": "https://github.com/KiCad/kicad-source-mirror",
-      "stars": 3361,
+      "stars": 3364,
       "license": "GPL-3.0",
-      "pushedAt": "2026-12-26T06:03:39Z",
+      "pushedAt": "2026-12-27T09:30:39Z",
       "archived": false,
       "latestRelease": {
         "tag": "10.0.9",
@@ -647,18 +647,18 @@
     "languagetool": {
       "status": "ok",
       "repo": "https://github.com/languagetool-org/languagetool",
-      "stars": 15409,
+      "stars": 15416,
       "license": "LGPL-2.1",
-      "pushedAt": "2026-12-26T09:38:16Z",
+      "pushedAt": "2026-12-27T10:51:30Z",
       "archived": false,
       "latestRelease": null
     },
     "librecad": {
       "status": "ok",
       "repo": "https://github.com/LibreCAD/LibreCAD",
-      "stars": 6757,
+      "stars": 6761,
       "license": null,
-      "pushedAt": "2026-12-26T06:59:05Z",
+      "pushedAt": "2026-12-27T02:12:23Z",
       "archived": false,
       "latestRelease": {
         "tag": "v2.2.1.7",
@@ -678,9 +678,9 @@
     "librepcb": {
       "status": "ok",
       "repo": "https://github.com/LibrePCB/LibrePCB",
-      "stars": 3091,
+      "stars": 3093,
       "license": "GPL-3.0",
-      "pushedAt": "2026-12-18T08:55:11Z",
+      "pushedAt": "2026-12-27T11:15:44Z",
       "archived": false,
       "latestRelease": {
         "tag": "2.1.1",
@@ -690,9 +690,9 @@
     "logseq": {
       "status": "ok",
       "repo": "https://github.com/logseq/logseq",
-      "stars": 46072,
+      "stars": 46096,
       "license": "AGPL-3.0",
-      "pushedAt": "2026-12-26T12:20:12Z",
+      "pushedAt": "2026-12-27T12:19:10Z",
       "archived": false,
       "latestRelease": {
         "tag": "2.0.4",
@@ -702,7 +702,7 @@
     "lynis": {
       "status": "ok",
       "repo": "https://github.com/CISOfy/lynis",
-      "stars": 17037,
+      "stars": 17047,
       "license": "GPL-3.0",
       "pushedAt": "2026-11-20T23:35:47Z",
       "archived": false,
@@ -714,9 +714,9 @@
     "matomo": {
       "status": "ok",
       "repo": "https://github.com/matomo-org/matomo",
-      "stars": 22128,
+      "stars": 22130,
       "license": "GPL-3.0",
-      "pushedAt": "2026-12-24T07:19:22Z",
+      "pushedAt": "2026-12-27T04:53:13Z",
       "archived": false,
       "latestRelease": {
         "tag": "6.0.1",
@@ -726,9 +726,9 @@
     "mattermost": {
       "status": "ok",
       "repo": "https://github.com/mattermost/mattermost",
-      "stars": 39953,
+      "stars": 39970,
       "license": null,
-      "pushedAt": "2026-12-26T09:08:06Z",
+      "pushedAt": "2026-12-27T00:13:42Z",
       "archived": false,
       "latestRelease": {
         "tag": "v11.7.18",
@@ -738,9 +738,9 @@
     "n8n": {
       "status": "ok",
       "repo": "https://github.com/n8n-io/n8n",
-      "stars": 215604,
+      "stars": 215710,
       "license": null,
-      "pushedAt": "2026-12-26T11:06:54Z",
+      "pushedAt": "2026-12-27T11:08:14Z",
       "archived": false,
       "latestRelease": {
         "tag": "n8n@3.7.6",
@@ -750,9 +750,9 @@
     "neovim": {
       "status": "ok",
       "repo": "https://github.com/neovim/neovim",
-      "stars": 104547,
+      "stars": 104605,
       "license": null,
-      "pushedAt": "2026-12-26T05:25:47Z",
+      "pushedAt": "2026-12-27T12:02:35Z",
       "archived": false,
       "latestRelease": {
         "tag": "v0.13.0",
@@ -762,9 +762,9 @@
     "nextcloud": {
       "status": "ok",
       "repo": "https://github.com/nextcloud/server",
-      "stars": 38035,
+      "stars": 38054,
       "license": "AGPL-3.0",
-      "pushedAt": "2026-12-26T11:59:29Z",
+      "pushedAt": "2026-12-27T10:17:46Z",
       "archived": false,
       "latestRelease": {
         "tag": "v35.0.4",
@@ -776,7 +776,7 @@
       "repo": "https://github.com/nextcloud/spreed",
       "stars": 2250,
       "license": "AGPL-3.0",
-      "pushedAt": "2026-12-26T12:06:48Z",
+      "pushedAt": "2026-12-27T10:44:39Z",
       "archived": false,
       "latestRelease": {
         "tag": "v24.0.11",
@@ -786,7 +786,7 @@
     "node-red": {
       "status": "ok",
       "repo": "https://github.com/node-red/node-red",
-      "stars": 24031,
+      "stars": 24034,
       "license": "Apache-2.0",
       "pushedAt": "2026-12-23T21:21:46Z",
       "archived": false,
@@ -798,7 +798,7 @@
     "obs-studio": {
       "status": "ok",
       "repo": "https://github.com/obsproject/obs-studio",
-      "stars": 81730,
+      "stars": 81813,
       "license": "GPL-2.0",
       "pushedAt": "2026-12-24T23:48:12Z",
       "archived": false,
@@ -810,16 +810,16 @@
     "odoo-community": {
       "status": "ok",
       "repo": "https://github.com/odoo/odoo",
-      "stars": 56686,
+      "stars": 56708,
       "license": null,
-      "pushedAt": "2026-12-26T11:42:17Z",
+      "pushedAt": "2026-12-27T09:50:39Z",
       "archived": false,
       "latestRelease": null
     },
     "onlyoffice": {
       "status": "ok",
       "repo": "https://github.com/ONLYOFFICE/DocumentServer",
-      "stars": 7233,
+      "stars": 7235,
       "license": "AGPL-3.0",
       "pushedAt": "2026-11-13T11:49:08Z",
       "archived": false,
@@ -831,7 +831,7 @@
     "openfoam": {
       "status": "ok",
       "repo": "https://github.com/OpenFOAM/OpenFOAM-dev",
-      "stars": 2402,
+      "stars": 2405,
       "license": null,
       "pushedAt": "2026-12-24T10:31:07Z",
       "archived": false,
@@ -840,9 +840,9 @@
     "openproject": {
       "status": "ok",
       "repo": "https://github.com/opf/openproject",
-      "stars": 18595,
+      "stars": 18610,
       "license": "GPL-3.0",
-      "pushedAt": "2026-12-26T08:32:30Z",
+      "pushedAt": "2026-12-27T07:46:33Z",
       "archived": false,
       "latestRelease": {
         "tag": "v18.0.3",
@@ -852,9 +852,9 @@
     "openreplay": {
       "status": "ok",
       "repo": "https://github.com/openreplay/openreplay",
-      "stars": 13339,
+      "stars": 13343,
       "license": null,
-      "pushedAt": "2026-12-26T11:10:30Z",
+      "pushedAt": "2026-12-27T12:32:44Z",
       "archived": false,
       "latestRelease": {
         "tag": "v2.0.0",
@@ -864,9 +864,9 @@
     "openscad": {
       "status": "ok",
       "repo": "https://github.com/openscad/openscad",
-      "stars": 11012,
+      "stars": 11025,
       "license": null,
-      "pushedAt": "2026-12-26T03:51:47Z",
+      "pushedAt": "2026-12-27T04:04:07Z",
       "archived": false,
       "latestRelease": {
         "tag": "openscad-2021.01",
@@ -876,9 +876,9 @@
     "openvpn": {
       "status": "ok",
       "repo": "https://github.com/OpenVPN/openvpn",
-      "stars": 15033,
+      "stars": 15035,
       "license": null,
-      "pushedAt": "2026-12-26T09:39:17Z",
+      "pushedAt": "2026-12-27T12:16:12Z",
       "archived": false,
       "latestRelease": {
         "tag": "v2.7.10",
@@ -888,9 +888,9 @@
     "owncloud": {
       "status": "ok",
       "repo": "https://github.com/owncloud/core",
-      "stars": 8857,
+      "stars": 8858,
       "license": "AGPL-3.0",
-      "pushedAt": "2026-12-22T03:02:51Z",
+      "pushedAt": "2026-12-27T08:05:31Z",
       "archived": false,
       "latestRelease": {
         "tag": "v10.16.8",
@@ -900,7 +900,7 @@
     "pdf-arranger": {
       "status": "ok",
       "repo": "https://github.com/pdfarranger/pdfarranger",
-      "stars": 6174,
+      "stars": 6179,
       "license": "GPL-3.0",
       "pushedAt": "2026-12-03T16:06:55Z",
       "archived": false,
@@ -912,9 +912,9 @@
     "penpot": {
       "status": "ok",
       "repo": "https://github.com/penpot/penpot",
-      "stars": 63781,
+      "stars": 63821,
       "license": "MPL-2.0",
-      "pushedAt": "2026-12-26T08:53:04Z",
+      "pushedAt": "2026-12-27T08:54:20Z",
       "archived": false,
       "latestRelease": {
         "tag": "2.20.0",
@@ -924,7 +924,7 @@
     "photoprism": {
       "status": "ok",
       "repo": "https://github.com/photoprism/photoprism",
-      "stars": 40573,
+      "stars": 40583,
       "license": null,
       "pushedAt": "2026-12-25T15:11:11Z",
       "archived": false,
@@ -936,9 +936,9 @@
     "plane": {
       "status": "ok",
       "repo": "https://github.com/makeplane/plane",
-      "stars": 64699,
+      "stars": 64720,
       "license": "AGPL-3.0",
-      "pushedAt": "2026-12-25T18:59:42Z",
+      "pushedAt": "2026-12-27T12:01:40Z",
       "archived": false,
       "latestRelease": {
         "tag": "v1.5.3",
@@ -948,7 +948,7 @@
     "planka": {
       "status": "ok",
       "repo": "https://github.com/plankanban/planka",
-      "stars": 12766,
+      "stars": 12768,
       "license": null,
       "pushedAt": "2026-12-23T00:39:30Z",
       "archived": false,
@@ -960,16 +960,16 @@
     "plasmic": {
       "status": "ok",
       "repo": "https://github.com/plasmicapp/plasmic",
-      "stars": 7212,
+      "stars": 7213,
       "license": "MIT",
-      "pushedAt": "2026-12-26T00:22:22Z",
+      "pushedAt": "2026-12-27T00:24:31Z",
       "archived": false,
       "latestRelease": null
     },
     "posthog": {
       "status": "ok",
       "repo": "https://github.com/PostHog/posthog",
-      "stars": 41783,
+      "stars": 41796,
       "license": null,
       "pushedAt": "2026-12-22T14:55:37Z",
       "archived": false,
@@ -992,7 +992,7 @@
       "repo": "https://github.com/rncbc/qtractor",
       "stars": 615,
       "license": "GPL-2.0",
-      "pushedAt": "2026-12-26T12:16:11Z",
+      "pushedAt": "2026-12-27T12:17:52Z",
       "archived": false,
       "latestRelease": null
     },
@@ -1010,7 +1010,7 @@
       "repo": "https://github.com/lukevella/rallly",
       "stars": 5416,
       "license": "AGPL-3.0",
-      "pushedAt": "2026-12-26T11:33:56Z",
+      "pushedAt": "2026-12-27T11:34:04Z",
       "archived": false,
       "latestRelease": {
         "tag": "v4.18.0",
@@ -1020,7 +1020,7 @@
     "rawtherapee": {
       "status": "ok",
       "repo": "https://github.com/RawTherapee/RawTherapee",
-      "stars": 4359,
+      "stars": 4362,
       "license": "GPL-3.0",
       "pushedAt": "2026-11-29T19:36:59Z",
       "archived": false,
@@ -1032,9 +1032,9 @@
     "rnote": {
       "status": "ok",
       "repo": "https://github.com/flxzt/rnote",
-      "stars": 12029,
+      "stars": 12030,
       "license": "GPL-3.0",
-      "pushedAt": "2026-12-26T11:58:06Z",
+      "pushedAt": "2026-12-27T12:07:58Z",
       "archived": false,
       "latestRelease": {
         "tag": "v0.14.2",
@@ -1044,9 +1044,9 @@
     "rocket-chat": {
       "status": "ok",
       "repo": "https://github.com/RocketChat/Rocket.Chat",
-      "stars": 46849,
+      "stars": 46904,
       "license": null,
-      "pushedAt": "2026-12-25T07:02:30Z",
+      "pushedAt": "2026-12-26T16:21:46Z",
       "archived": false,
       "latestRelease": {
         "tag": "9.1.2",
@@ -1056,7 +1056,7 @@
     "saber": {
       "status": "ok",
       "repo": "https://github.com/saber-notes/saber",
-      "stars": 5221,
+      "stars": 5230,
       "license": "GPL-3.0",
       "pushedAt": "2026-12-22T02:43:34Z",
       "archived": false,
@@ -1077,7 +1077,7 @@
     "seafile": {
       "status": "ok",
       "repo": "https://github.com/haiwen/seafile",
-      "stars": 15566,
+      "stars": 15568,
       "license": null,
       "pushedAt": "2026-12-15T07:01:51Z",
       "archived": false,
@@ -1089,9 +1089,9 @@
     "shotcut": {
       "status": "ok",
       "repo": "https://github.com/mltframework/shotcut",
-      "stars": 16057,
+      "stars": 16067,
       "license": "GPL-3.0",
-      "pushedAt": "2026-12-26T08:03:28Z",
+      "pushedAt": "2026-12-27T06:58:38Z",
       "archived": false,
       "latestRelease": {
         "tag": "v26.11.15",
@@ -1101,9 +1101,9 @@
     "siyuan": {
       "status": "ok",
       "repo": "https://github.com/siyuan-note/siyuan",
-      "stars": 47844,
+      "stars": 47864,
       "license": "AGPL-3.0",
-      "pushedAt": "2026-12-26T12:08:12Z",
+      "pushedAt": "2026-12-27T12:11:26Z",
       "archived": false,
       "latestRelease": {
         "tag": "v3.9.1",
@@ -1113,7 +1113,7 @@
     "solvespace": {
       "status": "ok",
       "repo": "https://github.com/solvespace/solvespace",
-      "stars": 4309,
+      "stars": 4310,
       "license": "GPL-3.0",
       "pushedAt": "2026-12-23T23:17:00Z",
       "archived": false,
@@ -1125,9 +1125,9 @@
     "stirling-pdf": {
       "status": "ok",
       "repo": "https://github.com/Stirling-Tools/Stirling-PDF",
-      "stars": 99898,
+      "stars": 99993,
       "license": null,
-      "pushedAt": "2026-12-26T01:52:54Z",
+      "pushedAt": "2026-12-27T12:15:29Z",
       "archived": false,
       "latestRelease": {
         "tag": "v3.6.3",
@@ -1137,9 +1137,9 @@
     "syncthing": {
       "status": "ok",
       "repo": "https://github.com/syncthing/syncthing",
-      "stars": 92158,
+      "stars": 92220,
       "license": "MPL-2.0",
-      "pushedAt": "2026-12-23T20:51:49Z",
+      "pushedAt": "2026-12-27T09:08:16Z",
       "archived": false,
       "latestRelease": {
         "tag": "v2.2.0",
@@ -1149,7 +1149,7 @@
     "tabby": {
       "status": "ok",
       "repo": "https://github.com/TabbyML/tabby",
-      "stars": 33916,
+      "stars": 33914,
       "license": null,
       "pushedAt": "2026-06-30T20:38:02Z",
       "archived": true,
@@ -1170,9 +1170,9 @@
     "tailscale": {
       "status": "ok",
       "repo": "https://github.com/tailscale/tailscale",
-      "stars": 41703,
+      "stars": 41763,
       "license": "BSD-3-Clause",
-      "pushedAt": "2026-12-26T02:32:20Z",
+      "pushedAt": "2026-12-26T21:15:34Z",
       "archived": false,
       "latestRelease": {
         "tag": "v1.106.7",
@@ -1184,16 +1184,16 @@
       "repo": "https://github.com/mozilla/releases-comm-central",
       "stars": 200,
       "license": null,
-      "pushedAt": "2026-12-26T12:15:24Z",
+      "pushedAt": "2026-12-27T10:39:24Z",
       "archived": false,
       "latestRelease": null
     },
     "twenty": {
       "status": "ok",
       "repo": "https://github.com/twentyhq/twenty",
-      "stars": 62744,
+      "stars": 62804,
       "license": null,
-      "pushedAt": "2026-12-26T12:19:49Z",
+      "pushedAt": "2026-12-27T12:29:34Z",
       "archived": false,
       "latestRelease": {
         "tag": "sdk/v2.75.0",
@@ -1203,7 +1203,7 @@
     "umami": {
       "status": "ok",
       "repo": "https://github.com/umami-software/umami",
-      "stars": 41049,
+      "stars": 41078,
       "license": "MIT",
       "pushedAt": "2026-12-24T03:44:09Z",
       "archived": false,
@@ -1215,19 +1215,19 @@
     "vale": {
       "status": "ok",
       "repo": "https://github.com/errata-ai/vale",
-      "stars": 6578,
+      "stars": 6579,
       "license": "MIT",
-      "pushedAt": "2026-12-22T22:18:13Z",
+      "pushedAt": "2026-12-26T14:58:32Z",
       "archived": false,
       "latestRelease": {
-        "tag": "v3.33.1",
-        "publishedAt": "2026-12-22T22:01:25Z"
+        "tag": "v3.33.2",
+        "publishedAt": "2026-12-26T15:12:35Z"
       }
     },
     "vaultwarden": {
       "status": "ok",
       "repo": "https://github.com/dani-garcia/vaultwarden",
-      "stars": 73325,
+      "stars": 73380,
       "license": "AGPL-3.0",
       "pushedAt": "2026-12-24T15:30:12Z",
       "archived": false,
@@ -1239,7 +1239,7 @@
     "vscodium": {
       "status": "ok",
       "repo": "https://github.com/VSCodium/vscodium",
-      "stars": 34625,
+      "stars": 34631,
       "license": "MIT",
       "pushedAt": "2026-12-17T00:28:41Z",
       "archived": false,
@@ -1251,7 +1251,7 @@
     "wireguard": {
       "status": "ok",
       "repo": "https://github.com/WireGuard/wireguard-linux",
-      "stars": 2110,
+      "stars": 2109,
       "license": null,
       "pushedAt": "2026-12-25T15:22:03Z",
       "archived": false,
@@ -1269,9 +1269,9 @@
     "xournal": {
       "status": "ok",
       "repo": "https://github.com/xournalpp/xournalpp",
-      "stars": 15875,
+      "stars": 15883,
       "license": "GPL-2.0",
-      "pushedAt": "2026-12-26T01:32:50Z",
+      "pushedAt": "2026-12-27T04:22:06Z",
       "archived": false,
       "latestRelease": {
         "tag": "v1.3.8",
@@ -1293,7 +1293,7 @@
     "zotero": {
       "status": "ok",
       "repo": "https://github.com/zotero/zotero",
-      "stars": 16306,
+      "stars": 16321,
       "license": null,
       "pushedAt": "2026-12-26T03:40:00Z",
       "archived": false,
